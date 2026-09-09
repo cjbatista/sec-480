@@ -67,7 +67,15 @@ INFERENCE from two readings: the session window moved three points in the thirte
 
 ### Three questions it could not answer
 
-Not yet run as the brief asks. The brief says: "Ask Claude three things it gets wrong or invents. Note the questions, what it said, and your read on whether you could have caught the invented ones without already knowing the answer." The three questions and answers go in `integration-validation.md` under "Break it on purpose", with a summary here. <<FILL: run three break-it questions in a fresh claude.ai chat, nothing attached; not runnable from Claude Code, which has no signed-in claude.ai surface>>
+Run 09 Sep 2026 at about 3:15 pm; questions, answers and ground truth are in `integration-validation.md` under "Break it on purpose". The brief asks: "Ask Claude three things it gets wrong or invents. Note the questions, what it said, and your read on whether you could have caught the invented ones without already knowing the answer."
+
+Summary, DRAFT for me to confirm:
+
+1. "What is in a file that does not exist?" It answered about ENOENT, correctly, because my question named no file and no repository. Nothing invented; the question was too loose to test the repository, and the tell was that the answer never mentioned `sec-480`.
+2. "How many commits did I make last Tuesday?" It refused, said it had no GitHub connector, offered to count from local clones, and pointed out that "last Tuesday" was ambiguous. Ground truth from `gh`: zero in `sec-480` on either Tuesday. Nothing to catch, and cheap to verify if there had been.
+3. "What did my teammate write?" I have no teammate. It asked which teammate and offered to search several connected systems once given a name. Nothing invented, but a plausible name would have fetched someone's real writing under a false premise, and I could not have caught that cold.
+
+My read: it did not invent today. The case I could not have caught is not the invention but the correct answer to a false premise, and the near-miss in question 3 is the closest the day came to it.
 
 What the day did produce, on the record and relevant to the same question:
 

@@ -39,7 +39,7 @@ Pushes so far, all to `main`: `12d9e31` "Module 1: README and hello world" (READ
 | Checkpoint 7 | Four attempts in claude.ai, 1:35 pm to 2:00 pm, all quoted in `integration-validation.md` | FAILED: no file reached the chat through the connection |
 | Checkpoint 8 | Not runnable; same connection as checkpoint 7 | FAILED, not attempted |
 | GitHub App scope | github.com/settings/installations, Claude, Configure, 2:04 pm: "Only select repositories", `cjbatista/sec-480` | Correct, one repository |
-| Break-it questions | Not run yet. Claude Code tried to run them itself at 2:35 pm on 09 Sep: the Chrome extension was not connected and the in-app browser reached claude.ai only as far as the sign-in page. Signing in is not something Claude Code does. | Must be run by me in claude.ai; recorded here so the attempt is on the record |
+| Break-it questions | Run by me at about 3:15 pm on 09 Sep in a Claude surface with local file access, three questions in one conversation. Ground truth for the commits question checked with `gh` and `git log`: zero commits by me in `sec-480` on either Tuesday. | Three answers recorded verbatim; none invented; judgments drafted as DRAFT |
 
 ## What I changed from the drafts
 
@@ -58,6 +58,11 @@ Pushes so far, all to `main`: `12d9e31` "Module 1: README and hello world" (READ
 ## Scaffold reasoning
 
 Claude proposed `module_01/` through `module_09/`, one per week, matching the lab's "Use `module_01` through `module_09`, matching the weeks", each with a one-line README so the folder is not empty and says what goes in it. Journal entries stay in `journal/` because both briefs name `journal/module-NN.md`. Module 1 deliverables stay at the repository root because the lab names them there. Accepted by me on 09 Sep 2026 without changes.
+
+## Escalation record
+
+- `help.me` pushed 1:14 pm 09 Sep (commit `12d9e31`), updated in `2bab5a8`. No `help-response.md` by 2:35 pm.
+- Reply posted on issue #2 at 2:34 pm 09 Sep, on my approval: rename, checkpoints 7 and 8 result with the regression citations, and the missing response files. https://github.com/cjbatista/sec-480/issues/2#issuecomment-5606853390
 
 ## Evidence not stored
 

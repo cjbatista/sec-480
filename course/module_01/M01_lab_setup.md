@@ -48,7 +48,7 @@ Everything after them is still expected. It is a sequence, not a menu.
 
 ## Where you will work
 
-Assume the lab workstation will not let you install anything. That is normal and it is not a
+Expect that the lab workstation will not let you install anything. That is normal and it is not a
 problem, because nothing required here needs an installer.
 
 | Environment | Install rights | Survives a reboot | Use it for |

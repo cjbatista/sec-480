@@ -56,10 +56,12 @@ Through the connector, not by clicking around the GitHub interface:
 3. **Each one labelled with the state it is genuinely in**, which right now is all five not
    started.
 
-> **Changed Thursday 18 Sep, 2026.** This step used to ask for a project board as well. It has
-> been dropped. The connector can create issues and milestones and cannot create a board, so the
-> requirement was asking for something the tool does not do. Nobody is marked down for a board,
-> in this module or in module 2.
+> **Changed Thursday 18 Sep, 2026.** Two things came out of this step. The project board is
+> gone: the connector cannot create one. And "through the connector" no longer applies to the
+> milestone, because it cannot create those either, only attach to one that already exists.
+> `Milestone_01` is in your repository already and attaching to it is the right move. Create the
+> issues through the connector as before. Nobody is marked down for a board or for a milestone
+> made by hand, in this module or in module 2.
 
 Then, and only then:
 

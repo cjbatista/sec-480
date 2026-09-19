@@ -53,8 +53,13 @@ Through the connector, not by clicking around the GitHub interface:
 1. **An issue in GitHub for each act**, five of them. A title, a sentence saying what it
    covers, you as the owner, and a date you actually believe.
 2. **Each one attached to `Milestone_01`.**
-3. **Each one on your board**, in the state it is genuinely in, which right now is all five not
+3. **Each one labelled with the state it is genuinely in**, which right now is all five not
    started.
+
+> **Changed Thursday 18 Sep, 2026.** This step used to ask for a project board as well. It has
+> been dropped. The connector can create issues and milestones and cannot create a board, so the
+> requirement was asking for something the tool does not do. Nobody is marked down for a board,
+> in this module or in module 2.
 
 Then, and only then:
 
@@ -78,7 +83,7 @@ You will also notice that writing the five issues forces you to decide what the 
 produce before you have done any of them. That is the actual work of planning, and it is
 uncomfortable in exactly the way planning is.
 
-**Produces:** five issues in GitHub, a board that reflects them, and a branch.
+**Produces:** five issues in GitHub, each attached to `Milestone_01`, and a branch.
 
 ---
 
@@ -322,7 +327,7 @@ unsure about, and what the reviewer should look at hardest.
 
 On the `module_03` branch, in a pull request with a reviewer on it:
 
-- [ ] five issues in GitHub, created before the work, attached to `Milestone_01`, on a board
+- [ ] five issues in GitHub, created before the work, attached to `Milestone_01`
 - [ ] `connection-check.md`, a round trip in both directions, in your own words
 - [ ] `prediction.md`, committed before the chain worked
 - [ ] `chain.md`, what it does and how it compares to the prediction

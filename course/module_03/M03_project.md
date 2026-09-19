@@ -42,7 +42,7 @@ already.
 | `M03_lab_repeatable-work.md` | The three requirements below. Read it before you start |
 
 **This project assumes acts 1 through 5 are done.** If they are not, start there. Part 1 needs
-the board, Part 2 needs the claim table format, and Part 3 needs the second system connected.
+the issues, Part 2 needs the claim table format, and Part 3 needs the second system connected.
 Beginning here instead will cost you an hour and send you back anyway.
 
 ## Three requirements that run across all of it
@@ -86,15 +86,18 @@ Plan and track the work in GitHub, the way act 1 did it: before the work, not af
 * Issues in GitHub for the work, with owners, dates, and enough description that someone else
   could tell when one is done.
 * Those issues attached to `Milestone_01`.
-* A board that reflects reality at the point you submit, not at the point you set it up.
+* Issue states that reflect reality at the point you submit, not at the point you set them up.
 * A definition of done for the deliverable itself, in `definition-of-done.md`, written before
   you started building.
 * **Issues closed by commit reference**, `Closes #12` in the commit message, rather than closed
   by hand.
 
 **What is assessed:** whether the tracking describes the work that actually happened. The commit
-history and the issue close times are what show this. A board filled in the night before, in one
+history and the issue close times are what show this. Tracking filled in the night before, in one
 pass, reads exactly like what it is.
+
+**No board is required.** Dropped Thursday 18 Sep, 2026: the connector cannot create one. Issues
+and the milestone carry the tracking on their own.
 
 ## Part 2: the analysis you argue with
 
@@ -164,7 +167,7 @@ project-01/
   sessions/              the working behind all of it
 ```
 
-`README.md` is the front door. Assume it is the only file read carefully, and write it that way.
+`README.md` is the front door. Write it as though it is the only file read carefully.
 
 ## How it is graded
 

@@ -28,11 +28,12 @@ Eight headings, a few sentences each.
 2. **The second system.** Act 2. Did it authorize? What did validating it in both directions
    actually look like, and what would you have missed if you had trusted the settings screen?
 
-3. **What I predicted, and what happened.** Act 3. Your prediction and the real failure. If
-   they matched, say why you saw it coming. If they did not, say what you were reasoning from.
+3. **The prediction, and what actually happened.** Act 3, first half. Your prediction and the
+   real failure. If they matched, say why you saw it coming. If they did not, say what you were
+   reasoning from.
 
-4. **The crossing point.** Act 3. Where information moved between the two systems, and whether
-   anything told you when that step did nothing.
+4. **The crossing point inside the chain.** Act 3, second half. Where information moved
+   between the two systems, and whether anything told you when that step did nothing.
 
 5. **The claim I found hardest to type.** Act 4. One row where `stated` against `inferred` was
    genuinely unclear, and how you decided.

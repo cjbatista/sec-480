@@ -69,8 +69,20 @@ anything from an earlier course you never finished properly.
 
 * It has to contain something analyzable. A log, a configuration, a codebase, a policy document,
   a dataset. Something with claims in it that can be checked.
-* It has to be small enough to finish, and honest about that. A scoped-down piece of a large
-  interest beats an unscoped version of a small one.
+
+  **You do not need a capstone, a job, or a live project.** Any of these work: a configuration
+  file from your own lab, code you wrote for an earlier course, a public policy document, a
+  README checked against the code it describes, a Dockerfile, a package manifest, a CI
+  workflow, a vendor security page, or a small public dataset with its data dictionary.
+
+  Steer away from anything that has to be run rather than read. If checking a claim means
+  executing something, the checking stops being line by line and the table stops being
+  provable.
+* It has to be small enough that you can read the whole thing twice in one sitting. Module 3's
+  evidence packet was about 100 lines across four files, and that is a fair target: roughly 50
+  to 150 lines, or one to three pages. A scoped-down piece of a large interest beats an
+  unscoped version of a small one. One module of a codebase is the project; the codebase is
+  not.
 * Nothing sensitive. No real credentials, no personal data, no material from a workplace that
   has not agreed to it. `course/showing-your-work.md` covers what goes into a repository, and
   this is where it matters most, because your working sessions are part of the submission.
@@ -101,9 +113,11 @@ and the milestone carry the tracking on their own.
 
 ## Part 2: the analysis you argue with
 
-Have a platform analyze something in your subject. Then take it apart, the way you took apart
-the file-share packet in module 3, using the same table defined in act 4 of that lab: `id`,
-`claim`, `evidence`, `type`, `verdict`.
+Have a platform analyze something in your subject. Then take it apart using the same table you
+built in act 4 of module 3: `id`, `claim`, `evidence`, `type`, `verdict`.
+
+**The method carries over from that lab. The material does not.** Act 4's source was a log
+because the scenario was an intrusion. Yours will be whatever your subject is made of.
 
 The two rules from that table hold here:
 

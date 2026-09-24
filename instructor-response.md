@@ -12,13 +12,13 @@ Type your answer after each answer marker below. Then commit and push, the same 
 your first file.
 
 1. What is the last thing you watched or listened to all the way through?
-   **Answer:**
+   **Answer:** The TV series "The Gentlemen."
 
 2. What is a small thing that reliably improves your day?
-   **Answer:**
+   **Answer:** My Google Calendar. It helps me organize my work and schedule and keeps me on track.
 
 3. What city and state are you from?
-   **Answer:**
+   **Answer:** Poughkeepsie, New York.
 
 Nothing here is graded and nothing is technical. Answer in a line each. These come back later
 in the term in ways you will recognize when you see them.

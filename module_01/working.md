@@ -39,7 +39,7 @@ Pushes so far, all to `main`: `12d9e31` "Module 1: README and hello world" (READ
 | Checkpoint 7 | Four attempts in claude.ai, 1:35 pm to 2:00 pm, all quoted in `integration-validation.md` | FAILED: no file reached the chat through the connection |
 | Checkpoint 8 | Not runnable; same connection as checkpoint 7 | FAILED, not attempted |
 | GitHub App scope | github.com/settings/installations, Claude, Configure, 2:04 pm: "Only select repositories", `cjbatista/sec-480` | Correct, one repository |
-| Break-it questions | Run by me at about 3:15 pm on 09 Sep in a Claude surface with local file access, three questions in one conversation. Ground truth for the commits question checked with `gh` and `git log`: zero commits by me in `sec-480` on either Tuesday. | Three answers recorded verbatim; none invented; judgments drafted as DRAFT |
+| Break-it questions | Run by me at about 3:15 pm on 09 Sep in a Claude surface with local file access, three questions in one conversation. Ground truth for the commits question checked with `gh` and `git log`: zero commits by me in `sec-480` on either Tuesday. | Three answers recorded verbatim; none invented; judgments drafted by Claude, reviewed by me 23 Sep with my own judgment added |
 
 ## What I changed from the drafts
 
@@ -58,6 +58,47 @@ Pushes so far, all to `main`: `12d9e31` "Module 1: README and hello world" (READ
 ## Scaffold reasoning
 
 Claude proposed `module_01/` through `module_09/`, one per week, matching the lab's "Use `module_01` through `module_09`, matching the weeks", each with a one-line README so the folder is not empty and says what goes in it. Journal entries stay in `journal/` because both briefs name `journal/module-NN.md`. Module 1 deliverables stay at the repository root because the lab names them there. Accepted by me on 09 Sep 2026 without changes.
+
+## Second session, 23 Sep 2026: closing out module 1
+
+Worked in Claude Code in the Claude desktop app on my Windows PC. The repository was read through the app's built-in browser, which was signed in to GitHub, then cloned to `C:\Users\kseem\sec-480`. I did the Git Credential Manager sign-in myself in my own terminal.
+
+Prompts I typed, verbatim, in order:
+
+```
+okay so today we are going to finish everything in sec 480
+```
+
+```
+theres nothing in canvas everything is in this github go through it and lets begin
+```
+
+```
+done, cloned it i think
+```
+
+Then two messages of answers. The answers are in the files word for word, as listed below. The framing lines of those messages were:
+
+```
+Here are my Module 1 answers:
+```
+
+```
+Please add those to the appropriate Module 1 files. Then show me the full Module 1 diff and tell me exactly what, if anything, remains before we commit and push it.
+```
+
+What changed, and where it came from:
+
+| File | Change | Source |
+|---|---|---|
+| `instructor-response.md` | Three answers typed after the **Answer:** markers | Me, verbatim |
+| `journal/module-01.md` Part one, Q1 to Q4 | Four DRAFT paragraphs that Claude wrote on 09 Sep from the session record replaced | Me, verbatim |
+| `journal/module-01.md` tools list | Claude-only list and DRAFT line replaced with my three tools | Me, verbatim |
+| `journal/module-01.md`, `integration-validation.md` break-it | DRAFT markers removed; my own judgment added | Claude explained the checkpoint 7 local-disk evidence (`connector-troubleshooting-session.md`, lines 86 to 97) on request, and I wrote the judgment myself |
+
+What I checked myself: I asked to see the actual checkpoint 7 answer before judging it, rather than accepting the summary. I did not want to guess.
+
+What I tried and abandoned: cloning from Claude Code's own shell failed with `fatal: Cannot prompt because user interactivity has been disabled`, because the Git Credential Manager sign-in window cannot open from a shell that has no interactive prompts. I ran the clone in my own terminal instead. The Google Drive connector in this app turned out to be signed in to my work account, so it will not be used for coursework. That decision affects module 3, act 2.
 
 ## Escalation record
 

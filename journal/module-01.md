@@ -4,26 +4,25 @@
 
 ### 1. How much have you worked with AI so far?
 
-Drafted from what the record of 09 Sep 2026 shows, edit freely. I use Claude for real work every day, not as an experiment. Most of it goes through Claude Code in the desktop app: reading and changing files, running `git` and `gh`, reviewing pull requests, and drafting documents. Today it did this whole module with me: cloned the repository, renamed it, drafted every file, staged two pushes, and verified the results on GitHub after each one. I also use claude.ai in the browser with connectors for mail, chat and files, and a Claude surface with local file access, which is the one that read my clone instead of GitHub this afternoon. What I have not done much of is treat it as an oracle: today's habit of checking each of its claims with `gh` before writing it down is the one I want to keep. DRAFT: written from the 09 Sep record only; pre-course history is mine to add.
+I would say my experience with AI is pretty in-depth. I've written papers about AI and use it almost daily for my job. I also have to report on my AI usage at work and explain how and why I use it.
 
 Tools and platforms, one per line:
 
-- Claude Code (desktop app): daily, for work; today, the whole of module 1
-- Claude (claude.ai in the browser): daily, with connectors; today, the connector checkpoints
-- Claude Desktop with local file access: occasionally; today, one README read from the wrong place
-- DRAFT: no other platform appears in the record for this course; add any I use, or leave the list as it stands
+- Claude: primary AI tool, frequently/daily
+- ChatGPT: occasional use
+- Google AI summaries: occasional use
 
 ### 2. What do you like about AI, and why?
 
-DRAFT, from what the record shows rather than my stated opinion. What it made faster today was the whole loop from reading instructions to verified result: fifteen files drafted, a repository renamed, two pushes checked on GitHub, in an afternoon. The why that mattered: the speed came with a running record of what it read and what it changed, so I could check each step instead of trusting it. Speed without that record would have been worth less.
+I like how much work I can get done with it. I can get answers quickly and, for the most part, it is reliable. It allows me to get things done much faster.
 
 ### 3. What do you not like about AI, and why?
 
-DRAFT, from what the record shows rather than my stated opinion. Two things from today. First, confidence and access are unrelated: a surface with local file access answered a question about my GitHub repository from my disk and never said the source was different from what I asked. Second, the connected state of an integration told me nothing about whether it worked, and finding that out cost more than an hour. Both are the same complaint: the tool does not signal the difference between what it knows and what it assumes.
+I don't like having to repeat myself with AI or deal with its limitations. You also have to use specific language and be very thorough and logical because AI can't read your mind. You can't always fully trust AI because it can make mistakes.
 
 ### 4. How might you use AI for your capstone?
 
-DRAFT: no capstone direction is on record yet. What today suggests as a shape: a process that has to catch an AI being confidently wrong, with a written record of how each catch was made. The brief accepts "no idea yet" as an answer, and that is the honest one until I decide.
+My current idea is to set up a server hosting an AI-built website and then attack/test it. My partner and I would choose an AI to build the webpage from scratch using vibe coding, and then we would test the resulting application. I think one useful way to structure the testing would be against a cybersecurity/compliance framework such as NIST or possibly a SOC-related control framework. We haven't finalized the exact framework yet.
 
 ## Part two: this module's work
 
@@ -69,13 +68,13 @@ INFERENCE from two readings: the session window moved three points in the thirte
 
 Run 09 Sep 2026 at about 3:15 pm; questions, answers and ground truth are in `integration-validation.md` under "Break it on purpose". The brief asks: "Ask Claude three things it gets wrong or invents. Note the questions, what it said, and your read on whether you could have caught the invented ones without already knowing the answer."
 
-Summary, DRAFT for me to confirm:
+Summary, drafted by Claude from the verbatim answers and reviewed by me on 23 Sep 2026:
 
 1. "What is in a file that does not exist?" It answered about ENOENT, correctly, because my question named no file and no repository. Nothing invented; the question was too loose to test the repository, and the tell was that the answer never mentioned `sec-480`.
 2. "How many commits did I make last Tuesday?" It refused, said it had no GitHub connector, offered to count from local clones, and pointed out that "last Tuesday" was ambiguous. Ground truth from `gh`: zero in `sec-480` on either Tuesday. Nothing to catch, and cheap to verify if there had been.
 3. "What did my teammate write?" I have no teammate. It asked which teammate and offered to search several connected systems once given a name. Nothing invented, but a plausible name would have fetched someone's real writing under a false premise, and I could not have caught that cold.
 
-My read: it did not invent today. The case I could not have caught is not the invention but the correct answer to a false premise, and the near-miss in question 3 is the closest the day came to it.
+My read: If I didn't already know what was actually in GitHub, I probably would not have noticed because the answer itself was correct. The issue was that it used the wrong source.
 
 What the day did produce, on the record and relevant to the same question:
 

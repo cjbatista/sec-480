@@ -84,4 +84,53 @@ and that CP4 asks for my own words. `connection-check.md` states who did what.
   workflows on the default branch, and this one lives on `module_03` until the PR merges.
 - The first attempt to move #11's labels. A click by screen position ticked `Lab_M03` off, and then `invalid` on,
   because the list shifted. It was caught before the picker closed, and the labels were then set by name: #11 is
-  `Lab_M03` + `done`, #12 is `Lab_M03` + `in progress`.
+  `Lab_M03` + `done`, #12 is `Lab_M03` + `in progress`. By 24 Sep, #12 showed `done` on GitHub.
+
+## Act 3: the chain
+
+Done Thu 24 Sep 2026 from about 10:30 am, in Claude Code in the Claude desktop app on my **Mac**
+(`~/SEC-480-Advanced-Topics`), not the Windows PC. The Mac clone was synced to GitHub first.
+
+**Order, which is what CP5 checks.** `git log` and GitHub's activity log:
+
+| Commit | What | Pushed (UTC) |
+|---|---|---|
+| `cd6cfa7` | `prediction.md`, my paragraph unedited | 14:38:00Z |
+| `5975ee6` | the workflow, the checker and the first request, one push | 14:39:10Z (the first attempt at 14:38:51Z was rejected) |
+| `abebbb6` | the report, by `github-actions[bot]` | 14:39:22Z |
+
+**My prompts, verbatim.** An earlier version of the first one was interrupted and replaced by this one:
+
+```
+Yes. Update the issue targets with concise notes, then start Act 3. Before doing the prediction, show me the exact Act 3 task and candidate failure points so I can make the prediction. Once I give you the prediction, execute Act 3 as quickly as possible, preserving the required commit order. Commit and push each required step automatically. After each push, report the commit SHA and continue to the next step unless you hit a genuine blocker or need a decision from me.
+```
+
+Claude then proposed the chain, broke it into seven steps, and listed one candidate failure point per step. It
+did not say which one it expected. My prediction came back as the paragraph now in `prediction.md`, committed
+unchanged.
+
+**Claude produced:**
+- the chain design and the candidate list
+- `.github/workflows/claim-check.yml`
+- `module_03/chain/claim_check.py`
+- `module_03/chain/request.txt`
+- a draft of `chain.md`, with every time and SHA taken from `git`, `gh` or GitHub's activity log
+
+**What was verified, and how:**
+
+| Claim | How it was checked | Result |
+|---|---|---|
+| The prediction predates the chain | Push times from GitHub's activity log | 14:38:00Z against 14:39:10Z |
+| The first push did not land | `git ls-remote` after the rejection | Remote still `cd6cfa7` |
+| The run came from that push | `gh run list`: event `push`, head sha | `5975ee6`, run `36014329185` |
+| The report came from Actions | `git log` author of `abebbb6` | `github-actions[bot]` |
+| The report is right | Rows diffed against a local run; C1's quotation found in `auth.log` with `grep -F`; four failing cells read by hand (`same line as C2`, `the 19 failure lines`, `none`, `none`) | All consistent |
+| The checker can fail | Negative control on a five-row table: altered quotation, bad type, misplaced `NO EVIDENCE`, missing paths | Each failed as it should |
+
+**Not verified:** the run's summary page. It was not opened. The report file in the repository was.
+
+**Tried and abandoned:**
+- A chain that built one timeline from the four act 4 evidence files. Dropped because it would have produced
+  analysis of that evidence before `investigation.md` is committed, and CP8 needs the question first.
+- The checker was run locally once, on the same input, before the push. That tested parsing and matching only,
+  not either crossing. It is why the rows could be diffed afterwards.

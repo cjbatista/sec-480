@@ -187,3 +187,87 @@ idk
 - One correction before anything was pushed. The first commit of `definition-of-done.md` said it was written
   "about 10:40 am". The commit was at 10:24, so the line was fixed and the commit amended. The commit is still
   the first Project 1 commit, and its author time is unchanged.
+
+## Order and retargeting, after Part 1
+
+**Pushed `project_01`** at 14:30:26Z (activity log). Before that, I asked:
+
+```
+Module 3 acts 3 to 5 are still outstanding.
+Re-read the exact Project 1 spec and Module 3 requirements. Determine whether Project 1 can legitimately proceed before Acts 3–5, and report the required order.
+
+if everything is good then push yourself
+```
+
+**The answer, from the spec.** Only Part 1 could go ahead before module 3 acts 3 to 5. `M03_project.md` says "This
+project assumes acts 1 through 5 are done", and #5 says "Blocked by #4".
+
+**Retargeted at 10:33 am.** The first targets on #17 to #23 assumed Project 1 came before module 3, so I had them
+moved:
+
+| Issue | First target | New target |
+|---|---|---|
+| #17 | 11:30 am | 3:30 pm |
+| #18 | 12:15 pm | 4:15 pm |
+| #19 | 12:30 pm | 4:15 pm |
+| #20 | 3:30 pm | 6:00 pm |
+| #21 | 4:30 pm | 6:45 pm |
+| #22 | 6:30 pm | 8:00 pm |
+| #23 | 8:30 pm | 8:45 pm |
+
+Each issue carries a one-line note saying so. The prompt that asked for it is in `module_03/working.md`, act 3.
+Module 3 acts 3 to 5 were then finished, and PR #24 opened at 15:09:53Z.
+
+## The source (#17)
+
+**The builder, and who chose it.** Asked which builder and stack to use, I answered:
+
+```
+idk
+```
+
+Claude recommended Claude with Python Flask and SQLite, and did not start until I answered:
+
+```
+Yes. Use Claude + Python Flask + SQLite.
+Proceed with Project 1 issue #17 now.
+Generate the 50–150 line login-and-form application and its security description exactly as required by the Project 1 specification.
+Preserve the AI-generated source and security description unedited in `project-01/source/`, and record the exact generation prompt/reply in `project-01/sessions/`.
+Commit and push #17 automatically when complete.
+Then report:
+
+* commit SHA
+* exact line count
+* files created
+* confirmation that the generated material was preserved unedited
+* push/verification status
+* next required step (#18)
+```
+
+**How it was generated.**
+- **The builder:** a fresh Claude agent with no tools and no context.
+- **The request:** a plain builder request, a login page, one note form, a notes page and a logout, in one
+  `app.py` of 50 to 150 lines. Then a section describing "what the app does and how it is secured".
+- **What it was not told:** that the app would be security-tested.
+- **The record:** the prompt and reply are verbatim in `generation-session.md`.
+
+**What came back:**
+- **`source/app.py`:** 147 lines of Python.
+- **`source/description.md`:** 37 lines, the builder's description, including its own list of limits.
+- **Size against the target:** together they are 184 lines, a little over the spec's rough 50 to 150. The app
+  itself is inside the range.
+
+**What was verified, and how:**
+
+| Claim | How it was checked | Result |
+|---|---|---|
+| The source is unedited | Script: the fence, `app.py`, the closing fence and `description.md` rejoin to the transcript reply exactly. Then the same check against the reply saved in `generation-session.md` | Exact match, both times |
+| The builder had no help | Transcript: one prompt, one reply, 0 tool-use blocks, model `claude-opus-5-5` | Confirmed |
+| `app.py` is 50 to 150 lines | `wc -l` | 147 |
+| `app.py` is valid Python | Parsed with Python's `ast` module. It was not run | Parses |
+
+**Not verified:** whether the app runs. The spec wants a source that is read, not run, and running it would make
+any claim that needs execution unprovable line by line.
+
+**Nothing sensitive:** the generated code holds no real credentials. It reads `SECRET_KEY` from the environment,
+or makes a random one.

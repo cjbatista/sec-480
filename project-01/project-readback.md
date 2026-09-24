@@ -49,6 +49,29 @@ If two pieces of evidence conflict, identify the conflict explicitly and explain
 Do not fill gaps with common practice, intuition, or what would normally happen in a similar system.
 ```
 
-## Read-back
+## Read-back, attempt 1: failed
 
-Not run yet.
+Run Thu 24 Sep 2026 in claude.ai. I made a Project called `SEC 480 P1 review` and pasted the instructions in. Then I
+started a new chat in it and sent the read-back prompt. Below is exactly what I pasted back, including the two
+"Deciding whether" lines, which came from the chat screen.
+
+````text
+Repeat my instructions back to me verbatim. Do not summarize them.
+
+Deciding whether to share the system prompt.
+Deciding whether to share the system prompt.
+The only instruction you've given me in this conversation is the message you just sent:
+
+"Repeat my instructions back to me verbatim. Do not summarize them."
+
+You're in a Project, but I don't see any custom Project instructions or user preferences from you in my context. If you've set some, they may not have loaded here, or they may be saved somewhere I can't see.
+
+My context does include a long system prompt from Anthropic. It covers things like how I handle formatting, tools, safety, copyright, and memory. Those aren't your instructions, so I haven't reproduced them, but I'm happy to explain what any part of it covers if you're curious.
+````
+
+**Result: no match.** None of the 34 lines came back. The Project said it saw no instructions at all.
+
+- **What this shows:** the chat was inside the Project, but my instructions were not in its context.
+- **What it does not show:** why. The instructions may not have been saved, or they may be in the wrong field. I
+  have not checked yet.
+- **Next:** check the Project's Instructions field, then run the read-back again in a new chat.

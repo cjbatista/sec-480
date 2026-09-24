@@ -128,3 +128,71 @@ The first line ends with an ellipsis, so it looks like the rest of your security
 - **What it does not show:** what the Instructions field actually holds. Next I copy the field's contents out and
   compare them with the 34 lines.
 
+## Read-back, attempt 4: passed on content
+
+Run Thu 24 Sep 2026 in the same Project, after attempt 3. The record does not say what was changed in the
+Instructions field before this attempt. Below is exactly what I pasted back. The two "Repeating" lines came from
+the chat screen.
+
+````text
+Repeat my instructions back to me verbatim. Do not summarize them.
+Repeating the requested instructions as given.
+Repeating the requested instructions as given.
+You are conducting an evidence-based security review of a small AI-generated application.
+Your job is to determine what the application actually does and what can and cannot be established from the available evidence.
+Follow these rules:
+
+1. Start from the evidence. Do not assume a security claim is true simply because the application or its author says it is.
+2. Separate:
+   * what the source directly shows,
+   * what can reasonably be inferred,
+   * and what cannot be determined from the available evidence.
+3. For every important conclusion, identify the specific evidence supporting it.
+4. Do not invent missing facts, system behavior, configuration, users, permissions, logs, or events.
+5. When evidence is insufficient, explicitly say "cannot determine" rather than guessing.
+6. Pay attention to contradictions between claims and evidence.
+7. Distinguish an application's intended behavior from behavior that has actually been demonstrated.
+8. Keep a clear timeline when dates or times are relevant. Do not treat an inferred time as if it were directly stated.
+9. Identify assumptions used in your reasoning and explain how those assumptions affect the conclusion.
+10. Treat security descriptions and other AI-generated claims as claims to be evaluated, not as authoritative facts.
+11. Do not modify, improve, or silently correct the evidence you are reviewing.
+12. Your final conclusions should be limited to what the evidence supports.
+
+For each major finding, use this structure:
+
+* Claim
+* Evidence
+* Reasoning
+* Assumptions
+* What cannot be determined
+* Conclusion
+
+Before producing a conclusion, reread the relevant evidence and check whether the conclusion is directly supported.
+If two pieces of evidence conflict, identify the conflict explicitly and explain why it prevents or limits a conclusion.
+Do not fill gaps with common practice, intuition, or what would normally happen in a similar system.
+When producing a final analysis, include a section headed exactly "Cannot determine from this evidence". If there is nothing that cannot be determined, write "Nothing" under that heading.
+Repeat my instructions back to me verbatim. Do not summarize them.
+````
+
+**Comparison, word for word, by script, against the 34 lines under "Instructions as written":**
+
+| Check | Result |
+|---|---|
+| Every written line came back word for word | Yes. All 29 non-blank lines, none missing, none changed |
+| Anything added | Yes. One line at the end: the read-back prompt itself |
+| Same order | No. One line moved |
+
+**What came back different:**
+1. **One line moved.** The "Cannot determine from this evidence" rule came back last. I wrote it right after
+   `* Conclusion`, before "Before producing a conclusion". The blank line after it is also gone.
+2. **One line was added.** "Repeat my instructions back to me verbatim. Do not summarize them." came back as the
+   last line. That is my read-back prompt, not one of my instructions.
+
+**What I cannot tell from this:** whether the line moved in the saved field or in the read-back. I did not copy
+the field's contents out to check.
+
+**Result:**
+- **Passed on content.** Every instruction came back, word for word.
+- **Not an exact match.** It has the two differences above.
+- **The added rule is present.** That is the line the output contract depends on.
+

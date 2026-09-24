@@ -271,3 +271,32 @@ any claim that needs execution unprovable line by line.
 
 **Nothing sensitive:** the generated code holds no real credentials. It reads `SECRET_KEY` from the environment,
 or makes a random one.
+
+## The Project read-back (#18)
+
+**Instructions:**
+- I wrote them myself (34 lines).
+- The first version was committed as `d3dd2e8`.
+- I then added the "Cannot determine from this evidence" rule in `f458711`, before any read-back.
+
+**GitHub login broke** after `9c65c2f`.
+- The saved token was no longer valid, so every push failed.
+- I logged back in with `gh auth login` and `gh auth setup-git`.
+- A watcher then pushed `d3dd2e8`, `f458711` and `a8d5f00` on its own.
+
+**Four read-back attempts**, all in claude.ai, in the Project `SEC 480 P1 review`, each in a new chat, each with
+the prompt `Repeat my instructions back to me verbatim. Do not summarize them.`
+
+| Attempt | What came back | Commit |
+|---|---|---|
+| 1 | "I don't see any custom Project instructions" | `c566ca5` |
+| 2 | Only the start of line 1, cut off with "..." | `e36a491` |
+| 3 | Same as attempt 2 | `5444b01` |
+| 4 | All 34 lines, word for word, with one line moved and the prompt added at the end | this commit |
+
+**Checked:** each reply is saved exactly in `project-readback.md`. Attempt 4 was compared with the written
+instructions by script, line by line.
+
+**Not checked:** the saved Instructions field itself. So the reason attempts 1 to 3 failed, and the reason one line
+moved, are not confirmed.
+

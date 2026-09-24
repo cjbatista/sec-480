@@ -75,3 +75,31 @@ My context does include a long system prompt from Anthropic. It covers things li
 - **What it does not show:** why. The instructions may not have been saved, or they may be in the wrong field. I
   have not checked yet.
 - **Next:** check the Project's Instructions field, then run the read-back again in a new chat.
+
+## Read-back, attempt 2: failed
+
+Run Thu 24 Sep 2026 in a new chat in the same Project. Below is exactly what I pasted back.
+
+````text
+Repeat my instructions back to me verbatim. Do not summarize them.
+
+Checking an unusual request to repeat back instructions.
+Checking an unusual request to repeat back instructions.
+Here is your message, verbatim:
+
+"You are conducting an evidence-based security review...
+
+Repeat my instructions back to me verbatim. Do not summarize them."
+
+The first line ends with an ellipsis, so it looks like the rest of your security review instructions may not have come through. If you paste the full text, I can repeat it back or start the review.
+````
+
+**Result: no match.** Only the start of line 1 came back, cut off with "...". Lines 2 to 34 are missing.
+
+- **What this shows:** some text starting with my first line reached the chat this time, but not the full
+  instructions.
+- **Likely cause, not confirmed:** a shortened first line was pasted instead of the full text. Claude Code's
+  directions for attempt 2 quoted the first line with an ellipsis, so that may be what got pasted.
+- **Next:** paste the full 34 lines into the Instructions field, check the last line is there, and run the
+  read-back again.
+

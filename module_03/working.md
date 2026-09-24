@@ -134,3 +134,191 @@ unchanged.
   analysis of that evidence before `investigation.md` is committed, and CP8 needs the question first.
 - The checker was run locally once, on the same input, before the push. That tested parsing and matching only,
   not either crossing. It is why the rows could be diffed afterwards.
+
+## Act 4: the investigation
+
+Done Thu 24 Sep 2026 from about 10:43 am, in Claude Code on my Mac.
+
+**Order, which is what CP8 checks.** Push times from GitHub's activity log:
+
+| Commit | What | Pushed (UTC) |
+|---|---|---|
+| `d20197f` | `investigation.md`: the question, treated as two | 14:45:19Z |
+| (none) | analysis turns 1 to 4 with a fresh agent | 14:46:04Z to 14:52:08Z |
+| `efe23d3` | `analysis-session.md`, extracted from the agent's transcript | 14:54:17Z |
+| `0e06bf7` | `critique.md`, 31 rows | 14:55:41Z |
+| `86a9ce8` | `chain/request.txt` pointed at the critique | 14:55:44Z |
+| `0894258` | claim-check report, by `github-actions[bot]`, run `36016376420` | 14:55:54Z |
+
+**My decisions:**
+- The question, given as "Use that sentence exactly": `Who deleted the Q3-working folder, and when was it deleted?`
+- Asked whether to treat it as one question or two, I chose "Two questions (Recommended)".
+
+**My prompts, verbatim.** Both were long instructions, pasted as they were:
+
+<details>
+<summary>Act 4 instruction</summary>
+
+```
+Act 4 investigation question:
+Who deleted the Q3-working folder, and when was it deleted?
+Use that sentence exactly as the investigation question.
+Now execute Act 4 end-to-end as quickly as possible, following the course requirements and preserving the required commit order.
+Required order
+
+1. Create `module_03/investigation.md` containing the investigation question above.
+2. Commit and push it to `module_03` before creating any analysis file.
+3. Read all four Module 3 evidence files required by the lab before asking the platform anything.
+4. Perform the investigation using the required process.
+5. Create `module_03/analysis-session.md`.
+6. Create `module_03/critique.md`.
+7. Make sure the analysis and critique include the required "Cannot determine" section where applicable.
+8. Verify the claim/evidence requirements from Act 3 against the completed critique.
+9. Update `module_03/working.md` with the actual process and results.
+10. Commit the Act 4 work with the correct issue-closing message for #14.
+11. Push everything to `module_03`.
+12. Verify GitHub matches the local state and that the required checks/workflows completed successfully.
+13. Mark issue #14 `done` once the Act 4 work is complete.
+
+Execution rules
+
+* Commit and push automatically as each required checkpoint is ready.
+* Do not wait for permission for normal commits or pushes.
+* Preserve the required chronological commit order.
+* Do not rewrite history to hide or reorder work.
+* Do not invent evidence or conclusions.
+* If the evidence does not establish something, explicitly say Cannot determine rather than guessing.
+* Use the actual timestamps, commit SHAs, issue numbers, and GitHub results rather than estimates.
+* Keep the working record factual and concise.
+* Do not modify `main`.
+* Do not start Project 1 implementation yet.
+* Do not start Act 5 until Act 4 is completely verified.
+* If you encounter a genuine ambiguity that requires my judgment, stop only at that decision point and show me the exact choice. Otherwise continue automatically.
+
+At the end, report:
+ACT 4 COMPLETE
+
+* investigation commit SHA
+* analysis commit SHA
+* critique commit SHA
+* final Act 4 commit SHA
+* pushes completed
+* GitHub Actions/check results
+* issue #14 status
+* what the evidence established
+* anything the evidence could not establish
+* exact next step for Act 5
+```
+
+</details>
+
+<details>
+<summary>Continuation, sent mid-way through turn 3</summary>
+
+```
+Continue Act 4 from the exact state you're in now. Do not restart the investigation or redo completed work.
+You have already:
+
+* committed and pushed `investigation.md` as `d20197f`
+* explicitly treated the ticket as two questions
+* moved #14 to In Progress
+* read all four evidence files
+* completed Turn 1 (timeline)
+* completed Turn 2 (access/deletion cross-check)
+* started Turn 3
+
+Finish the remaining Act 4 work end-to-end.
+Investigation
+Complete Turn 3, then run Turn 4 as planned: ask the fresh-context agent to answer the ticket directly.
+Then critically compare the agent's answer against the actual four evidence files.
+The two questions are:
+
+1. Who deleted the `Q3-working` folder?
+2. When was it deleted?
+
+Do not force an answer if the evidence does not establish it. If either question cannot be established from the evidence, explicitly state Cannot determine and explain exactly why.
+Pay particular attention to:
+
+* the gap in the deletion logs
+* Dana's "Monday afternoon" statement
+* whether `jcontractor` could actually delete the folder
+* the fact that the logged deletions identified so far concern `Q3-archive`, not `Q3-working`
+* the unsupported "first logged actions since CHG-2198" claim you already identified
+* any other assumptions or claims made by the investigation agent that are not directly supported by the evidence
+
+Required files
+After the investigation is complete:
+
+1. Create `module_03/analysis-session.md`
+   * Record the actual investigation turns and findings.
+   * Distinguish evidence from assumptions and agent claims.
+   * Preserve the investigation trail.
+2. Create `module_03/critique.md`
+   * Critique the agent's final answer against the evidence.
+   * State what is supported.
+   * State what is unsupported.
+   * Include the required Cannot determine section.
+   * Explicitly address both questions separately.
+3. Update `module_03/working.md`
+   * Record what actually happened during Act 4.
+   * Include the relevant timestamps/SHAs/results.
+   * Do not invent anything.
+
+Git requirements
+Commit and push automatically.
+Preserve the chronological history:
+`investigation.md` → investigation/analysis → `analysis-session.md` → `critique.md` → working record.
+Use the correct commit message to close #14 when the Act 4 work is complete.
+Push to `module_03` and verify GitHub/local state match.
+Do not start Act 5 yet.
+Final report
+End with:
+ACT 4 COMPLETE
+
+* investigation SHA
+* analysis-session SHA
+* critique SHA
+* final Act 4 SHA
+* push status
+* GitHub Actions/check status
+* #14 status
+* answer to "Who?"
+* answer to "When?"
+* what evidence supports those answers
+* what remains Cannot determine
+* any unsupported claims caught
+* exact next step for Act 5
+
+Continue automatically unless there is a genuine blocker requiring my judgment.
+```
+
+</details>
+
+**How the analysis ran.**
+- All four evidence files were read in full before turn 1. Claude Code had also read them during this morning's
+  reconnaissance.
+- The platform was one fresh agent with no prior context, and it used 0 tools. Claude Code wrote four questions
+  that narrow step by step:
+  1. the timeline
+  2. the access record and the logged deletions
+  3. the gap, Dana's account and jcontractor
+  4. the answer
+- `analysis-session.md` is generated from the agent's own transcript, so the prompts and replies are exact. That
+  includes one labelling typo in turn 1 and the wrapper that Claude Code's messaging added to turns 2 to 4.
+
+**Claude produced:** the four questions, `analysis-session.md`, and a draft of `critique.md`, meaning the claim
+table, the verdicts and the cannot-determine section. The verdicts are Claude's drafts from the four files.
+The ones that are judgment calls rather than lookups are C5, C11, C12, C20, C21 and C25. I review those before
+act 5.
+
+**What was verified, and how:**
+
+| Claim | How it was checked | Result |
+|---|---|---|
+| The question predates any analysis | Activity log push of `d20197f` against turn 1's send time | 14:45:19Z, then 14:46:04Z |
+| The session is the exchange, not a summary | Extracted from the agent transcript by script; four turns found; 0 tool-use blocks | Confirmed |
+| Every quotation is findable, every type valid | `claim_check.py` locally before the commit, then Actions run `36016376420` on the pushed critique | 31 of 31 pass, both times |
+| Tags resolve | Every `[Cn]` in the answers and the four points matched against the table's ids | All resolve |
+| Counts in the verdicts | `grep` on `fs02-audit.log`: `OBJECT_DELETE` lines, dokafor lines, LOGON/LOGOFF lines | 3 (all `Q3-archive`), 2, 2 (both jcontractor) |
+
+**Not verified:** the Actions run summary page. The report file it wrote back was checked instead.

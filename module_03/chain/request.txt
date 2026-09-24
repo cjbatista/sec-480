@@ -1,2 +1,2 @@
-table: module_02/critique.md
-evidence: course/module_02/M02_handoff
+table: module_03/critique.md
+evidence: course/module_03/M03_evidence

@@ -308,8 +308,16 @@ Continue automatically unless there is a genuine blocker requiring my judgment.
 
 **Claude produced:** the four questions, `analysis-session.md`, and a draft of `critique.md`, meaning the claim
 table, the verdicts and the cannot-determine section. The verdicts are Claude's drafts from the four files.
-The ones that are judgment calls rather than lookups are C5, C11, C12, C20, C21 and C25. I review those before
-act 5.
+The ones that are judgment calls rather than lookups are C5, C11, C12, C20, C21 and C25. I planned to review
+those before act 5.
+
+> **Corrected Thu 24 Sep 2026.** That review did not happen before act 5. Act 5 went ahead on the verdicts as
+> drafted.
+> - `finding.md` relies on three of the six, with the limits the verdicts set:
+>   - C11: the logging assumption, stated as unconfirmed
+>   - C12: the narrower window, stated as "most likely"
+>   - C20: Dana's afternoon open, "not supported" rather than ruled out
+> - It does not rely on C5, C21 or C25.
 
 **What was verified, and how:**
 
@@ -322,3 +330,119 @@ act 5.
 | Counts in the verdicts | `grep` on `fs02-audit.log`: `OBJECT_DELETE` lines, dokafor lines, LOGON/LOGOFF lines | 3 (all `Q3-archive`), 2, 2 (both jcontractor) |
 
 **Not verified:** the Actions run summary page. The report file it wrote back was checked instead.
+
+## Act 5: hand it on
+
+Done Thu 24 Sep 2026 from about 11:00 am, in Claude Code on my Mac. Push times are from GitHub's activity log.
+
+| Commit or event | What | Time (UTC) |
+|---|---|---|
+| `64c5a2e` | `finding.md` for Dana Okafor, `Closes #15` | pushed 15:09:10Z |
+| PR #24 | `module_03` into `main`, reviewer `derp-cc` requested | opened 15:09:53Z |
+| `e3c1d2f` | `journal/module-03.md` | pushed 15:37:18Z (first attempt rejected, see below) |
+| `2fa38ad` | `surveys/module-03.md` | pushed 15:39:07Z |
+
+**The finding's conclusion:**
+- **Who** removed the folder cannot be determined.
+- **When** is narrowed to between 8:31 am and 1:15 pm on Mon 14 Sep. Most likely it was between 8:58 am and
+  1:04 pm, while file logging was off. The exact time is unknown.
+- **Whether** it was deleted, rather than moved or renamed, is also unproven.
+
+It is written for Dana, with no mention of how the analysis was done.
+
+**My prompts, verbatim.** They were pasted as they were. The journal answers are verbatim in the journal, with
+light grammar cleanup, and the survey answers are the ones I sent, entered unchanged.
+
+<details>
+<summary>Act 5 instruction</summary>
+
+```
+Proceed with Act 5 now.
+Do not wait for permission for the normal commit/push work.
+Act 5 — Finding and handoff
+Create `module_03/finding.md` as the final half-page finding for Dana Okafor.
+Requirements:
+
+* Base every factual statement on the completed Act 4 evidence.
+* Tag every factual sentence outside the `Cannot determine` section with the appropriate claim/evidence tag.
+* Do not use unsupported claims C24 or C27.
+* Do not turn assumptions into facts.
+* Preserve the investigation's uncertainty.
+* Clearly distinguish:
+   * what the evidence establishes
+   * what it does not establish
+   * the likely time window versus the exact time
+* Keep the finding concise and suitable as the final handoff from the investigation.
+* Leave the investigation tool itself out of the finding.
+
+Then:
+
+1. Commit `finding.md` with `Closes #15`.
+2. Push `module_03`.
+3. Verify the push and GitHub state.
+4. Open the Module 3 PR from `module_03` into `main`.
+5. Add `derp-cc` as reviewer.
+6. Use a clear handoff description that summarizes:
+   * Act 3 chain result
+   * Act 4 investigation result
+   * the fact that the culprit cannot be determined from the evidence
+   * the main uncertainty/gaps
+   * the verification performed
+7. Do not merge the PR.
+8. Do not modify `main`.
+9. Verify the PR, reviewer, commits, and checks after opening it.
+
+Important
+The Act 5 finding must reflect the actual evidence, not force a culprit.
+The core conclusion is:
+
+* Who: Cannot determine.
+* When: Between 08:31:19 and 13:15:11 on 14 Sep 2026, with the most likely interval being the unaudited 08:58:41–13:04:12 period.
+* Exact time, actor, and even whether the folder was deleted rather than moved/renamed remain unproven.
+
+If any claim in `finding.md` cannot be supported by the existing claim table, fix the finding rather than inventing evidence.
+Final report
+After the PR is open, report:
+ACT 5 COMPLETE
+
+* finding commit SHA
+* push confirmation
+* PR number
+* PR URL
+* reviewer confirmation
+* check/CI status
+* #15 status
+* final finding conclusion
+* exact next step after the PR is opened
+
+Do not merge the PR.
+```
+
+</details>
+
+**Claude produced:**
+- the draft of `finding.md`, which was cut from 539 words to 444 to keep it close to half a page
+- the PR description
+- the journal and survey files, built from my answers
+
+**What was verified, and how:**
+
+| Claim | How it was checked | Result |
+|---|---|---|
+| Every factual sentence in `finding.md` outside cannot-determine is tagged | Script check of each sentence | 19 sentences, all tagged |
+| Every tag resolves and none is on an `unsupported` row | Script check against the `critique.md` ids and types | All resolve. C24 and C27 do not appear |
+| The PR is right | `gh pr view 24`: base, head, reviewer, commits | `module_03` into `main`, `derp-cc` requested, not merged |
+| The survey matches my answers | 22 filled ratings and 5 picks read back against my reply | Match |
+| `main` untouched | `git ls-remote` after each push | `4eeb14f` throughout |
+
+**What happened along the way:**
+- **The journal push failed once.** The first attempt was rejected with `Internal Server Error`, the same error
+  as in act 3. The unchanged retry landed as `e3c1d2f`.
+- **An unexpected reviewer app.** A CodeRabbit check and summary comment appeared on PR #24. It is an app
+  installed on the repository, not something set up for this module. It posted no review.
+
+**State at the end of act 5:**
+- PR #24 is open, not merged, with `derp-cc` as the requested reviewer. Its head was `2fa38ad` before this record
+  was added.
+- #11 to #15 are labelled `done`. They close by commit reference when PR #24 merges into `main`.
+- `main` is still `4eeb14f`.

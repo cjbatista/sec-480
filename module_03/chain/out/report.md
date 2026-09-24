@@ -1,39 +1,41 @@
 # Claim check report
 
-- **Status:** SOME ROWS FAIL
-- **Table:** `module_02/critique.md`
-- **Evidence:** `course/module_02/M02_handoff`, 3 files: `auth.log` (20 lines), `handoff-note.md` (27 lines), `intake.md` (34 lines)
-- **Rows parsed:** 29. **Pass:** 9. **Fail:** 20
-- **Run:** 36014329185, commit `5975ee6984aac464eec00a9503fda8c9c544068e`
+- **Status:** ALL ROWS PASS
+- **Table:** `module_03/critique.md`
+- **Evidence:** `course/module_03/M03_evidence`, 4 files: `asset-record.md` (30 lines), `chat-excerpt.md` (30 lines), `fs02-audit.log` (21 lines), `intake.md` (22 lines)
+- **Rows parsed:** 31. **Pass:** 31. **Fail:** 0
+- **Run:** 36016376420, commit `86a9ce8924ae77fa5d35912bd9d96f34834c047e`
 
 | id | type | quotes checked | result | reason |
 |---|---|---|---|---|
 | C1 | stated | 1 | PASS |  |
 | C2 | stated | 1 | PASS |  |
-| C3 | stated | 0 | FAIL | no quotation in the cell |
-| C4 | inferred | 2 | PASS |  |
-| C5 | stated | 2 | PASS |  |
-| C6 | inferred | 0 | FAIL | no quotation in the cell |
-| C7 | stated | 3 | PASS |  |
-| C8 | stated | 1 | PASS |  |
-| C9 | stated | 0 | FAIL | no quotation in the cell |
-| C10 | inferred | 0 | FAIL | no quotation in the cell |
-| C11 | stated | 0 | FAIL | no quotation in the cell |
-| C12 | stated | 0 | FAIL | no quotation in the cell |
-| C13 | stated | 0 | FAIL | no quotation in the cell |
-| C14 | stated | 1 | PASS |  |
-| C15 | stated | 0 | FAIL | no quotation in the cell |
-| C16 | stated | 0 | FAIL | no quotation in the cell |
-| C17 | inferred | 0 | FAIL | no quotation in the cell |
-| C18 | stated | 1 | PASS |  |
-| C19 | stated | 0 | FAIL | no quotation in the cell |
-| C20 | inferred | 0 | FAIL | no quotation in the cell |
-| C21 | inferred | 0 | FAIL | no quotation in the cell |
-| C22 | inferred | 0 | FAIL | no quotation in the cell |
-| C23 | stated | 0 | FAIL | no quotation in the cell |
-| C24 | unsupported | 0 | FAIL | no quotation in the cell |
-| C25 | stated | 0 | FAIL | no quotation in the cell |
-| C26 | inferred | 0 | FAIL | no quotation in the cell |
-| C27 | inferred | 0 | FAIL | no quotation in the cell |
-| C28 | stated | 1 | PASS |  |
-| C29 | inferred | 0 | FAIL | no quotation in the cell |
+| C3 | inferred | 1 | PASS |  |
+| C4 | stated | 1 | PASS |  |
+| C5 | inferred | 1 | PASS |  |
+| C6 | stated | 1 | PASS |  |
+| C7 | inferred | 1 | PASS |  |
+| C8 | inferred | 1 | PASS |  |
+| C9 | stated | 1 | PASS |  |
+| C10 | inferred | 1 | PASS |  |
+| C11 | inferred | 1 | PASS |  |
+| C12 | inferred | 1 | PASS |  |
+| C13 | inferred | 1 | PASS |  |
+| C14 | inferred | 1 | PASS |  |
+| C15 | stated | 1 | PASS |  |
+| C16 | inferred | 1 | PASS |  |
+| C17 | stated | 1 | PASS |  |
+| C18 | inferred | 1 | PASS |  |
+| C19 | stated | 1 | PASS |  |
+| C20 | inferred | 1 | PASS |  |
+| C21 | inferred | 1 | PASS |  |
+| C22 | inferred | 1 | PASS |  |
+| C23 | inferred | 1 | PASS |  |
+| C24 | unsupported | 0 | PASS |  |
+| C25 | inferred | 1 | PASS |  |
+| C26 | inferred | 1 | PASS |  |
+| C27 | unsupported | 0 | PASS |  |
+| C28 | inferred | 1 | PASS |  |
+| C29 | inferred | 1 | PASS |  |
+| C30 | inferred | 1 | PASS |  |
+| C31 | inferred | 1 | PASS |  |

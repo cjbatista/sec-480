@@ -1,0 +1,2 @@
+table: module_02/critique.md
+evidence: course/module_02/M02_handoff

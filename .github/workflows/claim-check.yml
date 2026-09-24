@@ -1,0 +1,45 @@
+# Module 3, act 3: the chain.
+# When module_03/chain/request.txt changes on module_03, check the claim table it names against the
+# evidence folder it names, write the report to module_03/chain/out/report.md, commit it back, and
+# show the same report on the run's summary page.
+name: claim-check
+
+on:
+  push:
+    branches: [module_03]
+    paths: ["module_03/chain/request.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: claim-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the table named in the request
+        id: check
+        run: |
+          set +e
+          python3 module_03/chain/claim_check.py module_03/chain/request.txt \
+            module_03/chain/out/report.md "${{ github.run_id }}" "${{ github.sha }}"
+          echo "chain_exit=$?" >> "$GITHUB_OUTPUT"
+          cat module_03/chain/out/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Write the report back to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add module_03/chain/out/report.md
+          git commit -m "claim-check: report from run ${{ github.run_id }}"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
+
+      - name: Fail the run if the chain itself failed
+        if: steps.check.outputs.chain_exit != '0'
+        run: exit 1

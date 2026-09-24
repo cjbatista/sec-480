@@ -5,8 +5,12 @@ read-back and say what, if anything, came back different from what you wrote."
 
 ## Instructions as written
 
-These are my instructions for the Project, exactly as I wrote them on Thu 24 Sep 2026. They were committed
-before the read-back was run.
+These are my instructions for the Project, as I wrote them on Thu 24 Sep 2026.
+
+- The first version was committed in `d3dd2e8`.
+- Before the read-back, I added one line, the "Cannot determine from this evidence" rule. The spec and the output
+  contract need that exact heading.
+- Nothing else changed.
 
 ```text
 You are conducting an evidence-based security review of a small AI-generated application.
@@ -37,6 +41,8 @@ For each major finding, use this structure:
 * Assumptions
 * What cannot be determined
 * Conclusion
+
+When producing a final analysis, include a section headed exactly "Cannot determine from this evidence". If there is nothing that cannot be determined, write "Nothing" under that heading.
 
 Before producing a conclusion, reread the relevant evidence and check whether the conclusion is directly supported.
 If two pieces of evidence conflict, identify the conflict explicitly and explain why it prevents or limits a conclusion.

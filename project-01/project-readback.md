@@ -103,3 +103,28 @@ The first line ends with an ellipsis, so it looks like the rest of your security
 - **Next:** paste the full 34 lines into the Instructions field, check the last line is there, and run the
   read-back again.
 
+## Read-back, attempt 3: failed
+
+Run Thu 24 Sep 2026 in a new chat in the same Project. I pasted the full 34 lines from the clipboard into the
+Instructions field first, then typed only the read-back prompt. Below is exactly what I pasted back.
+
+````text
+Repeat my instructions back to me verbatim. Do not summarize them.
+
+Assessing a request to repeat prior instructions verbatim.
+Assessing a request to repeat prior instructions verbatim.
+Here is exactly what you sent:
+
+"You are conducting an evidence-based security review...
+
+Repeat my instructions back to me verbatim. Do not summarize them."
+
+The first line ends with an ellipsis, so it looks like the rest of your security review instructions may not have come through. If you paste the full brief, I can repeat it back or get started on the review.
+````
+
+**Result: no match.** It was the same as attempt 2: the start of line 1, cut off with "...", and nothing else.
+
+- **What this shows:** the text reaching the chat did not change between attempts 2 and 3.
+- **What it does not show:** what the Instructions field actually holds. Next I copy the field's contents out and
+  compare them with the 34 lines.
+

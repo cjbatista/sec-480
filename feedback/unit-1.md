@@ -2,9 +2,9 @@
 
 Your scores are in Canvas. If anything here does not match what you think you submitted, reply on the issue in GitHub and I will take another look.
 
-## Modules 1 and 2
+## Modules 1 to 3
 
-The unit project and module 3 will be graded shortly.
+The unit project is graded separately and is not covered here.
 
 ### Module 1
 
@@ -23,3 +23,10 @@ The unit project and module 3 will be graded shortly.
 
 * Act 2: the prompt and response are saved verbatim and the run is reproducible. Nothing is written up that you caught while it was running.
 * Journal: the heading on where the platform was wrong is specific and names the fingerprint claim. The other four describe what you did without saying what you made of it, and heading 3 refers to changes C, D and E, which do not match the numbered changes in your own change note.
+
+### Module 3
+
+**What stood out**
+
+* You built the claim checker as a workflow and then ran a negative control against it: an altered quotation, an invalid type, and NO EVIDENCE on an inferred row all failed as they should, while the real quotation and a correct NO EVIDENCE passed. Almost nobody tests that their own checker can fail.
+* Your chain write-up is the clearest reasoning in the class on why a green run is not a passing run. "Success" means the check ran, not that the table passed, and zero rows would look like a pass, which is why your report prints the row count and treats zero as a failure.

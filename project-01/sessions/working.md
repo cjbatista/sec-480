@@ -374,5 +374,7 @@ the claude.ai Project `SEC 480 P1 review`; its 34 lines of instructions were the
 - Testing the prediction's premise before building the chain. Not done on purpose, because checking Bandit's exit
   codes first would have made the prediction a description.
 
-**Not done:** the pull request. It is a submission with Joe as reviewer, so it waits for me to read the files and
-say go.
+**The pull request.** #34, `project_01` into `main`, opened 21:46:15Z Wed 21 Oct 2026 with `derp-cc` as reviewer, on my
+instruction after the files were committed. The description is the handover: what is in each part, that Parts 2 and 3
+are four weeks late, and that the analysis ran with the Project instructions as its prompt rather than inside the
+Project.

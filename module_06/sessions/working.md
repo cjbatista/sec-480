@@ -70,3 +70,12 @@ switched back. The files the worker edits are the same bytes on both branches, s
 but a commit on the wrong branch could have captured the worker's edits. Checked afterwards: it did not, and the
 worker had not written yet. Written up in `interventions.md` because it is the kind of thing this module is
 about: the result was fine and the direction was not.
+
+## After act 4: the pull request
+
+PR #47 opened Wed 21 Oct 2026 at 6:12 PM Eastern on my instruction, as a container with a description. Opening it made two lines in the
+map stale within minutes of act 4 saying they would go stale: the module 6 row and the module 6 stub both said
+"no pull request yet". Both updated in the same commit as this note, with the check time in the README moved to
+match. This is criterion 7 failing the way `judgement.md` said it would, on the first change after the commit.
+One more process slip on the way: the first attempt at this edit ran on the wrong branch, asserted on the
+README text, and wrote nothing. Checked `git status` before switching.

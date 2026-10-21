@@ -1,7 +1,7 @@
 # Charles Batista, SEC 480
 
 Map of this repository. Most graded work lives on its own branch, not on `main`; this table says
-where. Pull request states checked against GitHub on **Wed 21 Oct 2026 at 6:01 PM Eastern**
+where. Pull request states checked against GitHub on **Wed 21 Oct 2026 at 6:12 PM Eastern**
 (`gh pr list --repo cjbatista/sec-480 --state all`).
 
 ## Where the work is
@@ -14,7 +14,7 @@ where. Pull request states checked against GitHub on **Wed 21 Oct 2026 at 6:01 P
 | Project 1 | [`project-01/`](https://github.com/cjbatista/sec-480/tree/project_01/project-01) | [`project_01`](https://github.com/cjbatista/sec-480/tree/project_01) | [#34](https://github.com/cjbatista/sec-480/pull/34) | open |
 | Module 4 | [`module_04/`](https://github.com/cjbatista/sec-480/tree/module_04/module_04) | [`module_04`](https://github.com/cjbatista/sec-480/tree/module_04) | none | in progress |
 | Module 5 | [`module_05/`](https://github.com/cjbatista/sec-480/tree/module_05/module_05) | [`module_05`](https://github.com/cjbatista/sec-480/tree/module_05) | none | in progress |
-| Module 6 | [`module_06/`](https://github.com/cjbatista/sec-480/tree/module_06/module_06) | [`module_06`](https://github.com/cjbatista/sec-480/tree/module_06) | none | in progress |
+| Module 6 | [`module_06/`](https://github.com/cjbatista/sec-480/tree/module_06/module_06) | [`module_06`](https://github.com/cjbatista/sec-480/tree/module_06) | [#47](https://github.com/cjbatista/sec-480/pull/47) | open |
 | Project 2 | none yet; assignment is [`course/module_06/M06_project.md`](course/module_06/M06_project.md) | none | none | not started |
 
 States: merged (on `main`), open (PR awaiting review), in progress (branch exists, no PR), not started.

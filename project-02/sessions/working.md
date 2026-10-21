@@ -36,9 +36,9 @@ the run instructions and this record are Claude Code's drafts under those lines.
 
 ## What was verified, and how
 
-In `runs.md`, per criterion. Plus: the run's transcript shows one `Read` and five `Bash` calls, and the five
-are `git branch --show-current`, `git fetch`, two `git show`, and the add/commit/push sequence, which is the list
-in the instructions and nothing more.
+In `runs.md`, per criterion. Plus: the run's transcript shows one `Read` and four `Bash` calls, which is fewer
+calls than the instructions have steps, so some steps were combined into one call. I first wrote "five" here from
+the task counter, which includes the hand-back; the transcript says four. Corrected before committing this line.
 
 ## Decisions, and whose
 

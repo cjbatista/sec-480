@@ -16,7 +16,7 @@ are GitHub's and git's, not the run's own report of itself, except where a cell 
 second as cell 1. 28 seconds from start to commit.
 
 **The commit:** `b75de59`, "status log 2026-10-21T22:08:21Z", pushed to `origin/project-02` as `5677907..b75de59`.
-Its transcript shows six tool uses: one `Read` of the instructions and five `Bash` calls.
+Its transcript shows five tool uses: one `Read` of the instructions and four `Bash` calls.
 
 **Against the five criteria in `design.md`:**
 

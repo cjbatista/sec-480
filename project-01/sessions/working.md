@@ -300,3 +300,79 @@ instructions by script, line by line.
 **Not checked:** the saved Instructions field itself. So the reason attempts 1 to 3 failed, and the reason one line
 moved, are not confirmed.
 
+
+## Wed 21 Oct 2026: Parts 2 and 3, the Skill, and the submission
+
+Four weeks after the due date. Modules 4, 5 and 6 and Project 2 were also outstanding, and module 4 says Project 1
+has to be finished before its act 2, so this came first. Same setup as 24 Sep: Claude Code in the Claude desktop
+app on my Mac, the clone at `~/SEC-480-Advanced-Topics`, on branch `project_01` at `62cc78b`.
+
+**My prompts, verbatim, in order:**
+
+```
+okay today we are focusing on https://github.com/cjbatista/sec-480
+```
+
+Claude Code read the repository and the open issues, reported that Project 2 was due the next evening and that
+Project 1 and modules 4 to 6 were open, and recommended starting Project 2. I answered:
+
+```
+we need to do all past assignments first
+```
+
+Everything below followed from those two lines. Claude Code chose the order (Project 1, then modules 4, 5, 6, then
+Project 2), drafted every file, and ran the two platform runs. I had not read the drafts when they were committed.
+The pull request waits until I have. Where a file says "I", it is my record, and the pull request is where I stand
+behind it.
+
+**Order, from the commit log and GitHub:**
+
+| Time (EDT) | What happened | Evidence |
+|---|---|---|
+| 17:31 | The analysis prompt was assembled: the 34 Project instructions, one line stating the question, and `source/` with line numbers. #20 moved to `in progress` | `analysis/analysis-session.md` |
+| 17:31:49 | A fresh agent was sent that prompt. The output contract was not shown to it | Its transcript: one `Read`, then the hand-back |
+| 17:33:03 | `skill/SKILL.md` committed, `59ac883`. `chain/prediction.md` committed, `9e71802`. Nothing in `chain/` but that file | `git log` |
+| 17:33:42 | The chain built and pushed with the first request, `cb9161c` | `chain/chain.md` |
+| 17:33:52 | A second fresh agent was sent the Skill, the question `Was the host compromised?`, and the module 2 handoff packet | `skill/reuse-check.md` |
+| 17:33:45 to 17:33:56 | Run `39679790956` failed on the scan step, before Bandit ran | Step log quoted in `chain/chain.md` |
+| 17:34:22 | One-line fix and a second request, `5e3389e` | `git log` |
+| 17:34:25 to 17:34:43 | Run `39679882013` green. `2a4c6a1` by `github-actions[bot]` landed at 17:34:38 | `chain/out/report.md` |
+| 17:35:09 | The analysis reply arrived | `analysis/analysis-session.md` |
+| 17:36:33 | The reuse-check reply arrived | `skill/reuse-check.md` |
+| after | The session file, claim table, finding, contract comparison, reuse check and chain write-up were drafted and checked, then committed in four commits closing #19 to #22 | `git log` |
+
+**How the platform runs were done.** Both were general-purpose subagents started from Claude Code with no prior
+context, model `claude-fable-5-1`, each told to read exactly one file and use no other tool. The replies were
+extracted from the agents' JSONL transcripts by script, not copied from a screen. The analysis was not run inside
+the claude.ai Project `SEC 480 P1 review`; its 34 lines of instructions were the top of the prompt instead.
+`analysis-session.md` says so and why.
+
+**What was verified, and how:**
+
+| Claim | How it was checked | Result |
+|---|---|---|
+| Every quotation in `critique.md` is in `source/` verbatim | The module 3 checker, `claim_check.py`, pointed at the table and `source/` | 27 rows parsed, 27 pass, 0 fail |
+| Every `type` is one of three values, `NO EVIDENCE` only on `unsupported` | Same run | 16 stated, 9 inferred, 2 unsupported; both `NO EVIDENCE` rows typed `unsupported` |
+| Every tag in `finding.md` resolves to a row, none to an `unsupported` row | A short script over both files | 23 tags, 0 unresolved, 0 on `unsupported` |
+| The Skill has nothing baked in | `grep` for filenames, hosts, `SD-`, `2026`, `flask`, `compromised` | No matches |
+| The replies in the two session files are what the agents returned | Extracted from the transcripts' hand-back call by script | Character counts recorded in the session files |
+| The prediction predates the chain | Commit order: `9e71802` then `cb9161c` | 39 seconds apart |
+| Bandit exits 1 on a flagged file and 0 on `source/` | Bandit 1.9.4 in a scratch virtualenv, on a two-line control file and on `source/` | 1 and 0; 131 lines both locally and on the runner |
+
+**Caught by the checks, not by eye:**
+- Two tags in the critique's summary pointed at rows typed `unsupported` (C23 and C24). The tag script found them;
+  the sentences were reworded to name the rows without tagging them.
+- One more in the credit list, also C24, found on the second pass.
+- Three factual sentences in `finding.md` had no tag. Tagged, or merged into a tagged sentence.
+- The README's first draft stated a line count in the finding's subject line, which is a fact with no row behind
+  it. Removed.
+
+**Tried and abandoned:**
+- Running Bandit locally through `uvx`, `pipx` and `pip install --user`. None was available or allowed on this
+  Python. A virtualenv in the scratch folder worked.
+- Waiting for the Actions run with `sleep`. Blocked by the tool; `gh run watch` did the same job.
+- Testing the prediction's premise before building the chain. Not done on purpose, because checking Bandit's exit
+  codes first would have made the prediction a description.
+
+**Not done:** the pull request. It is a submission with Joe as reviewer, so it waits for me to read the files and
+say go.

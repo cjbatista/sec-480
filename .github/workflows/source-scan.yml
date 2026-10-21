@@ -26,6 +26,7 @@ jobs:
 
       - name: Scan the frozen source
         run: |
+          mkdir -p project-01/chain/out
           {
             echo "# Bandit report"
             echo

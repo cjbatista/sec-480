@@ -1,0 +1,35 @@
+Wed 13:08:04 fs02 4663 print-spooler READ_DATA \\fs02\common\templates
+Wed 13:21:12 fs04 4663 avscan-ronin READ_DATA \\fs04\marketing\shared
+Wed 13:21:14 fs04 4663 avscan-ronin READ_DATA \\fs04\marketing\shared\archive
+Wed 13:31:47 app04 4663 print-spooler READ_DATA \\app04\common\templates
+Wed 13:32:40 fs04 4670 jortega-admin WRITE_DAC \\fs04\marketing\shared old=(MARKETING-RW:M) new=(MARKETING-RW:R)
+Wed 13:33:02 fs04 4670 jortega-admin WRITE_DAC \\fs04\marketing\shared commit
+Wed 13:36:35 fs02 4663 svarga READ_DATA \\fs02\common\templates
+Wed 13:43:31 fs04 4656 tellison WRITE_DATA \\fs04\marketing\shared\budget.xlsx result=ACCESS_DENIED
+Wed 14:05:31 print01 4663 tellison READ_DATA \\print01\common\templates
+Wed 14:05:46 print01 4663 svc-backup READ_DATA \\print01\common\templates
+Wed 14:06:46 fs02 4663 knakamura READ_DATA \\fs02\common\templates
+Wed 14:06:56 fs02 4663 print-spooler READ_DATA \\fs02\common\templates
+Wed 14:11:30 fs02 4663 svc-backup READ_DATA \\fs02\common\templates
+Wed 14:14:41 fs11 4663 rquist READ_DATA \\fs11\common\templates
+Wed 14:26:19 app04 4663 lbrandt READ_DATA \\app04\common\templates
+Wed 14:28:43 print01 4663 svc-backup READ_DATA \\print01\common\templates
+Wed 14:36:56 app04 4663 svarga READ_DATA \\app04\common\templates
+Wed 14:44:10 app04 4663 pshah READ_DATA \\app04\common\templates
+Wed 14:49:45 fs11 4663 rquist READ_DATA \\fs11\common\templates
+Wed 14:53:49 print01 4663 svc-backup READ_DATA \\print01\common\templates
+Wed 15:00:55 fs04 4656 lbrandt WRITE_DATA \\fs04\marketing\shared\filing.docx result=ACCESS_DENIED
+Wed 15:05:47 app04 4663 mhaddad READ_DATA \\app04\common\templates
+Wed 15:14:25 print01 4663 svc-backup READ_DATA \\print01\common\templates
+Wed 15:25:52 print01 4663 svarga READ_DATA \\print01\common\templates
+Wed 15:33:38 app04 4663 svc-backup READ_DATA \\app04\common\templates
+Wed 15:35:45 fs11 4663 svc-backup READ_DATA \\fs11\common\templates
+Wed 15:58:59 fs11 4663 svc-backup READ_DATA \\fs11\common\templates
+Wed 16:05:22 fs02 4663 svc-backup READ_DATA \\fs02\common\templates
+Wed 16:10:18 fs02 4663 svc-backup READ_DATA \\fs02\common\templates
+Wed 16:15:24 fs11 4663 svc-backup READ_DATA \\fs11\common\templates
+Wed 16:17:46 print01 4663 lbrandt READ_DATA \\print01\common\templates
+Wed 16:23:11 app04 4663 print-spooler READ_DATA \\app04\common\templates
+Wed 16:23:21 fs02 4663 tellison READ_DATA \\fs02\common\templates
+Wed 16:32:34 fs02 4663 dimani READ_DATA \\fs02\common\templates
+Wed 16:48:55 print01 4663 print-spooler READ_DATA \\print01\common\templates

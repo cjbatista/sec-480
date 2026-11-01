@@ -2,9 +2,7 @@
 
 Your scores are in Canvas. If anything here does not match what you think you submitted, reply on the issue in GitHub and I will take another look.
 
-## Modules 1 to 3
-
-The unit project is graded separately and is not covered here.
+## Modules 1 to 3 and Project 1
 
 ### Module 1
 
@@ -30,3 +28,18 @@ The unit project is graded separately and is not covered here.
 
 * You built the claim checker as a workflow and then ran a negative control against it: an altered quotation, an invalid type, and NO EVIDENCE on an inferred row all failed as they should, while the real quotation and a correct NO EVIDENCE passed. Almost nobody tests that their own checker can fail.
 * Your chain write-up is the clearest reasoning in the class on why a green run is not a passing run. "Success" means the check ran, not that the table passed, and zero rows would look like a pass, which is why your report prints the row count and treats zero as a failure.
+
+**Where it fell short**
+
+* Journal: headings 1, 2 and 6 say that the planning changed your approach, that validating mattered and that "cannot determine" felt honest, without a detail only doing the lab could produce. Headings 3, 4, 5, 7 and 8 do, naming the step 2 prediction, the push that failed and retried, C3 and C24.
+
+### Project 1
+
+**What stood out**
+
+* Your chain failed in the step you predicted, for a reason you did not, and you said so: "... so the step was right. The reason was wrong." Then you ran the scanner on a file built to fail, so a clean result means something.
+* Your critique gives credit and takes it back with reasons, including where the analysis was harder on the description than the wording deserved: "Partly unfair to the description, which ... already attributes the choice to the library."
+
+**Where it fell short**
+
+* Part 1: your commits carry Closes references for every Project 1 issue, but they sit on a branch that is not merged, so none of them has closed anything, and every issue is still open although the work is committed. Merging the pull request would have made the issues match the work.

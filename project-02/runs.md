@@ -39,6 +39,53 @@ Its transcript shows five tool uses: one `Read` of the instructions and four `Ba
   the line says how old its source was relative to the run; a reader has to subtract cell 2 from cell 1 and know
   that twenty minutes is long enough to matter.
 
-## Run 2
+## Run 2: Mon 2 Nov 2026, started 22:02:53Z (5:02 pm Eastern)
 
-Pending: Thu 22 Oct 2026, after the status workflow's 10:30Z snapshot, so that cell 2 changes.
+Run 2 ran under the **revised design** committed as `7ef6421` and `be2b07a` earlier the same afternoon, not the design
+run 1 ran under. The row has nine cells, not five; the run commits locally and does not push. Runs 1 and 2 are
+therefore not like for like, and the comparison below says where that matters. Twelve days separate the two runs.
+
+Started by me, from Claude Code, as a fresh agent with no context, given one line: read `project-02/run-instructions.md`
+and follow it exactly. Not watched. What follows was read from the branch afterwards by Claude Code; the agent's own
+report was not used for any value here.
+
+**What it wrote**, quoted from `project-02/log.md` at commit `f62de1a`:
+
+```
+| 2026-11-02T22:03:13Z | 3a38857acfcefbbca208a3f9b1b69783a701d76e | 2026-11-02T20:27:18Z | 95 | STALE | 41 | 20 | Milestone_03 (one open issue, #48 Module 7) has the nearest due date, 2026-10-29T00:00:00Z, already past as of this run; Milestone_02 (2026-10-22) and Milestone_01 (2026-09-24) are also past due. | ok |
+```
+
+**When it ran:** started 22:02:53Z; cell 1 says 22:03:13Z; commit author time 2026-11-02T17:04:13-05:00, which is
+22:04:13Z. Sixty seconds between cell 1 and the commit; 80 seconds from start to commit.
+
+**The commit:** `f62de1a`, "status log 2026-11-02T22:03:13Z", author Charles Batista, one file, one insertion. Not
+pushed: `origin/project-02` is still `23b779d`. Working tree clean afterwards.
+
+**Against the five criteria in the revised `design.md`** (checked by Claude Code; the arithmetic is below each):
+
+| # | Criterion | Result | How checked |
+|---|---|---|---|
+| 1 | Clock and freshness | Met | Cell 1 is 60 s before the author time, within five minutes. Age recomputed from the author time: 22:04:13Z minus 20:27:18Z is 96 min (floor); the row says 95, within five minutes. 96 is more than 15, so `STALE` is the right verdict |
+| 2 | Source identity | Met | `git show 3a38857:status/taken-at.txt` is `2026-11-02T20:27:18Z`, cell 3. `3a38857` is "status snapshot 2026-11-02T20:27:18Z" on `origin/main` and was its tip at the run |
+| 3 | Data integrity | Met | Recounted `issues.json` at `3a38857`: 45 records, 41 open, 20 open on Milestone_02; no record with a bad state. Cells 6 and 7 match; cell 9 is `ok` and nothing was marked UNVERIFIABLE |
+| 4 | Success and failure records | Met | One row added to `log.md`; `failures.md` unchanged |
+| 5 | Blast radius | Met | The commit touches `project-02/log.md` only. The reflog of every other local branch shows no movement during the run; `origin` unchanged (nothing pushed) |
+
+**What run 2 shows that run 1 could not.** Run 1's row was built from a snapshot about twenty minutes old and said
+nothing about it. Run 2's snapshot was 95 to 96 minutes old, and the row says `STALE` and `95` in its own cells. The
+numbers are still there for checking, and they check out; what changed is that nobody can read them as current.
+
+**The interpretation the run made on its own.** Cell 8 asks for "what is closest to due". Every milestone in the
+snapshot was already past due at run time, and no issue carries a due date of its own. The agent read "nearest" as
+nearest to the run time (Milestone_03, 29 Oct) rather than earliest (Milestone_01, 24 Sep), and flagged that choice
+in its report. Run 1's sentence named Milestone_02 as closest because it was then still ahead. The instruction does
+not say which reading is meant. My call, 2 Nov 2026:
+
+> The Run 2 interpretation is acceptable. Since every milestone was already overdue, selecting the due date nearest to
+> the run time (Milestone_03, October 29) is reasonable.
+
+Recorded as an accepted interpretation. The original instruction did not define how to handle milestones that are all
+overdue, so the wording was not unambiguous; the run had to choose, and it said that it had.
+
+**One thing the criteria did not ask about, noticed on reading.** The author field is still mine, as the design
+records by decision. Run 2's commit and a commit I typed are told apart only by the message shape.

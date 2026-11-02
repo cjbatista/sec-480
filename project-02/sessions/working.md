@@ -303,3 +303,44 @@ Report the commit hash and verification results, then stop.
 ```
 
 This block is the last thing in the file before the commit. Run 2 has not been started.
+
+---
+
+# Sitting 3: Mon 2 Nov 2026, 5:02 pm Eastern onward. Run 2
+
+## My instruction
+
+```
+Read `/Users/charlesbatista/SEC-480-Advanced-Topics/project-02/run-instructions.md` and follow its instructions exactly. Do not use prior conversation context or assumptions.
+```
+
+Claude Code did not run the instructions itself. It started a fresh agent with no context from the session and gave it
+that one line unchanged, so the run was not this session's work. Start 22:02:53Z; clone on `project-02` at `be2b07a`,
+clean. Not watched.
+
+## What Claude Code did afterwards
+
+Read the branch, not the agent's report: `git log`, `git show --stat`, the diff, the author time, `origin/project-02`
+(unmoved at `23b779d`), the reflog of every other local branch, the two status files at the recorded source commit,
+and a recount of `issues.json` there. Recomputed the snapshot age from the commit's author time (96 min) against the
+row's 95. Wrote the run 2 section of `runs.md` from those reads, with every criterion checked as arithmetic. One
+first attempt at the recount failed because the shell mangled the hash; rerun with the hash quoted.
+
+Left for me: the agent's reading of "closest to due" when every due date is past (nearest to now, or earliest), and
+whether `run-instructions.md` step 9 should say which. Nothing committed yet.
+
+## My decision on the run's interpretation, and the approval to commit
+
+```
+My decision: the Run 2 interpretation is acceptable. Since every milestone was already overdue, selecting the due date nearest to the run time (Milestone_03, October 29) is reasonable.
+
+Record this as an accepted interpretation, but note that the original instruction did not define how to handle milestones that are all overdue. Do not describe the wording as unambiguous.
+
+Then commit runs.md and sessions/working.md together on project-02. Verify the commit contains only those two files and the working tree is clean.
+
+Do not push, start the detection test, or modify other files. Leave the Module 4 stash untouched. Report the commit hash and stop.
+```
+
+Claude Code quoted the decision into `runs.md` under run 2 with the note that the instruction did not define the
+all-overdue case. This block is the last thing in the file before the commit. Run 2's own commit `f62de1a` is already
+on the branch; this commit adds only the write-up.

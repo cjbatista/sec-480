@@ -68,7 +68,9 @@ against about two, and whatever Opus 5.5 costs against Haiku 5.5 in usage, for w
 
 ## Committed before the run
 
-*(The commit that holds parts 1 to 3 is the evidence that the comparison and the choice came before the schedule.)*
+Parts 1 to 3 above and the approval wording below are in commit `b1ac379` on `module_04`, made 2026-11-02 13:41:15 UTC.
+The task was created at 13:41:55 UTC, forty seconds later. It ran at 15:29 UTC. The commit's own timestamp in
+`git log` is the evidence that the comparison and the choice came before the schedule.
 
 ## The approval wording
 
@@ -102,16 +104,50 @@ describes a pause that happens inside the platform, on the platform's own judgme
 person present. Those are the two different promises the lab describes, and the form shows one while the article
 shows the other.
 
-**Which sentence I am relying on, and how I would know which is true:** *(mine, pending).*
+**Which sentence I am relying on:** "I rely on the safety article's statement that Claude reviews each action before it
+runs and blocks actions it considers unsafe. The dropdown's 'Runs without asking' describes the approval experience,
+but I understand that it does not necessarily mean every action is unrestricted." *(My words, 2 Nov 2026.)*
 
 ## When it ran, and what came back
 
-*(Due time by the chosen frequency; actual time from the task's own history; the output.)*
+*Times and text in this section were read by Claude Code from the task page and the run's conversation. The clock
+comparison and the "what differs" notes are also Claude Code's. I was not watching; that is the point of the act.*
+
+**Due.** Hourly, created 8:41 AM EST (13:41:55 UTC). The task page itself said "Next run: today at 9:41 AM"
+(14:41 UTC) at creation.
+
+**What the task page said while it was late.** Reloaded at 9:46, 9:52 and 10:05 AM: "Queued to run", "Next run:
+now", "Active", "History: No runs yet". Nobody pressed "Run now".
+
+**When it actually ran.** The task's History reads "Today at 10:29 AM" (15:29 UTC). That is 48 minutes after the due
+time and 12 minutes before the next hourly slot. The run page is labelled "Ran on schedule". Its footer reads
+"Opus 5.5", "Auto". When the History entry appeared, the task page still read "Queued to run", "Next run: now", so a
+second run was already pending; it was paused before that one fired (see "How I turn it off").
+
+**What came back.** The run's first line: "I checked 24 security claims in description.md against app.py: 14 are
+supported, 1 is not, and 9 cannot be determined." The activity line: "Created 2 files, used 4 tools, ran 4 commands",
+then "Sent notification". The one *not supported* claim is the `/logout` route lacking `@login_required`, the same
+verdict as the Opus comparison chat in part 2 and the opposite of the Haiku chat. The nine *cannot determine* items
+are all library or runtime behaviour (hash algorithm, cookie signing, escaping, request size, debug mode). The run
+saved a report to the Project as `claude/evidence-review-app-security.md`, in the Skill's six-field format with line
+numbers. The full page text is in `sessions/scheduled-run-2026-11-02.md`.
+
+**What differs from the morning's Opus chat on the same instructions.** 24 claims against 26 findings; this run wrote
+a file into the Project where the chat answered inline; this run added a "Provenance" line saying the files' 2 Nov
+timestamps are upload times, which the chat did not raise.
 
 ## What I cannot tell from the result
 
-*(My words.)*
+"I cannot tell whether every action was appropriate or whether the report is completely accurate. Nobody observed the
+task while it ran, the scheduled execution happened 48 minutes later than expected, and the activity summary does not
+provide a complete visible transcript. I also cannot independently verify all 24 findings because only three were
+visible in the saved document panel." *(My words, 2 Nov 2026.)*
 
 ## How I turn it off
 
-*(Where the toggle is, and what Paused and Delete each do.)*
+The task's own page, `claude.ai/scheduled-task/<id>`, reached from the Project sidebar's "Scheduled" row or from the
+notification. Its controls are a "Run now" button and a switch labelled "Enable schedule". Switching it off is the
+pause. Claude Code did this at 10:47 AM EST (15:47 UTC) on my instruction ("Pause the scheduled task immediately after
+the required run"), 18 minutes after the run. The page then read "Paused" in place of "Active", the "Queued to run"
+and "Next run: now" lines disappeared, and History kept the single 10:29 AM entry. A reload at 10:50 AM showed the
+same. The brief says deleting the task also stops it; I did not delete it, so its history stays readable.

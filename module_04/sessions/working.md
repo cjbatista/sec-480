@@ -151,3 +151,64 @@ Continue with Module 4 Act 3.
 
 The commit below was made before the task was created, so `schedule.md` parts 1 to 3 and the approval wording predate
 the schedule. Not pushed.
+
+### The task, created
+
+| Time (UTC) | What happened | Evidence |
+|---|---|---|
+| 13:41:15 | Commit `b1ac379` on `module_04`: `account.md`, `project.md`, `schedule.md`, five session files. Not pushed | `git log`, `git show --stat` |
+| 13:41:55 | Task created from the Project page by Claude Code: name `SEC 480 M4 evidence review`, the same instruction text as the two chats, Permissions `Auto`, Model `Opus 5.5`, Trigger `Schedule`, `Hourly`, notifications on (push, email, Slack). The Project page then read "Scheduled: SEC 480 M4 evidence review · Hourly" and a toast said it was created | Screenshot read by Claude Code |
+| 13:42 | The task's own page (`/scheduled-task/trig_016kGHvdymrMDTQnCL7M7JXe`) read: "Next run: today at 9:41 AM", "Active", "History: No runs yet", "Repeats: Hourly", "Permissions: Auto, Runs without asking." The controls are a "Run now" button, which was not used, and an "Enable schedule" switch, which is the pause | Page text read by Claude Code |
+| 13:42 onward | Left alone. Claude Code set a timer to look again after 9:45 AM and did nothing else in claude.ai | this record |
+| 14:46:40 | Claude Code reloaded the task page. It read: "Queued to run", "Next run: now", "Active", "History: No runs yet". The stated 9:41 AM run had not happened five minutes after its time. Nothing clicked | Page text read by Claude Code |
+| 14:52:31 | Reloaded again. Still "Queued to run", "Next run: now", "No runs yet". Eleven minutes past the stated run time. Nothing clicked | Page text read by Claude Code |
+| 15:05:23 | Reloaded again. Still "Queued to run", "Next run: now", "No runs yet". Twenty-four minutes past the stated run time. Nothing clicked | Page text read by Claude Code |
+| 15:06 | Project page checked. Recents list the five chats from acts 2 and 3 only; no conversation from the scheduled task. Sidebar still reads "Scheduled: SEC 480 M4 evidence review · Hourly". The brief's "When it does not work" routes cover a task that runs immediately or returns nothing useful, not one that stays queued. Claude Code waits through the next hourly slot (10:41 AM) before deciding anything | Page text read by Claude Code; brief lines 338 to 350 |
+| 15:46:47 | Reloaded. History now reads "Today at 10:29 AM" (15:29 UTC), one entry. The task ran 48 minutes after its stated first time of 9:41 AM and 12 minutes before the second hourly slot. The page still reads "Queued to run", "Next run: now", so another run is pending. Claude Code moves to pause it before reading the output | Page text read by Claude Code |
+| 15:47:30 | Claude Code switched "Enable schedule" off. The page then read "Paused"; the "Queued to run" and "Next run: now" lines were gone; History still shows the single 10:29 AM entry. This is the pause Charles approved ("Pause the scheduled task immediately after the required run") | Page text read by Claude Code after the click |
+| 15:48 | Claude Code opened the History entry. It leads to chat `c296b11e-5f04-860b-b3e2-3f9c5008d3a8`, labelled "Ran on schedule", footer "Opus 5.5", "Auto". Page text captured verbatim to `sessions/scheduled-run-2026-11-02.md`. The saved document "Evidence review app security" was opened; its panel rendered only findings 1 to 3 of 24, so the full report was not read | Page text and a DOM text read by Claude Code |
+| 15:49 | Task page reloaded: still "Paused", History still one entry (10:29 AM), no "Next run" line. Pause verified | Page text read by Claude Code |
+| 15:49 | Claude Code filled the factual sections of `schedule.md`: "Committed before the run", "When it ran, and what came back", "How I turn it off". Left for Charles: "Which sentence I am relying on" and "What I cannot tell from the result". Nothing committed | `git diff` |
+
+### Charles's answers for CP9, 2 Nov 2026, about 4:06 PM EST (21:06 UTC)
+
+His message, verbatim:
+
+```
+Use the following as my proposed answers for the two remaining Act 3 questions:
+
+1. Approval sentence:
+"I rely on the safety article's statement that Claude reviews each action before it runs and blocks actions it considers unsafe. The dropdown's 'Runs without asking' describes the approval experience, but I understand that it does not necessarily mean every action is unrestricted."
+2. Limitations:
+"I cannot tell whether every action was appropriate or whether the report is completely accurate. Nobody observed the task while it ran, the scheduled execution happened 48 minutes later than expected, and the activity summary does not provide a complete visible transcript. I also cannot independently verify all 24 findings because only three were visible in the saved document panel."
+
+Preserve these answers exactly if I confirm them. Do not commit anything yet. Show me the completed schedule.md and then wait for my approval.
+```
+
+Claude Code pasted both quotes into `schedule.md` unchanged, marked "My words", and showed him the file. Pending his confirmation. Nothing committed.
+
+### Approval to commit, 2 Nov 2026, 4:07 PM EST (21:07 UTC)
+
+His message, verbatim:
+
+```
+I confirm the two answers in schedule.md as written and approve the commit.
+Commit the three specified files:
+
+* module_04/schedule.md
+* module_04/working.md
+* module_04/sessions/scheduled-run-2026-11-02.md
+
+Keep the commit on module_04.
+After committing:
+
+1. Show me the commit hash.
+2. Verify the three files are included.
+3. Confirm nothing was pushed.
+4. Confirm the scheduled task remains paused.
+5. Proceed to Act 4, but continue the same student-led workflow.
+
+Do not merge, push, or submit anything.
+```
+
+The second path is `module_04/sessions/working.md`; there is no `module_04/working.md`. Claude Code committed the file that exists. This block is the last thing in the file before the commit.

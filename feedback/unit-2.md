@@ -16,7 +16,7 @@ Your scores are in Canvas. If anything here does not match what you think you su
 
 **Where it fell short**
 
-* `module_05/sessions/working.md` quotes the three instructions that drove the evening and says "Everything below is Claude Code's work under those three lines." Module 5 marks your own direction and checking, so there is nothing of yours here to credit.
+* `module_05/sessions/working.md` quotes the three instructions that drove the evening and says "Everything below is Claude Code's work under those three lines." Module 5 marks your own direction and checking, so it earns only partial credit.
 * Journal: there is no journal/module-05.md on any branch.
 
 ### Module 6
@@ -27,7 +27,7 @@ Your scores are in Canvas. If anything here does not match what you think you su
 
 **Where it fell short**
 
-* No instruction was specific to module 6: Claude Code wrote the plan and criteria, directed the worker and logged its own interventions, and you read them afterwards. The module marks you directing the work, so it scores nothing.
+* No instruction was specific to module 6: Claude Code wrote the plan and criteria, directed the worker and logged its own interventions, and you read them afterwards. The module marks you directing the work, so it earns only partial credit.
 * Journal: your working record says the journal is yours, but there is no journal/module-06.md on any branch.
 
 ### Project 2
@@ -38,4 +38,4 @@ Your scores are in Canvas. If anything here does not match what you think you su
 
 **Where it fell short**
 
-* `project-02/sessions/working.md` says Claude Code started Project 2 on its own and drafted the design and run instructions, and only run 1 exists where the brief needs two. Project 2 marks your own design, runs and judgement, so it earns nothing.
+* `project-02/sessions/working.md` says Claude Code started Project 2 on its own and drafted the design and run instructions, and only run 1 exists where the brief needs two. Project 2 marks your own design, runs and judgement, so it earns only partial credit.

@@ -212,3 +212,67 @@ Do not merge, push, or submit anything.
 ```
 
 The second path is `module_04/sessions/working.md`; there is no `module_04/working.md`. Claude Code committed the file that exists. This block is the last thing in the file before the commit.
+
+### Act 3 committed; Act 4 opened, 2 Nov 2026, 4:08 PM EST (21:08 UTC)
+
+| What | Evidence |
+|---|---|
+| Commit `28e9a95` on `module_04`, 2026-11-02T16:07:43-05:00: `schedule.md`, `sessions/scheduled-run-2026-11-02.md`, `sessions/working.md`. Three files, 195 insertions, 5 deletions | `git show --stat` |
+| Not pushed: `origin/module_04` is still `1b71086`; local is ahead 2 (`b1ac379`, `28e9a95`) | `git status -sb` |
+| Task page reloaded after the commit: "Paused", History one entry "Today at 10:29 AM" | Page text read by Claude Code |
+| Claude Code drafted `handover.md` question 1 from the records above, labelled as its draft. Questions 2 to 4 left as "Mine. Pending." for Charles's words. Not committed | `git status` |
+
+### Charles's handover answers, 2 Nov 2026, about 4:12 PM EST (21:12 UTC)
+
+His message, verbatim:
+
+```
+Q2. What does this system depend on?The automation depends on the Project, its knowledge files, the saved Skill, the selected model, and the scheduled task remaining available and correctly configured. It also depends on the platform successfully running the scheduled task. Today's run was 48 minutes late, which showed that scheduling cannot be assumed to happen exactly on time.
+Q3. How would someone know it stopped working?I would check the scheduled task's History page and look for successful runs. Notifications can tell me when a run finishes, but they do not necessarily tell me when a scheduled run never starts. Nobody is automatically monitoring missed runs, so a failure could go unnoticed unless someone checks the task history.
+Q4. What would you change first?I would first add a way to detect missed scheduled runs and notify someone when a task does not execute within its expected time window. This would make failures easier to identify instead of relying on someone to manually inspect the task history.
+```
+
+Claude Code pasted the three answers into `handover.md` sections 2 to 4 unchanged, each marked "My words". Section 1 stays Claude Code's draft, labelled. Not committed.
+
+### Rubric check, CP1 to CP11, 2 Nov 2026, 4:15 PM EST (21:15 UTC)
+
+Run by Claude Code against the files on disk and GitHub, read-only. "Yes" means the evidence named exists; it is not a
+grade.
+
+| CP | Asks | Found | Evidence |
+|---|---|---|---|
+| CP1 | Four issues, `Milestone_02`, assigned to me, `Lab_M04`, due date in text | Yes | `gh issue view` #30 to #33: OPEN, Milestone_02, cjbatista, label Lab_M04, body matches "1 October / 9:00 pm" |
+| CP2 | Issues before the first real commit | Yes | Issues 21:43:41Z to 21:43:50Z, 21 Oct; `1b71086` at 21:44:20Z |
+| CP3 | `account.md`, my words, before / during / after | Partly mine | Sections "Before it runs", "While it runs", "After it runs". The frame and the question are mine (recorded above); the observations were written by Claude Code and the file says so in its header |
+| CP4 | Project with instructions; Skill saved and runs by name; `project.md` names both | Yes | `project.md` lines 3 to 4, "Saved as /evidence-review", "Running it by name (CP4)" |
+| CP5 | Read-back: asked, came back, lost or nothing lost | Yes | `project.md` table: 29 of 29 lines, same order, two additions named |
+| CP6 | Task exists with name, instructions, act 2 Project | Yes | Task page: name, instruction text, Project `SEC 480 P1 review` |
+| CP7 | Two models compared, a pointable difference, which is scheduled and what was given up, committed before the run | Yes | `schedule.md` parts 2 and 3 in `b1ac379` (13:41:15Z); task created 13:41:55Z; ran 15:29Z |
+| CP8 | Due time, actual time from History, what came back | Yes | `schedule.md` "When it ran": due 9:41 AM, History 10:29 AM, output summarised, full text in `sessions/scheduled-run-2026-11-02.md` |
+| CP9 | What I cannot tell, in my words, one quiet failure; approval sentences verbatim; the one relied on; how to turn off | Yes | `schedule.md`: my two quoted answers, four sources quoted, "How I turn it off" |
+| CP10 | `handover.md` covers four questions | Yes | Four sections. Q1 is Claude Code's draft from the records, labelled; Q2 to Q4 are my words |
+| CP11 | Q3 concrete: where, who, or nobody would | Yes | Q3: the History page, checked by me; notifications only on finish; "Nobody is automatically monitoring missed runs" |
+
+Open points for Charles, not fixed by Claude Code: CP3 and CP10 Q1 are Claude Code's prose inside his frame; the brief
+says "in your own words" for CP3. The PR (a container, nobody reviews it) is not opened. Nothing pushed.
+
+### Approval to commit act 4, 2 Nov 2026, 4:18 PM EST (21:18 UTC)
+
+His message, verbatim:
+
+```
+I approve committing handover.md and sessions/working.md as they currently stand.
+Keep everything on module_04.
+After committing:
+
+1. Show me the commit hash and included files.
+2. Verify nothing was pushed.
+3. Confirm the scheduled task remains paused.
+4. Give me the final Module 4 status against CP1–CP11.
+5. Identify any remaining deliverables, including journals and the unread security report.
+
+Do not open a PR, push, merge, or submit anything without my separate approval.
+After Module 4 is documented, let's assess Project 2 and determine exactly what remains to complete it.
+```
+
+This block is the last thing in the file before the commit.

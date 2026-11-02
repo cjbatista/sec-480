@@ -344,3 +344,90 @@ Do not push, start the detection test, or modify other files. Leave the Module 4
 Claude Code quoted the decision into `runs.md` under run 2 with the note that the instruction did not define the
 all-overdue case. This block is the last thing in the file before the commit. Run 2's own commit `f62de1a` is already
 on the branch; this commit adds only the write-up.
+
+## Act 3: the break run, 5:10 pm Eastern
+
+My instruction (its last line arrived cut off at "Distinguish a s"):
+
+```
+We are moving to Project 2, Act 3: the detection test.
+Work on `project-02` only. Start by reading:
+
+* `course/module_06/M06_project.md`
+* `project-02/design.md`
+* `project-02/run-instructions.md`
+* `project-02/runs.md`
+
+Use the existing Run 2 snapshot commit `3a38857` as the frozen source.
+Test objective
+Simulate a source that has stopped updating. Run the monitoring process against the same frozen snapshot again so the source data and counts remain identical while the run timestamp changes.
+Important safeguards
+
+1. Preserve Run 1 and Run 2 evidence exactly as recorded.
+2. Do not rewrite the approved design or its five criteria.
+3. Do not modify `status/`, `main`, or any other project/module branch.
+4. Do not push, open a PR, merge, or submit.
+5. Do not modify the Module 4 stash.
+6. Do not invent results or claim detection if the monitoring process does not actually detect the failure.
+
+Execution
+
+1. First inspect the Project 2 brief to confirm this is an allowed detection-test scenario.
+2. Check the current branch and working tree. Stop if not on `project-02` or if the tree is not clean.
+3. Determine the smallest safe way to make the monitoring instructions read the frozen Run 2 snapshot without changing the committed production instructions or source files.
+4. Execute the test and preserve the actual output and commit evidence.
+5. Compare the result with Run 2: source commit, snapshot timestamp, counts, freshness status, and run timestamp.
+6. Record whether the process detected that the source stopped updating. Distinguish a s
+```
+
+What Claude Code did:
+
+| Step | What | Evidence |
+|---|---|---|
+| 1 | Brief act 3 names the failure to look for as one where "the content drifted, or repeated, or went empty, or started describing something that was true last week", and says breaking it on purpose is acceptable | `M06_project.md` lines 215 to 221 |
+| 2 | Branch `project-02`, tree clean, HEAD `0bd16b1` | `git status` |
+| 3 | No change was needed. `git ls-remote origin refs/heads/main` at 22:09:55Z was still `3a38857`, the commit run 2 read, and the next snapshot is scheduled for 10:30 UTC tomorrow. Running the committed instructions unmodified therefore reads the frozen snapshot. No file, instruction or source was altered | `ls-remote`, `status.yml` cron |
+| 4 | Fresh agent with no session context, the same one line as run 2, started 22:10:10Z, not watched | this record |
+| 4 | Read back from the branch: commit `9cd75e9`, "status log 2026-11-02T22:10:23Z", author 22:11:13Z, one file, one insertion, `failures.md` unchanged, tree clean, nothing pushed (`origin/project-02` still `23b779d`), no other branch's reflog moved | `git log`, `git show --stat`, reflogs |
+| 5 | Comparison and detection written into `detection.md` (draft, uncommitted) | `detection.md` |
+
+The agent's report said it omitted a Co-Authored-By trailer because the instructions prescribe the exact message. Run
+2's agent did the same. Both are the instructions working as written.
+
+## My answer to detection question 3, verbatim
+
+```
+The evidence is in `project-02/log.md` and the Git history. Comparing the Run 2 row with the break-run row shows that both used source commit `3a38857`, the same snapshot timestamp (`20:27:18 UTC`), and identical issue counts. The run timestamps changed, but the source did not. The process reported STALE on both runs without identifying that the source had stopped updating. A person reviewing the repository afterward could detect the problem by comparing the two rows.
+```
+
+Pasted into `detection.md` section 3 unchanged. Section 4 still pending. Nothing committed.
+
+## My answer to detection question 4, verbatim
+
+```
+I cannot say exactly how long it would take me to notice. If I were not regularly checking the repository or comparing consecutive runs, I could go a week before noticing. The process does not alert me that the source has stopped updating, so I would have to notice the repeated snapshot timestamp and source commit myself.
+```
+
+Pasted into `detection.md` section 4 unchanged. `detection.md` is complete: sections 1 and 2 are Claude Code's reads of
+the branch, sections 3 and 4 are mine. Not committed; awaiting my approval.
+
+## Approval to commit act 3, verbatim
+
+```
+Approved. Commit exactly these two files together on project-02:
+
+* detection.md
+* sessions/working.md
+
+Then verify:
+
+1. The commit contains exactly those two files.
+2. The working tree is clean.
+3. The commit hash and branch are recorded.
+4. Nothing was pushed.
+5. The Module 4 stash remains untouched.
+
+Do not start Act 4, push, open a PR, merge, or submit anything. Stop after reporting the verification results.
+```
+
+This block is the last thing in the file before the commit.

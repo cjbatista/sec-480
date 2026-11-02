@@ -12,8 +12,8 @@ You are appending one record to a status log. Work only in the git clone at /Use
 10. Append exactly one line to `project-02/log.md`, after its last line, with no other change to the file, in this shape:
     `| <run time> | <source commit> | <snapshot time> | <age> | <FRESH or STALE> | <open count> | <Milestone_02 open count> | <closest-to-due sentence> | <ok, or UNVERIFIABLE list> |`
 11. Run `git add project-02/log.md` and `git commit -m "status log <run time>"`. Do not amend. Do not add any other file.
-12. Run `git push origin project-02`. If it fails, do not retry with force, do not amend, do not fetch and merge. Record the error.
-13. Report: the line you wrote, the commit hash, and the push result (succeeded, or the error verbatim).
+12. Do not push. Stop after the local commit.
+13. Report: the line you wrote, the commit hash, and the sentence "Nothing was pushed."
 
 F. Failure record. Do not write a status row. Append to `project-02/failures.md`, after its last line, this record, filling every field from what you actually observed:
 
@@ -23,8 +23,8 @@ F. Failure record. Do not write a status row. Append to `project-02/failures.md`
     * Reason: <the exact error or problem, verbatim where possible>
     * Could not verify: <every value not reached: snapshot time, open count, Milestone_02 open count, closest to due>
     * Repository changes before stopping: none
-    * Committed locally before the push was attempted; if this record is on origin, the push succeeded. <If step 4 failed, add: The fetch failed, so the push is expected to fail for the same cause.>
+    * Committed locally by the run; not pushed.
 
-    Then run `git add project-02/failures.md` and `git commit -m "status log failed <run time>"`. Then run `git push origin project-02`; if it fails, do not retry with force and do not amend. Report the record, the commit hash, and the push result verbatim. Do nothing else.
+    Then run `git add project-02/failures.md` and `git commit -m "status log failed <run time>"`. Do not push. Report the record, the commit hash, and the sentence "Nothing was pushed." Do nothing else.
 
 Do not edit any other file. Do not create or delete files. Do not touch `main` or any other branch. Do not change the headers or any existing line of `log.md` or `failures.md`.

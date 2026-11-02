@@ -106,6 +106,14 @@ Presence of the record on `origin/project-02` is the proof that it was pushed.
 
 > I want accuracy and traceability to take priority over producing a row on every run.
 
+### Note, 2 November 2026: runs no longer push
+
+* Run 1 used the original push behaviour and remains unchanged historical evidence.
+* Starting with run 2, runs commit locally but do not push.
+* This change is intentional, to preserve the separate approval requirement for external Git operations.
+* The revised `run-instructions.md` controls execution from run 2 onward. Where this revision above says a run
+  pushes, or that a failure record's presence on origin proves a push, that applies to run 1 only.
+
 ## On what schedule
 
 By hand, as `notes.md` says. Run 2 is started by me, hours after run 1 (run 1 was 21 Oct; run 2 is on or after 2 Nov).

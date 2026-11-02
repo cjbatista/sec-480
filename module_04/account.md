@@ -1,39 +1,65 @@
-# What I can see of a piece of work
+# What can be seen of a piece of work, and what must be trusted
 
-Written Wed 21 Oct 2026, after the four issues (#30 to #33) and before anything else in `module_04/`. My own account,
-not a feature list: what I, the person, can actually look at.
+Act 1. Rewritten Sun 2 Nov 2026 on my direction: "Use the before/during/after observations to help me document what
+can be verified and what must be trusted. Do not invent personal experiences or claims." The observations below are
+what this account's screens and files showed, on 24 Sep (Project 1) and 2 Nov (this module). Claude Code documented
+them; the split into verifiable and trusted is the frame I asked for. The 21 Oct version of this file was Claude Code's
+own words and is in the history at `1b71086`.
 
 ## Before it runs
 
-I can see what I wrote: the instructions, the Skill file, the schedule entry with its time and frequency, and the
-Project's settings screen with the instructions pasted in. I can see the files it will read, as they are right now.
+**Can be verified by looking:**
 
-What I cannot see is whether any of that will be what the run gets. The settings screen is the platform's claim
-that the instructions are stored. Project 1 took four tries before a read-back matched them, and the screen looked
-the same all four times. The files I can see now are not the files the run will see; they are the files as of now.
+* The instructions as I wrote them, in the repository (`project-01/project-readback.md`), and the text in the
+  Project's "Set project instructions" field, which on 2 Nov was checked by length before saving.
+* The files the run will read, as they are now: `app.py` and `description.md` in the Project's Context, each checked
+  by checksum against the repository copy.
+* The Skill, saved under a name, and the fact that typing the name in a fresh chat runs something.
+* The schedule entry: name, frequency, model, which Project it is bound to.
+
+**Must be trusted:**
+
+* That what the settings screen shows is what the run will be given. On 24 Sep the Instructions field looked filled
+  for four attempts and the first three read-backs returned nothing or a cut-off line. The screen did not change
+  between attempts; the read-back did.
+* That the saved Skill will be invoked. On 2 Nov the same message in two chats invoked it in one (Opus 5.5) and not
+  the other (Haiku 5.5), with no setting different between them except the model.
+* That the files are the files the run will see. A Context entry is a copy; the run reads the copy, not the repository.
 
 ## While it runs
 
-Nothing, really. If I am in the chat I see text arriving, and I can stop it. A scheduled run has no chat I am in.
-At most there is a status word somewhere, "running" or "completed", and that word is about the run having
-happened, not about what happened in it.
+**Can be verified by looking:** in an ordinary chat, the text arriving and the activity line above it ("Checking
+whether the saved skill request is genuine", "Looked for files"), and a sidebar marker "Used in this session: Skills:
+evidence-review" that appears when the Skill is loaded. For a scheduled run, nothing live: there is no chat open.
 
-I cannot see what it read, what it skipped, which instruction it applied and which it dropped, or whether a step
-returned empty and the next step carried on as if it had not. If it reads a stale copy of a file, that looks the
-same from outside as reading the current one.
+**Must be trusted:** everything about what it read and skipped. The activity line names a step; it does not show the
+step's input or whether the step found anything. A run that reads a stale copy looks the same as one that reads a
+current copy. On 2 Nov the by-name run announced "I read your message as setting the question" and proceeded past
+the Skill's first rule; the only way that was visible was reading the first line of the output afterwards.
 
 ## After it runs
 
-I can see the output: the text it wrote, or the commit it made. I can see the task's own history, with a time
-beside each run. If it wrote to the repository, I can see the commit and diff it against the last one.
+**Can be verified by looking:**
 
-What I cannot see is the gap between those and what I asked for. An output that is complete and an output that is
-missing a section both look finished. A time stamp the run wrote into its own output is something the run said; the
-time in the task history is something the platform recorded, and the two are not the same kind of fact. The model
-that ran is whatever the schedule names; if it says "Default", I cannot tell afterwards what that was.
+* The output text, in full, and whether its shape matches what the Skill specifies: six fields with the exact labels,
+  conclusions from a three-word list, a section headed exactly "Cannot determine from this evidence".
+* The task's own run history, with a time beside each run, recorded by the platform rather than by the run.
+* The sidebar marker saying whether the Skill was used in that session.
+* Any commit the run made, with its author time, and a diff against the previous one.
+
+**Must be trusted, or cannot be told at all:**
+
+* Whether the output is complete. A review with 13 findings and one with 26 both end with a "Cannot determine" section
+  and both look finished (2 Nov, chats A and B).
+* Whether a time inside the output is true. A run's statement of its own start time is something the run wrote; the
+  time in the task history is something the platform recorded. Only the second is evidence.
+* Which model ran, if the schedule said "Default model". The output does not say.
+* Why a step produced nothing. An empty section, an absent section and a section that was never attempted read the
+  same unless the procedure is written to say which.
 
 ## The short version
 
-Before: I can see my inputs, not what will be loaded. During: a status word, not the work. After: the result, not
-the distance between the result and the ask. Every check I can do is a comparison between two of those, which is
-why the things to compare against have to be written down before the run.
+Before: the inputs can be read, and whether they will be loaded cannot. During: a status line, not the work. After: the
+result, and the task history's clock. Every real check is a comparison between two of those, and it only works if the
+thing to compare against was written down before the run. That is why act 3's comparison and choice are committed
+before anything is scheduled.

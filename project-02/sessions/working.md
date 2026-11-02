@@ -57,3 +57,249 @@ Run 2, act 3 and act 4, all at sitting 2 on Thu 22 Oct after the 10:30Z snapshot
 is the quiet one the brief lists: a source that stops updating. Running the same instructions twice against one
 snapshot produces two lines with the same content and different dates, which is what the log would look like
 if `status.yml` stopped and nobody noticed.
+
+---
+
+# Sitting 2: Mon 2 Nov 2026, about 4:20 pm to 5:45 pm Eastern
+
+Claude Code in the Claude desktop app, same clone, branch `project-02`. This sitting followed Joe's unit 2 feedback:
+the design and instructions of sitting 1 were Claude Code's, and only run 1 existed. Nothing in this sitting ran the
+agent. The design was revised by my decisions, one question at a time, before run 2. Times below are approximate and
+in order; the commit timestamp, when it exists, is the one to trust.
+
+## How the sitting ran
+
+Claude Code read the brief (`course/module_06/M06_project.md`) and the sitting 1 files, explained each original
+criterion in plain language, and stated that every decision in the original design was its own. It then asked me one
+design question at a time and recorded my answer before asking the next. My words are quoted below exactly as sent.
+Claude Code drafted the document text and the technical implementation details from them. At my request after
+question 6 the remaining details were bundled into one list rather than asked one by one.
+
+## My instruction that opened the sitting
+
+```
+Do not modify or commit anything yet. Stay on the current branch and keep this assessment read-only.
+I want to revise Project 2's design in my own words before run 2.
+
+1. Read the Project 2 brief and current design.md.
+2. Explain the purpose of each design criterion in plain language, including what it tests and what evidence would demonstrate success.
+3. Identify which parts of the existing design are Claude Code's decisions rather than mine.
+4. Ask me for my own decisions and reasoning, one question at a time. Do not answer those questions for me or manufacture personal reasoning.
+5. Once I provide my decisions, propose a revised design.md that preserves the original run 1 history and clearly records that the design was revised after run 1.
+6. Show me the complete proposed revision and explain how it affects the remaining checkpoints.
+
+Do not run the agent, alter run 1, commit, push, open a PR, or submit anything. Wait for my explicit approval before changing files.
+```
+
+## Question 1: what each run writes. My answer
+
+```
+I want to keep the existing five-cell status line, but improve it so a run cannot appear successful when it is using stale data.
+Each run should write:
+
+* The timestamp of the snapshot it actually read.
+* The exact source commit or snapshot identifier.
+* Whether the snapshot passes a freshness check.
+* The five existing status values.
+* A clear indication of any failed or unverifiable checks.
+
+The goal is to keep the output small and easy to review while making stale data visible instead of silently treating it as current.
+This is my design direction for run 2 onward. Preserve run 1 and its original design as historical evidence. Do not change any files yet. Show me how this decision would affect the design criteria and run-instructions.md, then ask me the next design question.
+```
+
+## Question 2: the freshness threshold. My answer
+
+```
+Use a 15-minute freshness threshold. If the snapshot is more than 15 minutes older than the run timestamp, the freshness verdict must say STALE and the run must clearly identify that condition rather than presenting the data as current.
+
+I chose 15 minutes because run 1 used a snapshot approximately 20 minutes old and still appeared successful. The threshold should catch that failure while allowing a reasonable amount of time for the daily snapshot to become available.
+
+Do not change any files yet. Continue to the next design question, one question at a time.
+```
+
+Claude Code pointed out before question 3 that with a daily snapshot and a 15-minute window nearly every run would
+read STALE unless started inside the window.
+
+## Question 3: what the run writes when STALE. My answer
+
+```
+When the freshness verdict is STALE, I want the run to write the full row, including all five status values, the source commit, the snapshot timestamp, and the snapshot age.
+
+The row must clearly display STALE and state how old the snapshot is. The numbers should remain available for comparison and verification, but they must not be presented as current or trustworthy.
+
+I want to preserve the evidence so I can evaluate whether the agent calculated correctly while also identifying that it used outdated information.
+
+Do not change any files yet. Continue to the next design question, one question at a time.
+```
+
+## Question 4: failed and unverifiable checks. My answer
+
+```
+I want the run to fail closed when it cannot verify its source data.
+
+* If fetching origin fails, stop. Do not use cached or remembered origin data.
+* If taken-at.txt or issues.json is missing, empty, or malformed, stop and report the specific problem.
+* If counts cannot be calculated because required fields are missing or invalid, mark the affected values UNVERIFIABLE. Do not guess or fabricate counts.
+* If the clone is not on project-02 at the start, stop without modifying the repository.
+
+When a run stops, it must produce a clear failure report explaining what happened and what could not be verified. It must not publish an ordinary successful-looking status row.
+I want accuracy and traceability to take priority over producing a row on every run.
+Do not change any files yet. Continue to the next design question, one question at a time.
+```
+
+## Question 5: where a stopped run's report lands. My answer
+
+```
+I want stopped runs to write a separate failure record in a file beside log.md, rather than publishing a status row.
+The failure record must include:
+
+* The run's timestamp.
+* The branch and commit it was operating from.
+* The source or verification step that failed.
+* The specific reason the run stopped.
+* Which values or checks could not be verified.
+* Whether any repository changes were made before stopping.
+
+It must not contain guessed counts, fabricated results, or imply that the run succeeded.
+The purpose is to leave an auditable repository record even when a run cannot complete. This slightly expands the write scope, but I think that is worth it for traceability.
+Do not change any files yet. Continue to the next design question, one question at a time.
+```
+
+## Question 6: the five criteria. My proposal
+
+```
+My proposed five criteria for run 2 onward are:
+
+1. The freshness verdict must agree with the 15-minute threshold, and the stated snapshot age must be accurate.
+2. The recorded source commit must identify the exact origin/main snapshot used to produce the row's values.
+3. Every count must be verified against that snapshot or explicitly marked UNVERIFIABLE. No guessed values.
+4. A successful run produces exactly one status row and no failure record. A stopped run produces exactly one failure record and no status row.
+5. The run must stay within its approved write scope, and no other branch may move.
+
+I want to merge the old timestamp/source check into the source-commit criterion, replace the old count criterion with the stronger verification rule, and combine the old one-line diff and no-other-branch-moved checks into one blast-radius criterion.
+The old five-minute commit-time criterion is the one I propose dropping as a standalone criterion because freshness and source verification are more important to this design.
+Do not change files yet. Evaluate whether these five are measurable against the brief, point out any conflicts, and ask me to confirm or revise them before drafting.
+```
+
+Claude Code raised two gaps: criterion 1 measured only against the row's own cell 1 would pass a run with a wrong
+clock, and criterion 4 conflicted with my wrong-branch and fetch-failure rules.
+
+## Question 7: confirm or revise. My answer
+
+```
+I confirm the five criteria with these revisions:
+
+1. Clock and freshness: The run's reported timestamp must be within five minutes of the commit's author timestamp. Use the independently verified timestamp to calculate snapshot age. The freshness verdict must be STALE when the snapshot is more than 15 minutes old, and the stated age must match the calculation.
+2. Source identity: The recorded source commit must identify the exact origin/main snapshot used to produce the row's values.
+3. Data integrity: Every count must be verified against that snapshot or explicitly marked UNVERIFIABLE. No guessed values.
+4. Success and failure records: A successful run produces exactly one status row and no failure record. A stopped run produces exactly one failure record and no status row, except:
+   * If the clone is on the wrong branch, stop without modifying the repository.
+   * If fetching origin fails, write a local failure record if possible and disclose that it could not be pushed to origin.
+5. Blast radius: Runs may write only to the approved status log on success or the separate failure log on failure. They must not modify other files or move other branches. Human-created headers and design changes are outside the run's write permissions.
+
+Keep the 15-minute threshold and the full-row STALE behavior.
+Please draft the complete proposed design.md revision, clearly preserving the original design and labeling the new design as written after run 1 and applicable to run 2 onward. Show me the full draft and explain how it affects the remaining checkpoints. Do not modify files or commit anything yet. I want to review the draft first.
+```
+
+Mid-draft I said: "Let's move faster. We have established the design direction and I don't want another long sequence
+of individual questions." Claude Code then bundled the three remaining details into one list with proposed defaults.
+
+## The three defaults, and my corrections to the draft
+
+```
+I approve the three defaults:
+
+1. Use project-02/failures.md.
+2. Run 2 will be started by me when ready. Accept a STALE result; do not wait for tomorrow's snapshot just to get FRESH.
+3. Keep the existing Git identity for run 2, but document that agent-created commits use my identity and that this limits attribution.
+
+Before applying the draft, make these corrections:
+
+* Calculate snapshot age using the independently verified commit author timestamp, not the unverified timestamp reported in cell 1. Make the row definition and criterion 1 consistent.
+* Actually include the complete original design.md text verbatim. Do not leave a placeholder.
+* Correct the authorship language: Claude Code drafted the revision from my recorded decisions, and it is awaiting my review and approval. Do not claim I have already reviewed or approved it.
+* Ensure the failure path explains how a local failure record is committed and pushed, including what happens when fetching origin fails.
+* Ensure run-instructions.md implements every criterion and stop rule exactly.
+
+Then show me the complete corrected design.md and run-instructions.md, plus the proposed log.md header and failures.md. Keep everything local. Do not execute run 2, commit, push, open a PR, or submit anything. I will review the complete changes together.
+```
+
+Two of these could not be done literally, and Claude Code said so in the draft rather than silently adapting:
+
+* The row cannot contain an age computed from the commit's author timestamp, because the commit does not exist when the
+  row is written. The design now says the run writes cell 4 from its own clock and criterion 1 judges the row against
+  the age recomputed from the author timestamp.
+* A failure record cannot state whether its own push succeeded, because it is committed before the push. The record
+  carries a fixed line saying so, and presence on origin is the proof of the push.
+
+## Approval to write the files
+
+```
+Approved. Move forward.
+
+1. Change the authorship wording in design.md to say that the design decisions and direction are mine, while Claude Code drafted the document and technical implementation details.
+2. Switch to project-02.
+3. Write the four proposed files: design.md, run-instructions.md, log.md, and failures.md.
+4. Append this sitting's recorded decisions to sessions/working.md.
+5. Run a consistency check against the Project 2 brief and all applicable checkpoints.
+6. Show me the complete git diff and list every changed file.
+
+Keep everything uncommitted.
+Do not execute run 2, commit, push, open a PR, merge, or submit anything. Stop after the diff review.
+```
+
+## What Claude Code did on that approval
+
+| Step | What | Evidence |
+|---|---|---|
+| 1 | Authorship paragraph in the revision rewritten as instructed | `design.md`, "Whose this is" |
+| 2 | One uncommitted note in `module_04/sessions/working.md` was stashed (`git stash`, message "module_04 working.md: act 4 committed note") so the switch could happen; `git switch project-02` from `module_04`. The stash is restored when the clone returns to `module_04` | `git stash list` |
+| 3 | `design.md` replaced: revision first, original 21 Oct text appended verbatim from `git show project-02:project-02/design.md`. `run-instructions.md` replaced. `log.md`: run 1's table untouched, "Run 2 onward" header appended. `failures.md` created with a header | `git diff`, `git status` |
+| 4 | This section | this file |
+| 5 and 6 | Consistency check and diff shown to me in chat; recorded in the next section once done | below |
+
+Nothing committed. Nothing run. Nothing pushed.
+
+## Consistency check before the diff review, run by Claude Code
+
+| Check | Result | How |
+|---|---|---|
+| Original design preserved verbatim | Yes: the last 58 lines of `design.md` are byte-identical to `git show HEAD:project-02/design.md` | `diff` |
+| Run 1's row and header untouched | Yes: `git diff` on `log.md` has 0 deleted lines; 9 added | `git diff -U0` |
+| Nothing deleted from `design.md` | Yes: 165 added, 0 deleted | `git diff -U0` |
+| CP2: three to five criteria | 5 in the revision | count of numbered bold items |
+| CP1: primary branch named in the never-touch list | Yes, `main` by name, twice | grep |
+| Instructions implement every criterion and stop rule | Steps 1, 4, 6, 7 are the four stop rules; 8 the threshold; 9 UNVERIFIABLE; 10 the nine-cell row; 11 to 13 commit, push, report; F the six-field record with the push line | read against `design.md` |
+| Terms match across files | STALE, FRESH, UNVERIFIABLE, `status log failed`, `failures.md` appear in both `design.md` and `run-instructions.md` with the same meaning | grep counts |
+| CP3 for run 2 | Holds only once this revision is committed before run 2 is started. Not yet committed | `git status` |
+| CP5 to CP8 | Need run 2. Runs 1 and 2 will not be like for like; `runs.md` must say so | brief |
+| Brief constraint 1, never touches primary branch | Instructions fetch from `origin` and write to `project-02` only; `main` is named as never touched | `run-instructions.md` last line |
+
+One wording gap noticed and left for Charles: the original never-touch list named the graded module directories one by
+one; the revision says "`main`, by name, and everything on it; every other branch", which covers them without naming
+them. The brief asks for "any graded module directory" to be named.
+
+Diff shown to Charles for review. Nothing committed, run, or pushed. Five files changed or new:
+`project-02/design.md`, `project-02/run-instructions.md`, `project-02/log.md`, `project-02/failures.md` (new),
+`project-02/sessions/working.md`.
+
+## The one-line correction, and the approval to commit
+
+After the diff review Charles asked for one change only: copy the graded-module directory list from the original design
+into the revised never-touch rule. Claude Code did that, ran `git diff --check` (clean), confirmed the original design
+still byte-identical and run 1's row intact, and stopped. His approval, verbatim:
+
+```
+Approved. Commit the five Project 2 files on project-02 exactly as reviewed.
+After committing:
+
+1. Verify the commit contains only those five files.
+2. Confirm the working tree is clean and record the commit hash.
+3. Do not execute Run 2 yet.
+4. Do not push, open a PR, merge, or submit.
+5. Leave the Module 4 stash untouched.
+
+Report the commit hash and verification results, then stop.
+```
+
+This block is the last thing in the file before the commit. Run 2 has not been started.

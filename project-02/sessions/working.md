@@ -431,3 +431,73 @@ Do not start Act 4, push, open a PR, merge, or submit anything. Stop after repor
 ```
 
 This block is the last thing in the file before the commit.
+
+---
+
+# Sitting 4: Mon 2 Nov 2026, 5:17 pm Eastern. Act 4
+
+## My instruction, verbatim
+
+```
+Continue Project 2 on the existing project-02 branch.
+Start Act 4 only. Read the Project 2 brief, current design.md, run-instructions.md, log.md, runs.md, detection.md, and existing session records.
+Prepare project-02/handover.md to satisfy the brief's four handover questions and CP10–CP11. Evaluate all five design criteria against the actual evidence from Runs 1 and 2 and the break/detection run.
+Requirements:
+
+* Cite concrete repository evidence for every judgment.
+* Identify at least one criterion as the wrong thing to have asked for and explain why.
+* Do not invent my personal opinions or reflections.
+* Gather any decisions that require my judgment into one concise set of questions.
+* Do not modify existing run evidence or rewrite historical records.
+* Do not start the survey yet.
+* Do not commit, push, open a PR, merge, submit, or switch branches.
+* Leave Module 7 Act 1 evidence completely untouched.
+
+Show me the completed draft and the decisions I need to make. Stop there.
+```
+
+Claude Code noted that the Project 2 brief numbers the handover checkpoints CP12 to CP14; CP10 and CP11 are Module 4's.
+
+## What Claude Code did
+
+Drafted `handover.md`: section 1 (what it does) from the branch; section 5a, the original five criteria against run 1,
+and 5b, the revised five against run 2 and the break run, each verdict with its evidence from `runs.md`,
+`detection.md`, `git show` and the recounts. Left sections 2, 3, 4 and 5c as mine, pending, because the brief marks
+them as my judgement and the instruction says not to invent it. Not committed.
+
+## My four handover answers, verbatim
+
+```
+1. What does the project rely on being true?
+It relies on the daily snapshot workflow running on main and producing valid taken-at.txt and issues.json files. The origin remote must be reachable, and the files must be readable and parseable. The local clone must be on project-02, have a clean working tree, and have a valid Git identity. Someone must also start each run manually because the process is not scheduled.
+2. How would you know it stopped or went wrong?
+I would compare consecutive rows in log.md. If the run timestamps change but the source commit and snapshot timestamp stay the same, that indicates the source has stopped updating. I would also check failures.md for a recorded failure. If no new row appears, I would need to check whether someone actually started a run, because the process does not run automatically or alert me about missed runs.
+3. What would you change first?
+I would add a check that compares each run with the previous row and flags when the source commit and snapshot timestamp have not advanced. The break run showed that the current freshness check can report STALE without identifying that the source has stopped updating. Comparing consecutive runs would address that gap directly.
+4. Which criterion was the wrong thing to have asked for?
+I would identify revised criterion R1, the freshness check, as insufficient for the purpose I needed. It checks how old a snapshot is, but it does not check whether the source is still updating. The break run passed R1 even though the source commit and snapshot timestamp had not changed since Run 2. I should have asked for a separate source-progress check that compares consecutive runs and flags an unchanged source.
+```
+
+Pasted into `handover.md` sections 2, 3, 4 and 5c unchanged, each marked "My words", with a one-line pointer to the
+evidence added after the ones about rows. `handover.md` is complete. Not committed.
+
+## Approval to commit act 4, verbatim
+
+```
+Approved. Commit exactly these two files together on project-02:
+
+* handover.md
+* sessions/working.md
+
+After committing, verify:
+
+1. The commit contains exactly those two files.
+2. The working tree is clean.
+3. Record the full commit hash and branch.
+4. Confirm nothing was pushed and origin/project-02 is unchanged.
+5. Confirm the Module 4 stash remains untouched.
+
+Do not start survey S02, push, open a PR, merge, submit, or switch branches. Stop after reporting verification.
+```
+
+This block is the last thing in the file before the commit.

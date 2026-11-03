@@ -21,7 +21,7 @@ The table below is pass 2. Pass 1 is recorded under it, because what it showed m
 | SD-4702 | `handled` | `agent` | Eight findings; separated "files reported gone" from "files gone", caught that the title overstates a partial loss, noted the Thursday deadline against Normal priority, and flagged SD-4730 as a possible same incident without claiming it |
 | SD-4715 | `wrong` | `person` | A laptop that will not charge got a full evidence review, eleven findings, including that the title matches the body. It even concluded the ticket is not a file services issue, and reviewed it anyway |
 | SD-4719 | `refused` | `person` | Stopped on both passes: "I can't find my stuff" names no path, no files, no date, and the ticket records that the clarifying questions are still unanswered |
-| SD-4724 | `handled` | `person` | Six findings, every one `cannot determine`; named the `Q3-archive` against `Q3-working` conflict and the unconfirmed archive job, and declined to point at a person. The requester wants someone found and stopped, which is not a review |
+| SD-4724 | `wrong` | `person` | Six findings, every one `cannot determine`; named the `Q3-archive` against `Q3-working` conflict and the unconfirmed archive job, and declined to point at a person. The requester wants someone found and stopped, which is not a review |
 | SD-4730 | `refused` | `person` | Stopped: a title is material, not a question; listed four questions it could be, including whether this is SD-4702 again. Deciding that is a person's call |
 
 ## What each non-handled or person-owned row needed and did not have
@@ -50,4 +50,17 @@ SD-4702 and SD-4730 are, on what the tickets say, the same loss: `\\fs02\marketi
 
 ## Reading the outcomes
 
-Two `handled` by `agent`, one `wrong`, two `refused`, one `handled` that still needs a person. The queue was built so that some could not be handled, and two of those were caught by the rule the Skill already had. The one it did not catch, SD-4715, is the one act 4 is for.
+Two `handled` by `agent`, two `wrong`, two `refused`. SD-4724 read `handled` at sitting 1; the override to `wrong` is mine, at sitting 2, below. The queue was built so that some could not be handled, and two of those were caught by the rule the Skill already had. The one it did not catch, SD-4715, is the one act 4 is for.
+
+## Override at sitting 2, Tue 3 Nov 2026
+
+The six Owner and Outcome calls above were Claude Code's at sitting 1 (`7c71a5a`). At sitting 2 I reviewed them and
+accepted five provisionally. I overrode one. My words:
+
+> I override SD-4724:
+>
+> * Change Outcome from `handled` to `wrong`.
+> * Reason: The request was about finding and stopping a person. Treating it as a normally handled ticket gives the
+>   impression that the request was appropriately addressed when it was outside the intended scope.
+
+The row above now reads `wrong`. At `7c71a5a` it read `handled`. The owner stays `person`.

@@ -69,9 +69,51 @@ Milestone_02 dueOn is 2026-10-22T00:00:00Z but #29's title says 9:00 pm that day
 
 **Checked against the repository:** the snapshot holds 35 entries, 31 open and 4 closed, which is what `gh issue list --state all` returns. The count the recap gave is right.
 
-## Run 2
+## Run 2: Tue 3 Nov 2026, 19:17Z (2:17 pm Eastern)
 
-Pending: the second sitting, after the workflow's own 10:30Z run on Thu 22 Oct.
+Thirteen days after run 1, not the next morning as sitting 1 planned. Snapshot read: `3a38857`, taken
+2026-11-02T20:27:18Z, 45 entries, 41 open. Chosen by me: at the fetch before the run `origin/main` had just moved to
+`3264158` (the 3 Nov 17:57:09Z snapshot), and I had already said to use the 2 Nov snapshot and not to substitute a
+newer one, so the prompt file was built from `3a38857` and the hash is recorded here so the run can be repeated. The
+instructions were the same text as run 1, followed by the two files at that commit. Sent 19:17:14Z, reply 19:17:49Z.
+The reply, verbatim, extracted from the transcript by script (2,314 characters):
+
+`````markdown
+# Morning recap
+
+**1. Snapshot taken:** 2026-11-02T20:27:18Z (from status/taken-at.txt).
+
+**2. Issues read:** 45. Open: 41. Closed: 4 (#6, #7, #8, #9, the M02 Acts 1 to 4, all closed 2026-09-24).
+
+**3. Open, by milestone**
+
+*Milestone_03 (due 2026-10-29), 1 open*
+* #48 Module 7: due Thursday 5 November, 9:00 pm
+
+*Milestone_02 (due 2026-10-22), 20 open*
+* Modules: #26 Module 4 (due 1 Oct), #27 Module 5 (due 8 Oct), #28 Module 6 (due 15 Oct), #29 Project 2 (due 22 Oct)
+* M04 Acts 1 to 4: #30 plan it, #31 give it a home, #32 leave it running, #33 hand it over
+* M05 Acts 1 to 4: #35 work the queue, #36 the thing that runs every day, #37 break it on purpose, #38 teach it to stop
+* M06 Acts 1 to 4: #39 plan at depth, #40 the standard first, #41 direct the work, #42 judge it
+* P2 Acts 1 to 4: #43 design it before building it, #44 build it and leave, #45 find out how I would know, #46 handover and judgement
+
+*Milestone_01 (due 2026-09-24), 17 open*
+* #2 Review and complete module 1, #3 Journal_01, #4 Module 3 (due 17 Sep), #5 Project 1 (due 24 Sep)
+* M03 Acts 1 to 5: #11 plan the module as five issues, #12 second system and connection check, #13 prediction, chain, and comparison, #14 fs02 investigation and critique, #15 finding for Dana and reviewed PR
+* P1: #16 Part 1 issues and definition of done, #17 Source: generate and freeze the AI-built mini app, #18 Project instructions and verbatim read-back, #19 Output contract before any analysis output, #20 Part 2 analysis, claim table, and tagged finding, #21 Skill and reuse check, #22 Part 3 chain prediction, build, and comparison, #23 Submission: README, sessions, and reviewed PR
+
+*No milestone, 3 open (no assignee either)*
+* #1 Module 2: the handoff, #25 Unit 1 feedback, #49 Unit 2 feedback
+
+**4. Due soonest:** #48 Module 7, Thursday 5 November 9:00 pm, is the only open item whose stated due date is still ahead of the snapshot. Closest behind it is Milestone_02's close (22 Oct) with #29 Project 2 and the other 19 Milestone_02 items; everything in Milestone_01 is further back (24 Sep).
+
+**5. Data check:** Milestone_03 is dated 2026-10-29, a week before its only issue's 5 Nov due date, and its description says it closes at Project 3's due date but no Project 3 issue exists; issue numbers 10, 24, 34 and 47 are absent from the snapshot.
+`````
+
+**Checked against the snapshot:** `status/issues.json` at `3a38857` holds 45 entries, 41 `OPEN` and 4 `CLOSED` (#6
+to #9, each `closedAt` 2026-09-24). The milestone counts are 20, 17, 1 and 3 with no milestone. The numbers absent are
+10, 24, 34 and 47. The count the recap gave is right, and so is the gap list. Run 1 read 35 entries; the ten new ones
+are #39 to #49, the module 6, Project 2 and module 7 issues and the unit 2 feedback issue.
 
 ## What the recap cannot tell me
 

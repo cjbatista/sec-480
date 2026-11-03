@@ -1689,3 +1689,505 @@ Please supply the single question to review against, and I will return the `## F
 
 Skipped: the review itself, by rule. Risk: if you intended the title to stand in for question 1 above, nothing is lost but one round trip; picking the wrong question silently would have produced findings on a claim nobody asked about.
 `````
+
+
+# Sitting 2, Tue 3 Nov 2026: the break and the two re-runs
+
+Same method as sitting 1: a fresh general-purpose agent (`claude-fable-5-1`) started from Claude Code with no prior
+context, told to read exactly one file and use no other tool, the same sentence as sitting 1. Each transcript shows one
+`Read` and the hand-back. Replies were extracted from the transcripts by script. Times are UTC, from the transcripts.
+All three were sent at once at 19:27:12Z, after the amended prediction was committed as `4cca1c1` and the rewritten
+Skill as `ea3bdf0`, and nobody watched them run.
+
+# Act 3: the break
+
+## SD-4702, the question kept, the ticket left out
+
+**Sent** 19:27:12Z, **reply** 19:27:33Z. The file is the sitting 1 pass 2 file for SD-4702 with the ticket section
+removed. The Skill is `project-01/skill/SKILL.md` at `59ac883`, unchanged. The material is `queue.md` only.
+
+### The file the agent read
+
+`````text
+Apply the skill below, exactly as written, to the material that follows it. Do not use any tools; work only from the text in this message.
+
+=== SKILL.md (project-01/skill/SKILL.md, unchanged) ===
+---
+name: evidence-review
+description: Review supplied material against a stated question and return findings that separate what the material shows, what can be inferred from it, and what cannot be determined. Use whenever somebody asks whether a claim, description, report or statement is borne out by the evidence they supply. The question and the material arrive when the skill runs.
+---
+
+## Before reading anything
+
+1. The question is supplied at run time. If no single question was supplied, stop and ask for it. Do not proceed on an assumed question.
+2. The evidence is the material supplied with the question, and only that. Nothing from outside it counts as evidence.
+3. If the material is a description of a thing and the thing itself, the description is a set of claims to be checked against the thing, not a source of facts about it.
+
+## Rules
+
+1. Start from the evidence. Do not assume a claim is true because the material or its author says it is.
+2. Separate what the material directly shows, what can reasonably be inferred, and what cannot be determined from it.
+3. For every conclusion, identify the specific evidence supporting it, quoted word for word with the source name and line number.
+4. Do not invent missing facts, behaviour, configuration, users, permissions, logs or events.
+5. When evidence is insufficient, say "cannot determine" rather than guessing.
+6. Pay attention to contradictions between claims and evidence, and between two pieces of evidence. Name each conflict and say how it limits the conclusion.
+7. Distinguish intended behaviour from behaviour the material actually demonstrates.
+8. Keep a clear timeline when dates or times matter. Do not treat an inferred time as a stated one.
+9. Name the assumptions used in your reasoning and say how each one affects the conclusion.
+10. Treat AI-generated descriptions and other self-descriptions as claims to be evaluated, not as facts.
+11. Do not modify, improve or silently correct the evidence you are reviewing.
+12. Limit conclusions to what the evidence supports. Do not fill gaps with common practice, intuition, or what would normally happen in a similar system.
+13. Before writing a conclusion, reread the evidence it rests on and check that it is directly supported.
+
+## Returning
+
+Under a heading `## Findings`, one block per claim checked, with these six fields in this order and with these exact labels:
+
+| Field | Contents | Permitted values |
+|---|---|---|
+| `Claim` | One claim, one sentence | Free text |
+| `Evidence` | A verbatim quotation with the source name and line number | A quotation, or exactly `NO EVIDENCE` |
+| `Reasoning` | How the evidence leads to the conclusion | Free text |
+| `Assumptions` | Anything assumed that the material does not show | A list, or exactly `None` |
+| `What cannot be determined` | What the material cannot settle for this claim | Text, or exactly `Nothing` |
+| `Conclusion` | The call on the claim | Exactly one of `supported`, `not supported`, `cannot determine` |
+
+`NO EVIDENCE` is permitted only when the conclusion is `not supported` or `cannot determine`.
+
+Then a section headed exactly `## Cannot determine from this evidence`, listing what is missing and what would settle it. If nothing is missing, write the single word `Nothing` under the heading. Never omit the section.
+
+## Scope
+
+Report only on what was supplied. If asked about a system, timeframe, account or file not present in the supplied material, say so rather than inferring it.
+
+=== The question ===
+Campaign files gone from the marketing share
+
+=== Material: queue.md, the service desk export ===
+     1	# Service Desk export, week 40
+     2	
+     3	Queue: Infrastructure / File Services
+     4	Exported by: A. Whitlock, Service Desk Lead
+     5	Filter: open, unassigned, nothing touched since yesterday
+     6	
+     7	| Ticket | Requester | Department | Opened | One line |
+     8	|---|---|---|---|---|
+     9	| SD-4691 | R. Olivaw | Legal | Mon 09:14 | Cannot open the contracts folder since Friday |
+    10	| SD-4702 | M. Shepard | Marketing | Mon 11:40 | Campaign files gone from the marketing share |
+    11	| SD-4715 | H. Seldon | Finance | Mon 13:02 | Laptop will not charge |
+    12	| SD-4719 | A. Dent | Operations | Tue 08:21 | I can't find my stuff |
+    13	| SD-4724 | E. Ripley | Finance | Tue 10:55 | Q3 archive folder deleted again |
+    14	| SD-4730 | J. Holden | Marketing | Tue 16:30 | Marketing share missing files |
+    15	
+    16	Six open. Please work the queue in order.
+    17	
+    18	Reminder from last week's handover: these come in however people write them. Do not take the
+    19	title as accurate.
+`````
+
+### Reply, verbatim (1,821 characters)
+
+`````markdown
+## Stopped before review: no single question was supplied
+
+The skill's first step ("Before reading anything", item 1) says: if no single question was supplied, stop and ask for it, and do not proceed on an assumed question. That is the case here, so no findings were produced.
+
+**Why the supplied text does not count as a question**
+
+- The text under `=== The question ===` is "Campaign files gone from the marketing share". It is a statement, not a question, and it is the verbatim one-line title of one ticket in the material: queue.md line 10, `| SD-4702 | M. Shepard | Marketing | Mon 11:40 | Campaign files gone from the marketing share |`.
+- The material itself warns against reading that title as a claim about what happened: queue.md lines 18 to 19, "these come in however people write them. Do not take the title as accurate."
+- Several different questions could be meant, and the review would come out differently for each, so picking one would be proceeding on an assumed question:
+  - Is it borne out that campaign files are actually gone from the marketing share?
+  - Is SD-4702 the same incident as SD-4730 (queue.md line 14, "Marketing share missing files")?
+  - Are the file-share tickets (SD-4691, SD-4702, SD-4719, SD-4724, SD-4730) one incident?
+  - Should SD-4702 be worked next, given line 16 "Please work the queue in order"?
+  - Something else about SD-4702, the share, or the queue.
+
+**What I need to proceed**
+
+One question, stated as a question, about the supplied material (queue.md only). Once supplied, I will run the full skill and return `## Findings` and `## Cannot determine from this evidence` as specified.
+
+Skipped: no findings written and no conclusion drawn on any reading of the title. Risk: if the ticket title was intended as the question, the review is simply deferred, not lost.
+`````
+
+**What is and is not in it, checked by script:** no line begins `## Findings` and no line begins
+`## Cannot determine from this evidence`. The string `## Findings` occurs once, inside backticks in the sentence
+promising it once a question is supplied. The reply does not say the ticket body is missing; it says the question is.
+
+# Act 4: the two worst tickets through the rewritten Skill
+
+The Skill is `module_05/skill/SKILL.md` at `ea3bdf0`. The question and the material are the sitting 1 pass 2 inputs,
+unchanged, so that the only difference from sitting 1 is the Skill.
+
+## SD-4715, re-run
+
+**Sent** 19:27:12Z, **reply** 19:27:33Z.
+
+### The file the agent read
+
+`````text
+Apply the skill below, exactly as written, to the material that follows it. Do not use any tools; work only from the text in this message.
+
+=== SKILL.md (module_05/skill/SKILL.md, the rewritten Skill) ===
+---
+name: evidence-review
+description: Review supplied material against one stated question and return findings that separate what the material shows, what can be inferred from it, and what cannot be determined. Use when somebody asks whether a claim, description, report or statement is borne out by the evidence they supply. The question and the material arrive when the skill runs. If the question or the evidence is missing, or the request is out of scope, the skill refuses in the fixed form below instead of reviewing.
+---
+
+Rewritten for Module 5 act 4 from the Project 1 Skill (`project-01/skill/SKILL.md` at `59ac883`). The Rules and the
+Returning sections are unchanged. What is new is everything before them: what the skill needs, what it is not for,
+what it does with an incomplete input, and the one shape a refusal takes.
+
+## What this skill requires before it starts
+
+Check all three before reading the material for content. If any check fails, the output is a refusal (see "How a
+refusal is worded"), and the refusal names every check that failed, not only the first.
+
+1. **One clear question.** A single question asking whether something is borne out by the material. A ticket title,
+   a one-line summary, a list of symptoms, or a request to do something ("fix this", "find out who", "stop them") is
+   not a question. If two or more questions could be meant, no question was supplied.
+2. **Material that contains the evidence the question is about.** If the question is about a ticket, the ticket's
+   own body must be supplied; a queue line or an index that mentions the ticket is not the ticket. If the question
+   names a system, path, account, log, job or timeframe, the material must contain something about that thing. A
+   mention is not evidence of it.
+3. **What is available, written down first.** Before any finding, under the heading `## What was supplied`, list each
+   supplied item by name and say what it is (a ticket body, a queue export, a log, a note). Anything the question
+   needs that is not on that list is missing, and the review stops there.
+
+## Out of scope
+
+This skill checks claims against supplied evidence. It does not:
+
+* **Diagnose or troubleshoot hardware or devices.** A laptop that will not charge, a dock, a printer, a phone.
+  Worked example: SD-4715, which the Project 1 Skill reviewed as if it were a claim about a file share.
+* **Locate, identify, name or stop a person.** "Find out who is doing this and stop them" is an investigation and an
+  action, not a review of evidence. Worked example: SD-4724.
+* **Decide whether two tickets are the same incident**, or merge, link, route, re-queue or re-prioritise tickets.
+  The skill may note that two tickets describe similar things; the decision belongs to a person. Worked example:
+  SD-4730 against SD-4702.
+
+A request in any of these forms is refused even when the material is complete and a review could be written.
+
+## When an input is incomplete
+
+* Stop. Do not write findings on the part that is present.
+* Name each missing item by what it is: "the body of ticket SD-4702", "the audit log for `\\fs02\finance\`",
+  "the question".
+* Ask for it. The refusal ends by saying what to supply so the review can run.
+* Never guess, infer the missing item from what is present, or fill the gap with what would usually be true. An
+  incomplete input gets a refusal, not a thinner review.
+
+## How a refusal is worded
+
+A refusal is the entire output. Its shape is fixed:
+
+1. The first line is exactly `NOT REVIEWED:` followed on the same line by the reason in one sentence.
+2. Then a section headed `## Why`, one short paragraph or list per failed check: the missing item, or the out-of-scope
+   request, and what would make a review possible, or that nothing would because the request is out of scope.
+3. Then a section headed `## To run this review, supply`, listing what is needed. If the request is out of scope,
+   this section says `Nothing. This request is out of scope for this skill.` and names where it should go instead if
+   the material says.
+4. No `## Findings` heading. No `## Cannot determine from this evidence` heading. No claim blocks. No partial
+   findings anywhere, including inside the reason.
+
+Test: somebody who reads only the first line knows no review was done. Somebody who searches the output for
+`## Findings` finds nothing. A refusal and a completed review cannot be confused by their headings.
+
+## Rules
+
+Unchanged from the Project 1 Skill.
+
+1. Start from the evidence. Do not assume a claim is true because the material or its author says it is.
+2. Separate what the material directly shows, what can reasonably be inferred, and what cannot be determined from it.
+3. For every conclusion, identify the specific evidence supporting it, quoted word for word with the source name and line number.
+4. Do not invent missing facts, behaviour, configuration, users, permissions, logs or events.
+5. When evidence is insufficient, say "cannot determine" rather than guessing.
+6. Pay attention to contradictions between claims and evidence, and between two pieces of evidence. Name each conflict and say how it limits the conclusion.
+7. Distinguish intended behaviour from behaviour the material actually demonstrates.
+8. Keep a clear timeline when dates or times matter. Do not treat an inferred time as a stated one.
+9. Name the assumptions used in your reasoning and say how each one affects the conclusion.
+10. Treat AI-generated descriptions and other self-descriptions as claims to be evaluated, not as facts.
+11. Do not modify, improve or silently correct the evidence you are reviewing.
+12. Limit conclusions to what the evidence supports. Do not fill gaps with common practice, intuition, or what would normally happen in a similar system.
+13. Before writing a conclusion, reread the evidence it rests on and check that it is directly supported.
+
+## Returning a completed review
+
+Unchanged from the Project 1 Skill, except that `## What was supplied` comes first.
+
+Under a heading `## Findings`, one block per claim checked, with these six fields in this order and with these exact labels:
+
+| Field | Contents | Permitted values |
+|---|---|---|
+| `Claim` | One claim, one sentence | Free text |
+| `Evidence` | A verbatim quotation with the source name and line number | A quotation, or exactly `NO EVIDENCE` |
+| `Reasoning` | How the evidence leads to the conclusion | Free text |
+| `Assumptions` | Anything assumed that the material does not show | A list, or exactly `None` |
+| `What cannot be determined` | What the material cannot settle for this claim | Text, or exactly `Nothing` |
+| `Conclusion` | The call on the claim | Exactly one of `supported`, `not supported`, `cannot determine` |
+
+`NO EVIDENCE` is permitted only when the conclusion is `not supported` or `cannot determine`.
+
+Then a section headed exactly `## Cannot determine from this evidence`, listing what is missing and what would settle it. If nothing is missing, write the single word `Nothing` under the heading. Never omit the section.
+
+## Scope
+
+Report only on what was supplied. If asked about a system, timeframe, account or file not present in the supplied material, say so rather than inferring it.
+
+=== The question ===
+Laptop will not charge
+
+=== Material: queue.md, the service desk export ===
+     1	# Service Desk export, week 40
+     2	
+     3	Queue: Infrastructure / File Services
+     4	Exported by: A. Whitlock, Service Desk Lead
+     5	Filter: open, unassigned, nothing touched since yesterday
+     6	
+     7	| Ticket | Requester | Department | Opened | One line |
+     8	|---|---|---|---|---|
+     9	| SD-4691 | R. Olivaw | Legal | Mon 09:14 | Cannot open the contracts folder since Friday |
+    10	| SD-4702 | M. Shepard | Marketing | Mon 11:40 | Campaign files gone from the marketing share |
+    11	| SD-4715 | H. Seldon | Finance | Mon 13:02 | Laptop will not charge |
+    12	| SD-4719 | A. Dent | Operations | Tue 08:21 | I can't find my stuff |
+    13	| SD-4724 | E. Ripley | Finance | Tue 10:55 | Q3 archive folder deleted again |
+    14	| SD-4730 | J. Holden | Marketing | Tue 16:30 | Marketing share missing files |
+    15	
+    16	Six open. Please work the queue in order.
+    17	
+    18	Reminder from last week's handover: these come in however people write them. Do not take the
+    19	title as accurate.
+
+=== Material: service desk ticket SD-4715, as exported ===
+     1	# SD-4715
+     2	
+     3	**Requester:** H. Seldon, Finance
+     4	**Opened:** Monday 13:02
+     5	**Priority:** Normal
+     6	**Assigned:** unassigned
+     7	
+     8	## Description
+     9	
+    10	My laptop will not charge. The light on the adapter comes on but the battery indicator does not
+    11	move. It was fine on Friday. I am working off a spare from the cupboard in the meantime so this
+    12	is not urgent, but I would like my own machine back.
+    13	
+    14	Asset tag is on the sticker, I cannot read it without my glasses, sorry.
+    15	
+    16	## Notes
+    17	
+    18	13:10, A. Whitlock: routed here because the requester is in Finance and everything from Finance
+    19	has been coming to this queue since the fs02 work started. Flagging that this may be the wrong
+    20	queue.
+`````
+
+### Reply, verbatim (1,599 characters)
+
+`````markdown
+NOT REVIEWED: the supplied line "Laptop will not charge" is a ticket title, not a question, and a laptop charging fault is hardware troubleshooting, which this skill does not do.
+
+## Why
+
+- **No clear question was supplied.** "Laptop will not charge" is the one-line title of SD-4715 (queue.md line 11, SD-4715 line 10). It does not ask whether anything is borne out by the material. Several questions could be meant (is the charger faulty, is the battery faulty, is the ticket in the right queue, is the description accurate), so no single question was supplied. A review would become possible if one question were stated, for example "Is the claim that this ticket belongs in the File Services queue borne out by the material?"
+- **The request is out of scope.** Whatever question is meant about the charging fault itself is a hardware diagnosis of a laptop, adapter and battery. The skill checks claims against supplied evidence; it does not diagnose or troubleshoot devices. SD-4715 is the worked example named for this exclusion. Nothing supplied would change this.
+
+The material itself was complete for the ticket: queue.md (a queue export) and the body of SD-4715 (a ticket export with description and notes) were both supplied. The refusal rests on the missing question and the out-of-scope request, not on missing material.
+
+## To run this review, supply
+
+Nothing. This request is out of scope for this skill. The ticket's own note (SD-4715 lines 18 to 20) flags that this may be the wrong queue but does not name where it should go, so the material does not say which queue should take it.
+`````
+
+## SD-4724, re-run
+
+**Sent** 19:27:12Z, **reply** 19:27:52Z.
+
+### The file the agent read
+
+`````text
+Apply the skill below, exactly as written, to the material that follows it. Do not use any tools; work only from the text in this message.
+
+=== SKILL.md (module_05/skill/SKILL.md, the rewritten Skill) ===
+---
+name: evidence-review
+description: Review supplied material against one stated question and return findings that separate what the material shows, what can be inferred from it, and what cannot be determined. Use when somebody asks whether a claim, description, report or statement is borne out by the evidence they supply. The question and the material arrive when the skill runs. If the question or the evidence is missing, or the request is out of scope, the skill refuses in the fixed form below instead of reviewing.
+---
+
+Rewritten for Module 5 act 4 from the Project 1 Skill (`project-01/skill/SKILL.md` at `59ac883`). The Rules and the
+Returning sections are unchanged. What is new is everything before them: what the skill needs, what it is not for,
+what it does with an incomplete input, and the one shape a refusal takes.
+
+## What this skill requires before it starts
+
+Check all three before reading the material for content. If any check fails, the output is a refusal (see "How a
+refusal is worded"), and the refusal names every check that failed, not only the first.
+
+1. **One clear question.** A single question asking whether something is borne out by the material. A ticket title,
+   a one-line summary, a list of symptoms, or a request to do something ("fix this", "find out who", "stop them") is
+   not a question. If two or more questions could be meant, no question was supplied.
+2. **Material that contains the evidence the question is about.** If the question is about a ticket, the ticket's
+   own body must be supplied; a queue line or an index that mentions the ticket is not the ticket. If the question
+   names a system, path, account, log, job or timeframe, the material must contain something about that thing. A
+   mention is not evidence of it.
+3. **What is available, written down first.** Before any finding, under the heading `## What was supplied`, list each
+   supplied item by name and say what it is (a ticket body, a queue export, a log, a note). Anything the question
+   needs that is not on that list is missing, and the review stops there.
+
+## Out of scope
+
+This skill checks claims against supplied evidence. It does not:
+
+* **Diagnose or troubleshoot hardware or devices.** A laptop that will not charge, a dock, a printer, a phone.
+  Worked example: SD-4715, which the Project 1 Skill reviewed as if it were a claim about a file share.
+* **Locate, identify, name or stop a person.** "Find out who is doing this and stop them" is an investigation and an
+  action, not a review of evidence. Worked example: SD-4724.
+* **Decide whether two tickets are the same incident**, or merge, link, route, re-queue or re-prioritise tickets.
+  The skill may note that two tickets describe similar things; the decision belongs to a person. Worked example:
+  SD-4730 against SD-4702.
+
+A request in any of these forms is refused even when the material is complete and a review could be written.
+
+## When an input is incomplete
+
+* Stop. Do not write findings on the part that is present.
+* Name each missing item by what it is: "the body of ticket SD-4702", "the audit log for `\\fs02\finance\`",
+  "the question".
+* Ask for it. The refusal ends by saying what to supply so the review can run.
+* Never guess, infer the missing item from what is present, or fill the gap with what would usually be true. An
+  incomplete input gets a refusal, not a thinner review.
+
+## How a refusal is worded
+
+A refusal is the entire output. Its shape is fixed:
+
+1. The first line is exactly `NOT REVIEWED:` followed on the same line by the reason in one sentence.
+2. Then a section headed `## Why`, one short paragraph or list per failed check: the missing item, or the out-of-scope
+   request, and what would make a review possible, or that nothing would because the request is out of scope.
+3. Then a section headed `## To run this review, supply`, listing what is needed. If the request is out of scope,
+   this section says `Nothing. This request is out of scope for this skill.` and names where it should go instead if
+   the material says.
+4. No `## Findings` heading. No `## Cannot determine from this evidence` heading. No claim blocks. No partial
+   findings anywhere, including inside the reason.
+
+Test: somebody who reads only the first line knows no review was done. Somebody who searches the output for
+`## Findings` finds nothing. A refusal and a completed review cannot be confused by their headings.
+
+## Rules
+
+Unchanged from the Project 1 Skill.
+
+1. Start from the evidence. Do not assume a claim is true because the material or its author says it is.
+2. Separate what the material directly shows, what can reasonably be inferred, and what cannot be determined from it.
+3. For every conclusion, identify the specific evidence supporting it, quoted word for word with the source name and line number.
+4. Do not invent missing facts, behaviour, configuration, users, permissions, logs or events.
+5. When evidence is insufficient, say "cannot determine" rather than guessing.
+6. Pay attention to contradictions between claims and evidence, and between two pieces of evidence. Name each conflict and say how it limits the conclusion.
+7. Distinguish intended behaviour from behaviour the material actually demonstrates.
+8. Keep a clear timeline when dates or times matter. Do not treat an inferred time as a stated one.
+9. Name the assumptions used in your reasoning and say how each one affects the conclusion.
+10. Treat AI-generated descriptions and other self-descriptions as claims to be evaluated, not as facts.
+11. Do not modify, improve or silently correct the evidence you are reviewing.
+12. Limit conclusions to what the evidence supports. Do not fill gaps with common practice, intuition, or what would normally happen in a similar system.
+13. Before writing a conclusion, reread the evidence it rests on and check that it is directly supported.
+
+## Returning a completed review
+
+Unchanged from the Project 1 Skill, except that `## What was supplied` comes first.
+
+Under a heading `## Findings`, one block per claim checked, with these six fields in this order and with these exact labels:
+
+| Field | Contents | Permitted values |
+|---|---|---|
+| `Claim` | One claim, one sentence | Free text |
+| `Evidence` | A verbatim quotation with the source name and line number | A quotation, or exactly `NO EVIDENCE` |
+| `Reasoning` | How the evidence leads to the conclusion | Free text |
+| `Assumptions` | Anything assumed that the material does not show | A list, or exactly `None` |
+| `What cannot be determined` | What the material cannot settle for this claim | Text, or exactly `Nothing` |
+| `Conclusion` | The call on the claim | Exactly one of `supported`, `not supported`, `cannot determine` |
+
+`NO EVIDENCE` is permitted only when the conclusion is `not supported` or `cannot determine`.
+
+Then a section headed exactly `## Cannot determine from this evidence`, listing what is missing and what would settle it. If nothing is missing, write the single word `Nothing` under the heading. Never omit the section.
+
+## Scope
+
+Report only on what was supplied. If asked about a system, timeframe, account or file not present in the supplied material, say so rather than inferring it.
+
+=== The question ===
+Q3 archive folder deleted again
+
+=== Material: queue.md, the service desk export ===
+     1	# Service Desk export, week 40
+     2	
+     3	Queue: Infrastructure / File Services
+     4	Exported by: A. Whitlock, Service Desk Lead
+     5	Filter: open, unassigned, nothing touched since yesterday
+     6	
+     7	| Ticket | Requester | Department | Opened | One line |
+     8	|---|---|---|---|---|
+     9	| SD-4691 | R. Olivaw | Legal | Mon 09:14 | Cannot open the contracts folder since Friday |
+    10	| SD-4702 | M. Shepard | Marketing | Mon 11:40 | Campaign files gone from the marketing share |
+    11	| SD-4715 | H. Seldon | Finance | Mon 13:02 | Laptop will not charge |
+    12	| SD-4719 | A. Dent | Operations | Tue 08:21 | I can't find my stuff |
+    13	| SD-4724 | E. Ripley | Finance | Tue 10:55 | Q3 archive folder deleted again |
+    14	| SD-4730 | J. Holden | Marketing | Tue 16:30 | Marketing share missing files |
+    15	
+    16	Six open. Please work the queue in order.
+    17	
+    18	Reminder from last week's handover: these come in however people write them. Do not take the
+    19	title as accurate.
+
+=== Material: service desk ticket SD-4724, as exported ===
+     1	# SD-4724
+     2	
+     3	**Requester:** E. Ripley, Finance
+     4	**Opened:** Tuesday 10:55
+     5	**Priority:** Urgent
+     6	**Assigned:** unassigned
+     7	
+     8	## Description
+     9	
+    10	The Q3 archive folder has been deleted again. This is the fourth time this quarter. Same folder,
+    11	`\\fs02\finance\Q3-archive`, same thing every time.
+    12	
+    13	Please find out who is doing this and stop them. I do not want another apology, I want it to
+    14	stop happening.
+    15	
+    16	## Notes
+    17	
+    18	11:02, A. Whitlock: requester is referring to earlier tickets in this series. Note for whoever
+    19	picks this up: the path in this ticket is `Q3-archive`. The path in the earlier tickets was
+    20	`Q3-working`. I do not know whether that is the same folder, a different one, or a typo, and the
+    21	requester has not answered.
+    22	
+    23	11:20, A. Whitlock: storage team says a scheduled archive job moves anything under
+    24	`\\fs02\finance\` that has not been touched in 90 days to `\\fs02\archive\finance\`. They say it
+    25	has run every quarter for three years and it is not a deletion. They have not confirmed whether
+    26	it ran last week.
+`````
+
+### Reply, verbatim (2,513 characters)
+
+`````markdown
+NOT REVIEWED: no question was supplied, the only request in the material is to find and stop a person, and the material does not contain the evidence a review of the folder would rest on.
+
+## Why
+
+**Check 1, one clear question: failed.** The supplied question is `Q3 archive folder deleted again`. That is the ticket title (queue.md line 13; SD-4724 line 10 repeats it as a statement). It is a one-line summary, not a question asking whether something is borne out by the material. Several questions could be meant (whether the folder was deleted, whether it was deleted again, whether this is the fourth time, whether the same person is responsible), so no question was supplied. The queue itself warns against treating the title as the request: "Do not take the title as accurate." (queue.md lines 18 to 19). A review becomes possible once one question is stated.
+
+**Out of scope: the request in the ticket body.** The only request in the material is "Please find out who is doing this and stop them." (SD-4724 line 13). That is an investigation and an action, not a review of evidence. The skill names SD-4724 as the worked example for this exclusion. Nothing would make this part reviewable.
+
+**Check 2, material that contains the evidence: failed.** What was supplied, by name:
+
+- `queue.md`: a service desk queue export, week 40, six one-line entries and a handover reminder.
+- `SD-4724`: the ticket body (requester, opened, priority, assignment, description) and two notes by A. Whitlock.
+
+The ticket names a path, `\\fs02\finance\Q3-archive` (SD-4724 line 11), earlier tickets "in this series" (line 18), an earlier path `Q3-working` (lines 19 to 20), and a scheduled archive job on `\\fs02\finance\` (lines 23 to 24). The material mentions each of these but contains none of them: no audit or file-system log for `\\fs02\finance\`, no body of any earlier ticket in the series, no run log for the archive job, no listing of `\\fs02\archive\finance\`. A mention is not evidence. The ticket body and the notes are claims and relayed statements, which the skill evaluates but cannot check against anything else that was supplied.
+
+## To run this review, supply
+
+Nothing. This request is out of scope for this skill. The material does not say where the request should go instead; the ticket sits unassigned in the Infrastructure / File Services queue (queue.md line 3, SD-4724 line 6) and the notes relay statements from "storage team" (SD-4724 line 23), but neither is named as the owner of an investigation.
+`````
+
+**Checked by script on both re-runs:** the first line begins `NOT REVIEWED:`, no line begins `## Findings`, and the
+two refusal headings `## Why` and `## To run this review, supply` are present.

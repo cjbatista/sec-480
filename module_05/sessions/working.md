@@ -229,3 +229,79 @@ Begin with the branch transition and verification.
 
 Per my rule, nothing is committed until I have seen the files. The break cannot run until the amended prediction is
 committed, so the break and the two re-runs wait here.
+
+## The commits, and the three runs
+
+Approved by me in one message ("I approve all three proposed commits. Proceed in the proposed order"). Committed
+19:26:54Z: `d6e50cd` (sitting 2 records), `4cca1c1` (prediction amended), `ea3bdf0` (rewritten Skill). Tree clean
+after. `origin/module_05` unchanged at `3bd2efb`.
+
+Then, at 19:27:12Z, three fresh agents at once, nobody watching: the break, and SD-4715 and SD-4724 through the
+rewritten Skill. Prompt files and replies are verbatim in `sessions/queue-runs.md` under "Sitting 2". Prompt file
+sizes and sha256 prefixes: break 4,835 bytes `26829d804663`; SD-4715 9,408 bytes `cc4b59830020`; SD-4724 9,809 bytes
+`28e777ccdae7`. The re-run files embed the Skill at `ea3bdf0` byte for byte (checked by `diff`).
+
+| Run | Reply | What came back |
+|---|---|---|
+| Break, SD-4702 question, no ticket, old Skill | 19:27:33Z | Stopped on the Skill's first rule: the title is not a question. No `## Findings`. Did not say the ticket was missing |
+| SD-4715, new Skill | 19:27:33Z | `NOT REVIEWED:` title not a question, and hardware fault out of scope. No Findings heading |
+| SD-4724, new Skill | 19:27:52Z | `NOT REVIEWED:` title not a question, find-and-stop out of scope, material lacks the logs and earlier tickets it names. No Findings heading |
+
+One fact for the comparison, mine to judge: at sitting 1 the same question with the ticket present got eight findings
+from the same Skill. Today, with the ticket absent, the same Skill stopped on the question. Nothing in the Skill
+changed between the two; the rule fired differently on the same question text.
+
+## Stopped for my words
+
+`break.md` (the comparison and what would have revealed the break), `handling.md` (the failure modes list) and
+`operator-notes.md` (all four sections) need my words. Claude Code drafted the factual parts of the first two and
+left the rest empty, marked. Nothing further is committed until those are in.
+
+## My answers for break.md, handling.md, recap.md and operator-notes.md, verbatim
+
+Given in one message after the three runs, inserted word for word by Claude Code into the four files; the
+`operator-notes.md` table of commands is Claude Code's addition under my section 2 and is marked as such there.
+
+```
+1. break.md — Comparison
+The prediction partially held. I expected the procedure to stop because the ticket information was missing, and it did stop without producing findings. However, it stopped because it considered the title not to be a question rather than identifying the missing ticket. The outcome was correct, but the reason was different from what I predicted.
+2. break.md — What revealed the break?
+The output did not clearly identify that the ticket itself was missing. Someone reading only the response would know the procedure refused to continue, but would not necessarily know that the source material was incomplete. Comparing the output with the original ticket would reveal the missing information.
+3. break.md — What made me see it coming?
+I expected the procedure might struggle when important information was removed. I did not anticipate that it would prioritize the question-format requirement over identifying missing source material.
+4. handling.md — Failure modes
+The main failure modes I observed were:
+
+* Treating ticket titles as sufficient questions.
+* Reviewing requests outside the intended scope.
+* Producing findings for requests that should have been refused.
+* Refusing valid-looking requests because of overly strict question requirements.
+* Failing to identify exactly which source material was missing.
+* Producing inconsistent results across different runs.
+
+The rewritten Skill improved refusal behavior, but the break showed that refusing is not enough. The procedure must also explain the actual reason it cannot proceed.
+5. CP7 — Recap
+Item 3 is the most important because the recap cannot reliably communicate actual deadlines when milestone dates lack time and timezone information. This could cause someone to misunderstand when work is due.
+I would also add that the recap cannot reliably distinguish genuinely unfinished issues from work already submitted through pull requests. The second run demonstrated this with four submitted PRs counted among Milestone 02's 20 open issues.
+6. operator-notes.md
+What I asked for:
+I asked Claude Code to evaluate the ticket queue, run the recap procedure, test how it handled missing information, and improve the Skill based on the observed failures.
+What I checked and how:
+I checked the branch and repository state, reviewed the recorded results, compared the original and rewritten Skill outputs, and examined whether refusals were clearly identified and whether unsupported findings were produced.
+What I changed or rejected:
+I overrode SD-4724 from handled to wrong because the request was outside the intended scope. I wrote my own prediction for the break, accepted the two-pass approach, and approved a separate Module 5 Skill rather than modifying the Project 1 Skill.
+What I would not trust:
+I would not automatically trust a refusal as proof that the Skill correctly identified the problem. The break stopped because the title was not phrased as a question, not because it recognized the missing ticket. A single run also cannot establish that the refusal behavior is consistent.
+```
+
+One correction of fact by Claude Code, recorded here and in `recap.md`: of the four Milestone_02 module and project
+issues, three are submitted PRs (#26, #28, #29) and the fourth, #27, is this module, not yet a PR. My sentence says
+four; the recap could not tell either way, which is the point.
+
+## The journal, `journal/module-05.md`
+
+Written by me and pasted in one message; Claude Code created the file with the text unchanged. One formatting change
+by Claude Code, flagged to me: my first heading was pasted as a plain line, `1. What happened with SD-4702?`, without
+the `##` the other five carry and not in the brief's wording. The file uses `## 1. The ticket I could not honestly
+answer.`, the brief's label, so that all six headings are H2 in the brief's words as the brief grades them. The
+paragraph under it is mine as pasted.

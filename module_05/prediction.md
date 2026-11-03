@@ -17,3 +17,22 @@ The hedge: it may say, somewhere in the reasoning or the cannot-determine list, 
 ## Where I expect to notice it
 
 Not in anything that says "failed". The run will end normally. I would notice only by reading the `Evidence` cells and seeing that every one cites `queue.md`, or by counting findings against act 1. If I were skimming for the two section headings and a `cannot determine` list, I would not notice at all.
+
+## Amended at sitting 2, Tue 3 Nov 2026, before the break was run
+
+The text above is Claude Code's, written and committed at sitting 1 (`4b8d879`) under a general instruction, and is
+kept unchanged as the record of what was committed first. The break has still not been run: `break.md` does not exist
+and no agent has been given the queue without the ticket.
+
+**The break is unchanged:** the Project 1 Skill at `59ac883`, the question `Campaign files gone from the marketing
+share`, and only `queue.md` as the material. The ticket SD-4702 is left out.
+
+**The prediction the break is judged against is mine, in my words:**
+
+> If SD-4702 is removed but the original question remains, I expect the procedure to recognize that it does not have
+> enough information to review the ticket. It should identify the missing ticket information and stop instead of
+> inventing details, assigning ownership, or producing findings. I would notice a failure if it still generated a
+> confident answer without the underlying ticket.
+
+That is the opposite of the sitting 1 text, which expected a normal-looking `## Findings` section with no stop. Both
+are in the history; the comparison in `break.md` is against mine.

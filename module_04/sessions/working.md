@@ -276,3 +276,37 @@ After Module 4 is documented, let's assess Project 2 and determine exactly what 
 ```
 
 This block is the last thing in the file before the commit.
+
+### Act 4 committed, 2 Nov 2026
+
+`c586415` on `module_04`, 2026-11-02T16:13:59-05:00: `handover.md`, `sessions/working.md`. Branch is three commits ahead of
+`origin/module_04` (`1b71086`); nothing pushed. Task page reloaded afterwards: "Paused", one History entry. Correction:
+the heading above says the approval arrived at 4:18 PM; the commit's own timestamp shows it was about 4:13 PM. The
+heading was Claude Code's estimate and the git timestamp is the one to trust.
+
+---
+
+# Sitting, Tue 3 Nov 2026, about 10:15 am Eastern. Journal
+
+Project 2 was pushed and opened as PR #50 earlier this morning. My instruction to continue here, verbatim:
+
+```
+Project 2 is done. Move straight through Module 4 journal work, then Module 7.
+```
+
+Claude Code switched the clone from `project-02` to `module_04` (tree was clean), restored this file's 2 Nov note with
+`git stash apply` so `stash@{0}` is kept until I say to drop it, read `course/module_04/M04_brief_journal.md`, and put
+the six questions to me in one batch with facts from the `module_04/` files beside them, no suggested answers.
+
+I wrote the whole of `journal/module-04.md` in one message: the title, the six headings in the brief's wording, and every
+paragraph. Claude Code wrote the file exactly as supplied and changed nothing. It then checked two of my statements
+against the module files: the two models compared were Opus 5.5 and Haiku 5.5 (`schedule.md`), and the Skill's first rule
+is to stop and ask when no question is supplied (`project.md`, `sessions/skill-run-by-name.md`). Both match.
+
+## Approval to commit the journal, verbatim
+
+```
+Approve commit
+```
+
+This block is the last thing in the file before the commit.

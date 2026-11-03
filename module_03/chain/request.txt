@@ -1,0 +1,2 @@
+table: module_03/critique.md
+evidence: course/module_03/M03_evidence

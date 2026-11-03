@@ -1,0 +1,60 @@
+# Module 3, act 2: the second system.
+# When a file lands in module_03/connection/in/, echo it back into module_03/connection/out/
+# with its sha256, the run id and the time, and show the same echo on the run's summary page.
+name: connection-check
+
+on:
+  push:
+    branches: [module_03]
+    paths: ["module_03/connection/in/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: connection-check
+  cancel-in-progress: false
+
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Echo every new or changed input
+        run: |
+          mkdir -p module_03/connection/out
+          echo "## connection-check, run ${{ github.run_id }}" >> "$GITHUB_STEP_SUMMARY"
+          processed=0
+          for f in module_03/connection/in/*.txt; do
+            [ -e "$f" ] || continue
+            name=$(basename "$f")
+            out="module_03/connection/out/$name"
+            sha=$(sha256sum "$f" | cut -d' ' -f1)
+            if [ -e "$out" ] && grep -q "input_sha256: $sha" "$out"; then
+              continue
+            fi
+            {
+              echo "input_file: $f"
+              echo "input_sha256: $sha"
+              echo "run_id: ${{ github.run_id }}"
+              echo "triggered_by_commit: ${{ github.sha }}"
+              echo "pushed_by: ${{ github.actor }}"
+              echo "echoed_at_utc: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+              echo "content:"
+              cat "$f"
+            } > "$out"
+            { echo; echo '```'; cat "$out"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            processed=$((processed+1))
+          done
+          echo "processed=$processed" >> "$GITHUB_ENV"
+          echo "Files echoed this run: $processed" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Write the echoes back to the branch
+        if: env.processed != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add module_03/connection/out
+          git commit -m "connection-check: echo from run ${{ github.run_id }}"
+          git push origin HEAD:${{ github.ref_name }}

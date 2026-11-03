@@ -126,3 +126,16 @@ Traced to the two files it reads, not to how it was asked.
 5. **Anything about the work itself.** Which branch holds what, what is committed, what is pushed. The snapshot is issues only.
 
 The one the lab points at is number 3. Comparing the digest against the lab I was reading: the lab says 9:00 pm, the digest says midnight UTC, and the digest cannot know it is wrong.
+
+## Which one matters, in my words, sitting 2
+
+> Item 3 is the most important because the recap cannot reliably communicate actual deadlines when milestone dates
+> lack time and timezone information. This could cause someone to misunderstand when work is due.
+>
+> I would also add that the recap cannot reliably distinguish genuinely unfinished issues from work already submitted
+> through pull requests. The second run demonstrated this with four submitted PRs counted among Milestone 02's 20
+> open issues.
+
+The four are #26 (module 4, PR #51), #27 (module 5, this branch, not yet a PR), #28 (module 6, PR #47) and #29
+(Project 2, PR #50); three of the four are submitted and the fourth is this module. Claude Code's count, from the
+open PR list on 3 Nov.

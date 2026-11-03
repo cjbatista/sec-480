@@ -1,0 +1,48 @@
+# Project 1, part 3: the chain.
+# When project-01/chain/request.txt changes on project_01, run Bandit over project-01/source/,
+# write its report to project-01/chain/out/report.md, and commit the report back to the branch.
+name: source-scan
+
+on:
+  push:
+    branches: [project_01]
+    paths: ["project-01/chain/request.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: source-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the scanner
+        run: pip install bandit
+
+      - name: Scan the frozen source
+        run: |
+          mkdir -p project-01/chain/out
+          {
+            echo "# Bandit report"
+            echo
+            echo "Run ${{ github.run_id }} on ${{ github.sha }}, request: $(cat project-01/chain/request.txt)"
+            echo
+            echo '```'
+            bandit -r project-01/source -f txt
+            echo '```'
+          } > project-01/chain/out/report.md
+          cat project-01/chain/out/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit the report back to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add project-01/chain/out/report.md
+          git commit -m "source-scan: report from run ${{ github.run_id }}"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}

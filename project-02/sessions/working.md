@@ -501,3 +501,156 @@ Do not start survey S02, push, open a PR, merge, submit, or switch branches. Sto
 ```
 
 This block is the last thing in the file before the commit.
+
+---
+
+# Sitting 5: Mon 2 Nov 2026, 5:27 pm Eastern, and Tue 3 Nov 2026, about 9:30 am Eastern. Survey S02
+
+## My instruction, verbatim, Mon 2 Nov 5:27 pm Eastern
+
+```
+We are finishing Project 2 in the SEC-480 repository.
+Current branch: `project-02`
+Task: Prepare Survey S02 for my answers. Do not fill it out for me.
+
+1. Read:
+   * `course/module_06/M06_survey.md`
+   * `surveys/S01.md`
+   * The Project 2 brief and relevant existing Project 2 records, only as needed to understand the survey instructions.
+2. Copy `course/module_06/M06_survey.md` exactly to `surveys/S02.md`. Preserve all original questions, headings, instructions, and formatting. Do not silently rewrite or omit anything.
+3. Check the copy against the source:
+   * Confirm every question and heading is present.
+   * Confirm the instructions about completing it in one sitting and comparing only against my own S01 answers are preserved.
+   * Identify any questions that require my own reflection or judgment.
+4. Show me the complete S02 survey so I can answer it. You may explain what a question is asking, but do not suggest, invent, prefill, or infer my answers from prior conversations, project evidence, or your own assessment.
+5. Do not modify S01 or any other coursework files.
+
+Governance:
+
+* Do not commit.
+* Do not push.
+* Do not open a PR or merge.
+* Do not submit anything.
+* Do not switch branches.
+* Do not modify Project 2 run evidence or historical records.
+* Do not inspect, read, or modify anything under `course/module_07/evidence/cjbatista/`. Module 7 Act 1 is explicitly no-AI.
+* Leave the Module 4 stash untouched.
+
+When the copy is verified, show me the complete survey and stop. I will provide the answers in one sitting.
+```
+
+## What Claude Code did, 2 Nov
+
+* Copied `course/module_06/M06_survey.md` to `surveys/S02.md` on `project-02` and checked it with `cmp`: byte-identical,
+  5813 bytes, 146 lines, 8 headings, 16 rating rows in Part 1, 5 in Part 3, 9 numbered pick or rating questions.
+* `surveys/S01.md` does not exist on any branch. The first survey is `surveys/module-03.md` on branch `module_03`. It was
+  not read, and the branch was not switched to.
+* Showed me the complete survey and stopped. No answer was suggested or prefilled.
+
+## My instruction, verbatim, Tue 3 Nov, about 9:15 am Eastern (survey section of the day's plan)
+
+The day's plan covered all remaining coursework. The part that governs this sitting:
+
+```
+Survey S02
+The copy should already exist at `surveys/S02.md`.
+
+1. Verify it against `course/module_06/M06_survey.md`.
+2. Do not read or retrieve S01 before I complete S02.
+3. Present the complete survey.
+4. I will answer it in one sitting without looking anything up.
+5. Record my answers exactly as supplied.
+6. Do not suggest ratings or choices.
+7. Show me the completed survey.
+8. Obtain approval before committing.
+
+The first survey is `surveys/module-03.md` on branch `module_03`, not `surveys/S01.md`. Do not switch branches or inspect it before I complete S02.
+```
+
+Claude Code re-ran the audit (`cmp` identical again, branch `project-02` seven ahead of origin, Module 4 stash present),
+listed the survey's slots and the scale, and stopped.
+
+## My answers, verbatim, Tue 3 Nov, about 9:30 am Eastern
+
+```
+Part 1
+
+1. Putting a procedure somewhere it survives between conversations: 4
+2. Checking that instructions are applied rather than just stored: 4
+3. Comparing two models on the same work and choosing between them: 3
+4. Setting work to run at a time I choose, without me: 3
+5. Saying what I cannot tell from a result I did not watch arrive: 4
+6. Running one procedure over inputs other people wrote: 3
+7. Telling a refusal apart from an answer: 4
+8. Predicting how something will fail before breaking it: 3
+9. Reading an output I knew was wrong and finding what gave it away: 4
+10. Writing down what a procedure does when it cannot proceed: 3
+11. Planning work before any of it exists: 4
+12. Writing quality criteria before seeing the output: 4
+13. Directing work rather than doing it, and knowing when to step in: 3
+14. Judging a result against criteria I wrote myself: 4
+15. Letting something change state while nobody is watching: 3
+16. Stating what a piece of automation is allowed to touch: 4
+
+Part 2
+
+* Rating: 4
+* It half held
+* Yes, only after something went wrong once
+
+Part 3
+
+* Pre-session material prepared me: 3
+* I knew what I was supposed to produce: 4
+* The pace worked for me: 3
+* I can see why this unit mattered: 5
+* Built on Unit 1 rather than starting over: 4
+* Most useful: Project 2
+* Least useful or most confusing: Module 5
+* Module 5's break-and-don't-watch: (pick from the five options in the file; I don't have them in front of me)
+* The scheduled run: (same, pick from the five listed)
+
+Updated Part 4:
+
+* Hit a usage limit? Yes, more than once
+* If so, what were you doing? Something else (comparing bigger models on the same work, Module 4)
+
+Part 5
+I now check that an agent's changes stayed inside the files and branch it was allowed to touch, by auditing commits and status myself instead of trusting its summary.
+```
+
+Claude Code wrote these into `surveys/S02.md` as supplied, left the two Part 3 picks blank, showed me the five options for
+each verbatim from the file, and asked one thing: for Part 2 question 3 I had written "Yes, only after something went wrong
+once", and the file's option reads "Yes, but only when something has already gone wrong once"; which text to record.
+
+## My two picks and the wording decision, verbatim, about 9:38 am Eastern
+
+```
+Part 3, question 3: It worked, but I had to be told more than once that a wrong prediction was still a pass
+
+Part 3, question 4: It ran, and I checked on it more than I needed to
+
+Part 2, question 3: Use the file's option text, "Yes, but only when something has already gone wrong once."
+```
+
+## How the answers sit in the file
+
+Every question's text, heading and instruction in `surveys/S02.md` is unchanged from the course copy. Ratings are in the
+table's rating column. Each pick is an `Answer:` line directly under its option list, in the option's exact wording.
+Part 5 is an `Answer:` line at the end of the file. Nine `Answer:` lines and twenty-two ratings, no blank cell left.
+Every rating, pick and sentence is mine; Claude Code typed them in and chose nothing.
+
+## Approval to commit the survey, verbatim, about 9:50 am Eastern
+
+```
+Approved. Commit exactly these two files on `project-02`:
+
+* `surveys/S02.md`
+* `project-02/sessions/working.md`
+
+Use the proposed commit message. Do not include any other files. After committing, report the commit hash, verify the two-file commit contents, confirm the working tree status, and confirm that nothing was pushed or submitted.
+Then proceed with Project 2 submission preparation: review the eight existing commits and draft the PR description. Stop before pushing or opening the PR and wait for my separate approval.
+Do not switch branches. Leave the Module 4 stash untouched.
+```
+
+This block is the last thing in the file before the commit.

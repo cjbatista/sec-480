@@ -12,6 +12,8 @@ and the workflow file for act 2.
 `module_06/` holds module 6: the lab, the journal brief, the deck, Project 2, and survey S02.
 `module_07/` holds module 7: the lab, the journal brief, the deck, the story timeline, and
 `evidence/`, which holds your own evidence files and nobody else's.
+`module_08/` holds module 8: the lab, the journal brief, the deck, and `evidence/`, which holds
+your own copy of Whitlock's ticket export.
 `showing-your-work.md` explains what process evidence means and applies all term.
 
 Do not edit files in here. If you want to write about one of them, that belongs in your journal

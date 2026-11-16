@@ -1,6 +1,6 @@
 # Access-denied tickets: findings for Whitlock
 
-**Status: checked against `tickets_clean.csv`, waiting on my approval before it goes to Whitlock.** The crew changes no permissions and closes no tickets.
+**Status: checked against `tickets_clean.csv` and approved by me on 16 Nov 2026.** The crew changes no permissions and closes no tickets.
 
 Source: module_08/data/tickets_clean.csv (sha256 40770f898c8cb74ceacf9f59a329314d34202e9d24a3dc24bde985f85a79b311). Tickets in: 8. Tickets reported: 8.
 
@@ -31,7 +31,7 @@ All seven tickets are on the same share, \\fs07\hr\shared. All seven report the 
 
 Claude Code did this check and these edits at my request.
 
-- Took off the DRAFT label and added the status line above.
+- Took off the DRAFT label and added the status line above. I approved it after the check.
 - Added the date note on SD-5992 (opened Monday 9 Nov, so "since Wednesday" is probably 4 Nov).
 - Added "What to fix first" so Whitlock knows where to start.
 - Checked every ticket line against `tickets_clean.csv`. The two causes and the grouping were right, and no closed or off-topic ticket is listed, so the findings themselves were left alone.

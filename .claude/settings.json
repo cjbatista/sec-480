@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 module_08/readback.py"
+          }
+        ]
+      }
+    ]
+  }
+}

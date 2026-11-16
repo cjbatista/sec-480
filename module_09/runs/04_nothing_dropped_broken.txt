@@ -1,0 +1,3 @@
+missing: SD-5952
+7 of 8 found
+exit 1

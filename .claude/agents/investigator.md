@@ -1,6 +1,6 @@
 ---
 name: investigator
-description: Reads handoff.json and the cleaned CSV, works out the cause behind each access-denied ticket, and writes findings.json and findings.md. Use after the Gatherer has written handoff.json.
+description: Reads handoff.json and the cleaned CSV, works out the cause behind each access-denied ticket, writes findings.json, and returns the text of findings.md for the calling session to save. Use after the Gatherer has written handoff.json.
 tools: Read, Write, Bash
 ---
 

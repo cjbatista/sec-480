@@ -1,0 +1,80 @@
+{
+  "rows": [
+    {
+      "id": "SD-5131",
+      "share": "\\\\fs07\\hr\\shared",
+      "cause": "Write/save denied on \\\\fs07\\hr\\shared",
+      "status": "Open",
+      "awkward": "",
+      "finding": "Cannot save to the share; access denied on write."
+    },
+    {
+      "id": "SD-5157",
+      "share": "\\\\fs07\\hr\\shared",
+      "cause": "Write/save denied on \\\\fs07\\hr\\shared",
+      "status": "Open",
+      "awkward": "",
+      "finding": "Files open (read works) but every save is refused."
+    },
+    {
+      "id": "SD-5542",
+      "share": "\\\\fs07\\hr\\shared",
+      "cause": "Write/save denied on \\\\fs07\\hr\\shared",
+      "status": "Open",
+      "awkward": "",
+      "finding": "Cannot create new files on the share; a write is denied."
+    },
+    {
+      "id": "SD-5338",
+      "share": "\\\\fs07\\hr\\shared",
+      "cause": "Write/save denied on \\\\fs07\\hr\\shared",
+      "status": "Open",
+      "awkward": "",
+      "finding": "Write fails while read works; requester has a Friday deadline."
+    },
+    {
+      "id": "SD-5213",
+      "share": "\\\\fs07\\hr\\shared",
+      "cause": "Write/save denied on \\\\fs07\\hr\\shared",
+      "status": "Open",
+      "awkward": "",
+      "finding": "Access denied when saving the quarterly file."
+    },
+    {
+      "id": "SD-5873",
+      "share": "\\\\fs10\\finance\\projects",
+      "cause": "Access denied on \\\\fs10\\finance\\projects (reopened)",
+      "status": "Reopened",
+      "awkward": "yes",
+      "finding": "Reopened: the summary says it was fixed Monday and is broken again, access denied on the finance projects share. Different share from the rest, so a separate cause."
+    },
+    {
+      "id": "SD-5497",
+      "share": "\\\\fs07\\hr\\shared",
+      "cause": "Write/save denied on \\\\fs07\\hr\\shared",
+      "status": "Open",
+      "awkward": "",
+      "finding": "Access denied writing to the team folder on X:, which the ticket records as \\\\fs07\\hr\\shared."
+    },
+    {
+      "id": "SD-5992",
+      "share": "\\\\fs07\\hr\\shared",
+      "cause": "Write/save denied on \\\\fs07\\hr\\shared",
+      "status": "Open",
+      "awkward": "",
+      "finding": "Save fails with access denied; the summary says since Wednesday."
+    }
+  ],
+  "meta": [
+    {
+      "label": "dashboard_data.py",
+      "value": "#!/usr/bin/env python3\n\"\"\"Build the two data files behind Whitlock's dashboard from the committed crew files.\n\nReads  count.md, handoff.json, findings.json, data/tickets_clean.csv\nWrites dashboard/counts.json   one row: my count, count_in, count_out, whether IDs and hash agree\n       dashboard/tickets.json  one row per ticket in findings.json, with its share, cause and status\n\nThe dashboard draws only these files, so every number on it comes from the repository, not from a\nmodel retyping it. Each file carries this script's own text so a reader can see how it was made.\n\"\"\"\n\nimport csv\nimport hashlib\nimport json\nimport re\nimport sys\nfrom pathlib import Path\n\nROOT = Path(__file__).parent\nOUT = ROOT / \"dashboard\"\n\n\ndef main():\n    count_md = (ROOT / \"count.md\").read_text()\n    handoff = json.loads((ROOT / \"handoff.json\").read_text())\n    findings = json.loads((ROOT / \"findings.json\").read_text())\n    clean = ROOT / \"data\" / \"tickets_clean.csv\"\n    status = {r[\"Ticket\"]: r[\"Status\"] for r in csv.DictReader(clean.open(newline=\"\", encoding=\"utf-8\"))}\n\n    # My count is the first number on the \"My count:\" line; refuse to guess if it is not there.\n    m = re.search(r\"^My count:\\s*(\\d+)\", count_md, re.M)\n    if not m:\n        sys.exit(\"dashboard_data: no 'My count: N' line in count.md\")\n    my_ids = set(re.findall(r\"SD-\\d{4}\", count_md))\n\n    ids_in = set(handoff[\"ticket_ids\"])\n    ids_out = {t[\"id\"] for t in findings[\"tickets\"]}\n    # The awkward ticket: open by the pack's rule (not Closed/Resolved) but its Status is not the\n    # word \"Open\", so a filter on Status == \"Open\" loses it.\n    awkward = [t[\"id\"] for t in findings[\"tickets\"] if status.get(t[\"id\"], \"\").strip().lower() != \"open\"]\n\n    counts = [{\n        \"my_count\": int(m.group(1)),\n        \"count_in\": handoff[\"count_in\"],\n        \"count_out\": findings[\"count_out\"],\n        \"ids_match\": \"yes\" if ids_in == ids_out == my_ids else \"no\",\n        \"hash_match\": \"yes\" if handoff[\"sha256\"] == hashlib.sha256(clean.read_bytes()).hexdigest() else \"no\",\n        \"sha256\": handoff[\"sha256\"],\n        \"awkward_ticket\": \", \".join(awkward) or \"none\",\n    }]\n    tickets = [{\n        \"id\": t[\"id\"],\n        \"share\": t[\"share\"],\n        \"cause\": t.get(\"cause\", \"\"),\n        \"status\": status.get(t[\"id\"], \"not in tickets_clean.csv\"),\n        \"awkward\": \"yes\" if t[\"id\"] in awkward else \"\",\n        \"finding\": t[\"finding\"],\n    } for t in findings[\"tickets\"]]\n\n    meta = [{\"label\": \"dashboard_data.py\", \"value\": Path(__file__).read_text(), \"type\": \"code\", \"lang\": \"python\"},\n            {\"label\": \"Input\", \"value\": \"module_08/count.md, handoff.json, findings.json, data/tickets_clean.csv\"}]\n    OUT.mkdir(exist_ok=True)\n    (OUT / \"counts.json\").write_text(json.dumps({\"rows\": counts, \"meta\": meta}, indent=2) + \"\\n\")\n    (OUT / \"tickets.json\").write_text(json.dumps({\"rows\": tickets, \"meta\": meta}, indent=2) + \"\\n\")\n    print(f\"dashboard_data: {counts[0]}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "type": "code",
+      "lang": "python"
+    },
+    {
+      "label": "Input",
+      "value": "module_08/count.md, handoff.json, findings.json, data/tickets_clean.csv"
+    }
+  ]
+}

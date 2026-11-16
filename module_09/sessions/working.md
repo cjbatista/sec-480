@@ -83,8 +83,20 @@ the lab text ("a capital word, a dash, four digits, a dash, two letters").
 
 ## Did an AI see the password?
 
-No. Claude never opened or printed the raw export, and skipped the pack README because it
-matched the pattern. The crew only got `tickets_clean.csv`, made from the scrubbed copy.
+Possibly, and not through the crew. I pasted a CSV excerpt into a ChatGPT conversation, so I
+can't claim no AI session saw the password (corrected 16 Nov, after I told Claude; the first
+version of this record said "No"). `incident-note.md` says the same under "Where it went".
+
+What the record does show: Claude's Cowork session never opened or printed the raw export, and
+skipped the pack README because it matched the pattern. The crew only got `tickets_clean.csv`,
+made from the scrubbed copy.
+
+## The incident note
+
+I gave Claude my draft of `incident-note.md` in chat, written from the fact sheet Claude had
+prepared. Claude checked it against the files and history, put in the five `##` headings, added
+the check outputs as they ran, two of my prompts and one line saying Claude prepared the facts
+and made the commit, and committed it through GitHub's web editor (be45013).
 
 ## What I have not checked
 

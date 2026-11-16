@@ -27,11 +27,12 @@ Nothing else from the Gatherer. Do not read `tickets_export.csv`.
      "receipt": { ...the handoff's receipt, copied back word for word... },
      "count_out": <number of tickets you report>,
      "tickets": [
-       {"id": "SD-....", "share": "...", "finding": "..."}
+       {"id": "SD-....", "share": "...", "cause": "...", "finding": "..."}
      ]
    }
    ```
-   `count_out` must equal the number of entries in `tickets`, and there must be one entry per ID
+   `cause` is a short label for the cause, worded the same for every ticket that shares it, so
+   tickets can be grouped by cause. `count_out` must equal the number of entries in `tickets`, and there must be one entry per ID
    in the receipt. Do not drop, merge, or invent a ticket.
 4. Write `module_08/findings.md`: the same findings in plain sentences for Whitlock, grouped by
    cause, and a line saying whether the tickets share one cause or more than one.

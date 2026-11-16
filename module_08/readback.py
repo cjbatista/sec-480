@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent  # module_08/
 HANDOFF = ROOT / "handoff.json"
 FINDINGS = ROOT / "findings.json"
+REPORT = ROOT / "findings.md"
 CLEAN = ROOT / "data" / "tickets_clean.csv"
 
 
@@ -57,7 +58,17 @@ def main():
         extra = ids_out - ids_in
         fail(f"ID sets differ. missing from out: {sorted(missing)}; extra in out: {sorted(extra)}")
 
-    print(f"readback: OK - {handoff['count_in']} in, {findings['count_out']} out, IDs match, hash matches")
+    # 5. findings.md exists and names every ticket in the receipt. why: run 1 wrote findings.json
+    #    but never findings.md (the app blocked the subagent's write) and every check above still
+    #    passed; Whitlock reads findings.md, so a ticket missing there is lost to her.
+    if not REPORT.exists():
+        fail("findings.md missing: findings.json exists but Whitlock's report was never written")
+    report = REPORT.read_text()
+    not_named = sorted(i for i in ids_in if i not in report)
+    if not_named:
+        fail(f"findings.md does not name: {not_named}")
+
+    print(f"readback: OK - {handoff['count_in']} in, {findings['count_out']} out, IDs match, hash matches, findings.md names all {len(ids_in)}")
 
 
 if __name__ == "__main__":

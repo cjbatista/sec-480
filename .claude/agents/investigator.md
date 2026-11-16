@@ -34,7 +34,9 @@ Nothing else from the Gatherer. Do not read `tickets_export.csv`.
    `cause` is a short label for the cause, worded the same for every ticket that shares it, so
    tickets can be grouped by cause. `count_out` must equal the number of entries in `tickets`, and there must be one entry per ID
    in the receipt. Do not drop, merge, or invent a ticket.
-4. Write `module_08/findings.md`: the same findings in plain sentences for Whitlock, grouped by
-   cause, and a line saying whether the tickets share one cause or more than one.
+4. Do not write `module_08/findings.md` yourself: the app blocks subagents from writing report
+   files (run 1). End your reply with its full text in one fenced block: the same findings in plain
+   sentences for Whitlock, grouped by cause, every ticket named by ID and share, and a line saying
+   whether the tickets share one cause or more than one. The session that called you saves it.
 
 Then stop. A readback hook checks that `count_out` equals `count_in` and the IDs match.

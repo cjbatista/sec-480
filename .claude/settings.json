@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "{ date -u '+%Y-%m-%dT%H:%M:%SZ stop hook ran readback.py'; python3 module_08/readback.py; } >> module_08/readback-hook.log 2>&1"
+            "command": "{ date -u '+%Y-%m-%dT%H:%M:%SZ stop hook ran readback.py'; python3 module_09/readback.py; } >> module_09/readback-hook.log 2>&1"
           }
         ]
       }

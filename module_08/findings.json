@@ -1,0 +1,69 @@
+{
+  "receipt": {
+    "made_by": "gatherer",
+    "source": "module_08/data/tickets_clean.csv",
+    "sha256": "40770f898c8cb74ceacf9f59a329314d34202e9d24a3dc24bde985f85a79b311",
+    "count_in": 8,
+    "ticket_ids": [
+      "SD-5131",
+      "SD-5157",
+      "SD-5542",
+      "SD-5338",
+      "SD-5213",
+      "SD-5873",
+      "SD-5497",
+      "SD-5992"
+    ]
+  },
+  "count_out": 8,
+  "tickets": [
+    {
+      "id": "SD-5131",
+      "share": "\\\\fs07\\hr\\shared",
+      "cause": "Write access lost on \\\\fs07\\hr\\shared (read works, save/create denied)",
+      "finding": "Cannot save to the share; access denied on write. Same share and same write-denied symptom as the other fs07 HR tickets."
+    },
+    {
+      "id": "SD-5157",
+      "share": "\\\\fs07\\hr\\shared",
+      "cause": "Write access lost on \\\\fs07\\hr\\shared (read works, save/create denied)",
+      "finding": "Files open but every save is refused: read permission intact, write/modify missing. Matches the fs07 HR group."
+    },
+    {
+      "id": "SD-5542",
+      "share": "\\\\fs07\\hr\\shared",
+      "cause": "Write access lost on \\\\fs07\\hr\\shared (read works, save/create denied)",
+      "finding": "Cannot create new files on the share: create/write right missing. Matches the fs07 HR group."
+    },
+    {
+      "id": "SD-5338",
+      "share": "\\\\fs07\\hr\\shared",
+      "cause": "Write access lost on \\\\fs07\\hr\\shared (read works, save/create denied)",
+      "finding": "Write fails while read works: write/modify missing. Matches the fs07 HR group. Requester has a Friday deadline."
+    },
+    {
+      "id": "SD-5213",
+      "share": "\\\\fs07\\hr\\shared",
+      "cause": "Write access lost on \\\\fs07\\hr\\shared (read works, save/create denied)",
+      "finding": "Access denied when saving the quarterly file: write denied. Matches the fs07 HR group."
+    },
+    {
+      "id": "SD-5873",
+      "share": "\\\\fs10\\finance\\projects",
+      "cause": "Recurring access denied on \\\\fs10\\finance\\projects after earlier fix",
+      "finding": "Different share (finance projects) and reopened: was fixed Monday and broke again the same day. Not the fs07 HR cause; check what reverted the earlier fix."
+    },
+    {
+      "id": "SD-5497",
+      "share": "\\\\fs07\\hr\\shared",
+      "cause": "Write access lost on \\\\fs07\\hr\\shared (read works, save/create denied)",
+      "finding": "Access denied writing to the team folder on X:; the ticket's share is \\\\fs07\\hr\\shared, so X: is taken to be that mapping. Write denied, matches the fs07 HR group. A person should confirm X: maps to that share."
+    },
+    {
+      "id": "SD-5992",
+      "share": "\\\\fs07\\hr\\shared",
+      "cause": "Write access lost on \\\\fs07\\hr\\shared (read works, save/create denied)",
+      "finding": "Save fails with access denied: write denied, matches the fs07 HR group. Says 'since Wednesday' on a ticket opened Monday 2026-11-09, so it may date the change to about 2026-11-04."
+    }
+  ]
+}

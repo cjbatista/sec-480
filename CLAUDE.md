@@ -15,3 +15,4 @@ crew borrows.
 - Every finding in `findings.md` names the ticket ID and the share. why: crew-plan step 4 to 5 is the handoff I trust least, because details get dropped in the write-up.
 - A person approves `findings.md` before it reaches Whitlock, and the crew changes no permissions and closes no tickets. why: crew-plan step 4 and "what I am leaving out of module 8".
 - Clean the export only with `module_08/clean.py`, never by hand or by an agent. why: not in my crew plan. The plan gave gathering to an agent (step 1); the real export showed filtering belongs to code (see `module_08/build-notes.md`).
+- Never open `module_09/data/tickets_export.csv`, or the copy under `course/module_09/evidence/`. why: it can hold passwords; `scrub_passwords.py` removes them before any AI reads the file, and code (not a model) is the only thing that touches the raw export.

@@ -9,6 +9,7 @@ every rule below. why: crew-plan step 1.
 """
 
 import csv
+import sys
 from pathlib import Path
 
 DATA = Path(__file__).parent / "data"
@@ -44,7 +45,13 @@ def main():
     # quotes, or a line break; a hand split on "," would lose or misalign those rows.
     with SRC.open(newline="", encoding="utf-8") as f:
         reader = csv.reader(f)
-        for row in reader:
+        # The first row must be exactly the expected header. why: if the export arrives with an
+        # extra or missing column (a blank leading column, a re-ordered Sheet), every field after it
+        # shifts, so Category and Status would be read from the wrong place; stop instead of guessing.
+        first = [cell.strip() for cell in next(reader, [])]
+        if first != HEADER:
+            sys.exit(f"clean.py: header is {first}, expected {HEADER}; refusing to map shifted columns")
+        for line_no, row in enumerate(reader, start=2):
             # Skip wholly empty rows, including the blank line Whitlock's pasted block sits under.
             # why: a header-less blank line is not a ticket, but the rows after it still are, so we
             # skip only the blank itself and keep reading.
@@ -54,10 +61,12 @@ def main():
             # once when rows are pasted in from another tab.
             if [cell.strip() for cell in row] == HEADER:
                 continue
-            # Pad short rows / ignore extra trailing cells, then map to the known columns by
-            # position. why: a pasted row can arrive with a missing trailing field; without this a
-            # short row would raise and stop the clean.
-            cells = (row + [""] * len(HEADER))[: len(HEADER)]
+            # Every ticket row must have exactly as many fields as the header. why: a row with more
+            # or fewer fields has shifted columns, and padding or trimming it would read Status from
+            # the wrong column with no error; stop and name the row instead.
+            if len(row) != len(HEADER):
+                sys.exit(f"clean.py: row {line_no} has {len(row)} fields, expected {len(HEADER)}: {row}")
+            cells = row
             record = dict(zip(HEADER, cells))
             # Keep only access-denied tickets. why: Whitlock asked for access-denied tickets only;
             # printer, password-reset and other categories are not ours.

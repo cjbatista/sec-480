@@ -1,0 +1,4 @@
+tickets   8 in, 8 out   PASS
+password  crew output   PASS
+dropped   8 of 8 found   PASS
+exit 0

@@ -1,0 +1,13 @@
+Ticket,Opened,Requester,Category,Summary,Share,Status
+SD-5131,2026-11-09 13:15,Maya Haddad,Access denied,"Cannot save to the shared drive, access denied",\\fs07\hr\shared,Open
+SD-5626,2026-11-09 10:41,Lena Brandt,Printer,Third floor printer offline,,Open
+SD-5157,2026-11-09 14:22,Dee Imani,Access denied,"Opens files fine, every save is refused",\\fs07\hr\shared,Open
+SD-5542,2026-11-09 12:17,Tess Ellison,Access denied,Cannot create new files on the shared drive,\\fs07\hr\shared,Open
+SD-5338,2026-11-09 14:15,Ana Ruiz,Access denied,"Write fails, read works, deadline Friday",\\fs07\hr\shared,Open
+SD-5213,2026-11-09 12:51,Cleo Marsh,Access denied,Access denied when saving the quarterly file,\\fs07\hr\shared,Open
+SD-5907,2026-11-09 08:48,Ida Holm,Password reset,Locked out after holiday,,Open
+SD-5243,2026-11-09 11:02,Priya Okafor,Access denied,Duplicate of an earlier ticket,\\fs07\hr\shared,Resolved
+SD-5932,2026-11-09 14:58,Ben Osei,Access denied,"Fixed by re-adding to group, confirmed by user",\\fs07\hr\shared,Closed
+SD-5873,2026-11-09 16:29,Rob Quist,Access denied,"Was fixed Monday, broken again: access denied on the finance projects share",\\fs10\finance\projects,Reopened
+SD-5497,2026-11-09 09:32,Dev Patel,Access denied,Access denied writing to team folder on X:,\\fs07\hr\shared,Open
+SD-5992,2026-11-09 09:49,Kai Nakamura,Access denied,Save fails with access denied since Wednesday,\\fs07\hr\shared,Open

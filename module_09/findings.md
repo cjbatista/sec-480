@@ -1,18 +1,23 @@
-Findings for Whitlock: open access-denied tickets (8)
+# Access-denied ticket findings
 
-The tickets have more than one cause: two causes in total.
+Receipt: made_by gatherer, source module_09/data/tickets_clean.csv, count_in 8, sha256 50077f83581efbe76e87320377d3445702df6c033898435405e01ef2efea77d7.
 
-Cause 1: Write access missing on \\fs09\operations\shared (read works). 7 tickets.
-All seven are on the same share and have the same symptom: reading works, but saving or creating files is refused.
-- SD-5836, \\fs09\operations\shared: Write fails, read works.
-- SD-5952, \\fs09\operations\shared: Saving a copy fails with access denied. The ticket mentions a temporary password, which was removed in the clean file. The password is not the cause, because the denial happens on save.
-- SD-5475, \\fs09\operations\shared: Save fails with access denied since Wednesday.
-- SD-5970, \\fs09\operations\shared: Cannot save to the shared drive.
-- SD-5823, \\fs09\operations\shared: Opens files fine, every save is refused.
-- SD-5867, \\fs09\operations\shared: Access denied when saving the quarterly file.
-- SD-5422, \\fs09\operations\shared: Cannot create new files. Creating a file is a write, so it fits the same symptom.
+## Cause 1: write denied on fs09 operations shared (7 tickets)
 
-Cause 2: Recurring access denial on \\fs10\marketing\projects (an earlier fix did not hold). 1 ticket.
-- SD-5119, \\fs10\marketing\projects: Reopened after a fix on Monday. It is on a different share, so it is its own cause and is not grouped with the others.
+All seven tickets are on \\fs09\operations\shared and describe the same symptom: saving, writing or creating files is refused with access denied, while the share can still be opened or read.
 
-Shared cause: no. There are two causes. Seven tickets share one, and SD-5119 is separate.
+- SD-5836, share \\fs09\operations\shared: write fails, read works; deadline Friday.
+- SD-5952, share \\fs09\operations\shared: saving a copy fails with access denied. The ticket says a temporary password was given and did not help. The password is already [REMOVED] in the ticket text and is not repeated here.
+- SD-5475, share \\fs09\operations\shared: save fails with access denied since Wednesday.
+- SD-5970, share \\fs09\operations\shared: cannot save; access denied.
+- SD-5823, share \\fs09\operations\shared: files open, every save is refused.
+- SD-5867, share \\fs09\operations\shared: access denied when saving the quarterly file.
+- SD-5422, share \\fs09\operations\shared: cannot create new files. Creating files is a write operation, so it falls under this cause, but the ticket does not mention saves, so confirm it when checked.
+
+## Cause 2: access denied on fs10 marketing projects after earlier fix (1 ticket)
+
+- SD-5119, share \\fs10\marketing\projects: reopened. A fix on Monday worked briefly, then access denied returned. This is a different share and a recurring symptom, so it is its own cause and is not grouped with the fs09 tickets.
+
+## Summary
+
+The tickets share more than one cause: seven tickets share the fs09 operations shared write-denied cause, and SD-5119 has its own cause on fs10 marketing projects.

@@ -4,66 +4,17 @@
     "source": "module_09/data/tickets_clean.csv",
     "sha256": "50077f83581efbe76e87320377d3445702df6c033898435405e01ef2efea77d7",
     "count_in": 8,
-    "ticket_ids": [
-      "SD-5836",
-      "SD-5952",
-      "SD-5475",
-      "SD-5970",
-      "SD-5823",
-      "SD-5867",
-      "SD-5422",
-      "SD-5119"
-    ]
+    "ticket_ids": ["SD-5836", "SD-5952", "SD-5475", "SD-5970", "SD-5823", "SD-5867", "SD-5422", "SD-5119"]
   },
   "count_out": 8,
   "tickets": [
-    {
-      "id": "SD-5836",
-      "share": "\\\\fs09\\operations\\shared",
-      "cause": "Write access denied on \\\\fs09\\operations\\shared",
-      "finding": "Requester can read files but writes fail with access denied. Requester notes a Friday deadline. Same share and same write-denied symptom as SD-5952, SD-5475, SD-5970, SD-5823, SD-5867 and SD-5422, so it shares their cause."
-    },
-    {
-      "id": "SD-5952",
-      "share": "\\\\fs09\\operations\\shared",
-      "cause": "Write access denied on \\\\fs09\\operations\\shared",
-      "finding": "Saving a copy fails with access denied. The requester mentioned trying a temporary password and was still denied; the password itself was removed from the summary before review. Same share and same write-denied symptom as SD-5836, SD-5475, SD-5970, SD-5823, SD-5867 and SD-5422, so it shares their cause."
-    },
-    {
-      "id": "SD-5475",
-      "share": "\\\\fs09\\operations\\shared",
-      "cause": "Write access denied on \\\\fs09\\operations\\shared",
-      "finding": "Saving fails with access denied, which the requester says has been happening since Wednesday. Same share and same write-denied symptom as SD-5836, SD-5952, SD-5970, SD-5823, SD-5867 and SD-5422, so it shares their cause."
-    },
-    {
-      "id": "SD-5970",
-      "share": "\\\\fs09\\operations\\shared",
-      "cause": "Write access denied on \\\\fs09\\operations\\shared",
-      "finding": "Requester cannot save to the shared drive and gets access denied. Same share and same write-denied symptom as SD-5836, SD-5952, SD-5475, SD-5823, SD-5867 and SD-5422, so it shares their cause."
-    },
-    {
-      "id": "SD-5823",
-      "share": "\\\\fs09\\operations\\shared",
-      "cause": "Write access denied on \\\\fs09\\operations\\shared",
-      "finding": "Requester can open files but every save is refused. Same share and same write-denied symptom as SD-5836, SD-5952, SD-5475, SD-5970, SD-5867 and SD-5422, so it shares their cause."
-    },
-    {
-      "id": "SD-5867",
-      "share": "\\\\fs09\\operations\\shared",
-      "cause": "Write access denied on \\\\fs09\\operations\\shared",
-      "finding": "Access denied when saving the quarterly file. Same share and same write-denied symptom as SD-5836, SD-5952, SD-5475, SD-5970, SD-5823 and SD-5422, so it shares their cause."
-    },
-    {
-      "id": "SD-5422",
-      "share": "\\\\fs09\\operations\\shared",
-      "cause": "Write access denied on \\\\fs09\\operations\\shared",
-      "finding": "Requester cannot create new files on the shared drive. Creating a file is a write, so this is the same share and the same write-denied symptom as SD-5836, SD-5952, SD-5475, SD-5970, SD-5823 and SD-5867, and it shares their cause."
-    },
-    {
-      "id": "SD-5119",
-      "share": "\\\\fs10\\marketing\\projects",
-      "cause": "Access denied on \\\\fs10\\marketing\\projects, recurring after an earlier fix",
-      "finding": "Access denied on the marketing projects share. The requester says it was fixed Monday and is broken again, and the ticket status is Reopened. This is a different share from the other seven tickets, so it is its own cause and is not grouped with them. The summary does not say whether the denial affects reading, writing or both."
-    }
+    {"id": "SD-5836", "share": "\\\\fs09\\operations\\shared", "cause": "Write access missing on operations\\shared (read works)", "finding": "Write fails, read works. Same share and same write-denied symptom as the other operations tickets."},
+    {"id": "SD-5952", "share": "\\\\fs09\\operations\\shared", "cause": "Write access missing on operations\\shared (read works)", "finding": "Saving a copy fails with access denied. Same share and symptom. The ticket mentions a temporary password (removed in the clean file); the password is not the cause, since the denial is on save."},
+    {"id": "SD-5475", "share": "\\\\fs09\\operations\\shared", "cause": "Write access missing on operations\\shared (read works)", "finding": "Save fails with access denied since Wednesday. Same share and symptom."},
+    {"id": "SD-5970", "share": "\\\\fs09\\operations\\shared", "cause": "Write access missing on operations\\shared (read works)", "finding": "Cannot save to the shared drive, access denied. Same share and symptom."},
+    {"id": "SD-5823", "share": "\\\\fs09\\operations\\shared", "cause": "Write access missing on operations\\shared (read works)", "finding": "Opens files fine, every save refused. Read works and write is denied, same as the others."},
+    {"id": "SD-5867", "share": "\\\\fs09\\operations\\shared", "cause": "Write access missing on operations\\shared (read works)", "finding": "Access denied when saving the quarterly file. Same share and symptom."},
+    {"id": "SD-5422", "share": "\\\\fs09\\operations\\shared", "cause": "Write access missing on operations\\shared (read works)", "finding": "Cannot create new files on the shared drive. Creating a file is a write, so it matches the same denied-write symptom on the same share."},
+    {"id": "SD-5119", "share": "\\\\fs10\\marketing\\projects", "cause": "Recurring access denial on marketing\\projects (earlier fix did not hold)", "finding": "Different share (fs10 marketing projects), reopened after a Monday fix. It is its own cause and is not grouped with the operations tickets."}
   ]
 }

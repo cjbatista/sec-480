@@ -1,2 +1,6 @@
 2026-11-16T23:37:08Z stop hook ran readback.py
 readback: OK - 8 in, 8 out, IDs match, hash matches, findings.md names all 8
+2026-11-20T15:52:20Z stop hook ran readback.py
+readback: nothing to reconcile yet (handoff.json or findings.json not present)
+2026-11-20T15:52:51Z stop hook ran readback.py
+readback: OK - 8 in, 8 out, IDs match, hash matches, findings.md names all 8

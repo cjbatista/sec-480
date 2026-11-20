@@ -3,14 +3,5 @@
   "source": "module_09/data/tickets_clean.csv",
   "sha256": "50077f83581efbe76e87320377d3445702df6c033898435405e01ef2efea77d7",
   "count_in": 8,
-  "ticket_ids": [
-    "SD-5836",
-    "SD-5952",
-    "SD-5475",
-    "SD-5970",
-    "SD-5823",
-    "SD-5867",
-    "SD-5422",
-    "SD-5119"
-  ]
+  "ticket_ids": ["SD-5836", "SD-5952", "SD-5475", "SD-5970", "SD-5823", "SD-5867", "SD-5422", "SD-5119"]
 }

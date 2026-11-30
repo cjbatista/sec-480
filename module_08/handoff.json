@@ -1,0 +1,16 @@
+{
+  "made_by": "gatherer",
+  "source": "module_08/data/tickets_clean.csv",
+  "sha256": "40770f898c8cb74ceacf9f59a329314d34202e9d24a3dc24bde985f85a79b311",
+  "count_in": 8,
+  "ticket_ids": [
+    "SD-5131",
+    "SD-5157",
+    "SD-5542",
+    "SD-5338",
+    "SD-5213",
+    "SD-5873",
+    "SD-5497",
+    "SD-5992"
+  ]
+}

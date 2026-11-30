@@ -1,0 +1,29 @@
+{
+  "receipt": {
+    "made_by": "gatherer",
+    "source": "module_08/data/tickets_clean.csv",
+    "sha256": "40770f898c8cb74ceacf9f59a329314d34202e9d24a3dc24bde985f85a79b311",
+    "count_in": 8,
+    "ticket_ids": [
+      "SD-5131",
+      "SD-5157",
+      "SD-5542",
+      "SD-5338",
+      "SD-5213",
+      "SD-5873",
+      "SD-5497",
+      "SD-5992"
+    ]
+  },
+  "count_out": 8,
+  "tickets": [
+    {"id": "SD-5131", "share": "\\\\fs07\\hr\\shared", "cause": "Write/save denied on \\\\fs07\\hr\\shared", "finding": "Cannot save to the share; access denied on write."},
+    {"id": "SD-5157", "share": "\\\\fs07\\hr\\shared", "cause": "Write/save denied on \\\\fs07\\hr\\shared", "finding": "Files open (read works) but every save is refused."},
+    {"id": "SD-5542", "share": "\\\\fs07\\hr\\shared", "cause": "Write/save denied on \\\\fs07\\hr\\shared", "finding": "Cannot create new files on the share; a write is denied."},
+    {"id": "SD-5338", "share": "\\\\fs07\\hr\\shared", "cause": "Write/save denied on \\\\fs07\\hr\\shared", "finding": "Write fails while read works; requester has a Friday deadline."},
+    {"id": "SD-5213", "share": "\\\\fs07\\hr\\shared", "cause": "Write/save denied on \\\\fs07\\hr\\shared", "finding": "Access denied when saving the quarterly file."},
+    {"id": "SD-5873", "share": "\\\\fs10\\finance\\projects", "cause": "Access denied on \\\\fs10\\finance\\projects (reopened)", "finding": "Reopened: the summary says it was fixed Monday and is broken again, access denied on the finance projects share. Different share from the rest, so a separate cause."},
+    {"id": "SD-5497", "share": "\\\\fs07\\hr\\shared", "cause": "Write/save denied on \\\\fs07\\hr\\shared", "finding": "Access denied writing to the team folder on X:, which the ticket records as \\\\fs07\\hr\\shared."},
+    {"id": "SD-5992", "share": "\\\\fs07\\hr\\shared", "cause": "Write/save denied on \\\\fs07\\hr\\shared", "finding": "Save fails with access denied; the summary says since Wednesday."}
+  ]
+}

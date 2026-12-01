@@ -16,6 +16,8 @@ and the workflow file for act 2.
 your own copy of Whitlock's ticket export.
 `module_09/` holds module 9: the lab, the journal brief, the deck, Project 3 and its deck,
 survey S03, and `evidence/`, which holds your own copy of this week's ticket export.
+`final/` holds the final project, Proving Ground: the brief, its deck, and the `topic-interview`
+Skill you copy into `.claude/skills/`.
 `showing-your-work.md` explains what process evidence means and applies all term.
 
 Do not edit files in here. If you want to write about one of them, that belongs in your journal

@@ -1,0 +1,154 @@
+<!doctype html><meta charset="utf-8">
+<title>SEC 480 final project · presenter view</title>
+<style>
+:root{color-scheme:light;--bg:#f2f4f5;--card:#ffffff;--ink:#1b2420;--muted:#56645c;
+      --accent:#0F3D57;--line:#c6cfc1;--soft:#e4efeb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font:17px/1.55 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);
+       padding:10px 20px;display:flex;gap:16px;align-items:center;z-index:5}
+header b{color:var(--accent)} header span{color:var(--muted);font-size:13px}
+button{font:inherit;font-size:13px;padding:4px 12px;border:1px solid var(--line);
+       border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+main{padding:20px}
+.slide{display:none;max-width:1100px;margin:0 auto}
+.slide.on{display:block}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:12px;
+       padding:40px 44px;min-height:52vh}
+.num{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+h2{color:var(--accent);font-size:34px;margin:6px 0 22px;line-height:1.15}
+.slide.section h2,.slide.title h2{font-size:40px}
+.stage p{font-size:20px;margin:0 0 14px} .stage ul{margin:0;padding-left:24px}
+.stage li{font-size:19px;margin:10px 0}
+.empty{color:var(--muted);font-style:italic}
+table{border-collapse:collapse;width:100%;margin-top:6px}
+th{background:var(--accent);color:#fff;text-align:left;padding:8px 10px;font-size:14px}
+td{border:1px solid var(--line);padding:8px 10px;font-size:15px}
+tr:nth-child(even) td{background:var(--soft)}
+tr.total td{font-weight:700;color:var(--accent)}
+.flow{display:flex;align-items:stretch;gap:6px;margin-top:22px}
+.flow i{align-self:center;font-style:normal;font-size:26px;color:var(--accent)}
+.box{flex:1 1 0;border:1px solid var(--accent);border-radius:8px;background:var(--soft);
+     padding:14px 12px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.box b{color:var(--accent);font-size:17px} .box span{font-size:14px}
+.box.on{background:var(--accent)} .box.on b,.box.on span{color:#fff}
+.pic{width:100%;height:auto;border-radius:8px;margin-top:6px}
+.imgs{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.ph{flex:1 1 200px;min-height:120px;border:1px dashed var(--line);border-radius:8px;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    color:var(--muted);font-size:13px;padding:10px;background:var(--soft)}
+.notes{margin-top:14px;border-left:3px solid var(--accent);background:var(--card);
+       padding:14px 18px;border-radius:0 8px 8px 0}
+.notes h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;
+          color:var(--muted)}
+.notes p{margin:0;color:var(--muted);font-size:15px}
+body.hidenotes .notes{display:none}
+</style>
+<header>
+  <b>SEC 480 final project</b>
+  <button onclick="go(-1)">&larr;</button><button onclick="go(1)">&rarr;</button>
+  
+  <span id="pos"></span>
+  <span>arrow keys move</span>
+</header>
+<main>
+<section class="slide title" id="s1">
+  <div class="stage">
+    <h2>Final project</h2><p>Proving Ground.</p></div>
+</section>
+<section class="slide table" id="s2">
+  <div class="stage">
+    <h2>Where we've been → where it lands in the final</h2><table><thead><tr><th style='width:40%'>Where we've been</th><th style='width:60%'>Where it lands in the final</th></tr></thead><tbody><tr><td>Module 7: the crew plan</td><td>You plan your own crew: four or more roles</td></tr><tr><td>Module 8: a Skill, a subagent, a hook</td><td>Five or more Skills, and subagents inside the crew</td></tr><tr><td>Module 9: two checks, seen failing first</td><td>Two checks of your own, seen failing first</td></tr><tr><td>Projects 2 and 3: the scheduled run</td><td>One scheduled task doing real work for your topic</td></tr><tr><td>Modules 2 to 6: issues and milestones by asking</td><td>One Skill that runs your project management</td></tr><tr class="total"><td>What you do</td><td>Nothing here is new. You are putting it together</td></tr></tbody></table></div>
+</section>
+<section class="slide content" id="s3">
+  <div class="stage">
+    <h2>What this project is for</h2><p>**What you do:** start thinking about a topic now.</p><ul><li>**You pick the problem.** No Whitlock, no tickets handed to you.</li><li>One working crew, on your topic, that someone else could clone and run.</li><li>You show it running, show its checks failing and passing, and explain every part.</li><li>The topic is yours. The shape is the same for everyone.</li></ul></div>
+</section>
+<section class="slide table" id="s4">
+  <div class="stage">
+    <h2>Words this project uses</h2><table><thead><tr><th style='width:24%'>Word</th><th style='width:76%'>What it means here</th></tr></thead><tbody><tr><td>Topic</td><td>The problem your crew works on. Yours, technical or personal, approved before you build</td></tr><tr><td>Scope card</td><td>Five lines that say how big your project is. Everyone fills in the same five</td></tr><tr><td>Role</td><td>One job in the crew: one thing it reads, one thing it hands off to the next role</td></tr><tr><td>Check</td><td>A script that only reads, prints PASS or FAIL, exits 0 or 1</td></tr><tr><td>Board</td><td>A GitHub Projects board (a Kanban): one card per issue</td></tr><tr class="total"><td>What you do</td><td>Use this slide as your reference whenever a word is new to you</td></tr></tbody></table></div>
+</section>
+<section class="slide content" id="s5">
+  <div class="stage">
+    <h2>The project in one picture</h2><p>Four acts, nineteen checks, 35 points.</p><p>**What you do:** follow the arrows. This is the order you work in.</p><div class="flow"><div class="box"><b>Topic</b><span>interview, scope card, approval</span></div><i>&rarr;</i><div class="box"><b>Plan</b><span>PM Skill, milestones, issues</span></div><i>&rarr;</i><div class="box"><b>Build</b><span>Skills, crew, checks, schedule</span></div><i>&rarr;</i><div class="box"><b>Prove</b><span>write-up, pull request, video</span></div></div></div>
+</section>
+<section class="slide table" id="s6">
+  <div class="stage">
+    <h2>The dates</h2><table><thead><tr><th style='width:34%'>When</th><th style='width:66%'>What</th></tr></thead><tbody><tr><td>Fri 20 Nov, in class</td><td>The brief. Start the interview</td></tr><tr><td>Sun 22 Nov, 9:00 pm</td><td>Your scope card is on the topic issue</td></tr><tr><td>Mon 23 Nov</td><td>I reply on the issue: approved, or what to change</td></tr><tr><td>Fri 4 Dec, in class</td><td>Check-in: your plan, two Skills, two roles, one check failing</td></tr><tr><td>Tue 8 Dec, 9:00 pm</td><td>Everything is in your repository</td></tr><tr class="total"><td>What you do</td><td>Put all three dates in your calendar today</td></tr></tbody></table></div>
+</section>
+<section class="slide table" id="s7">
+  <div class="stage">
+    <h2>Using AI on this project</h2><table><thead><tr><th style='width:50%'>Allowed</th><th style='width:50%'>Not allowed</th></tr></thead><tbody><tr><td>Claude interviews you and builds your Skills, subagents, checks and code</td><td>Claude writing topic.md or answers.md</td></tr><tr><td>Claude runs the crew and your project management in GitHub</td><td>Issues typed by hand and passed off as made by your Skill</td></tr><tr><td>Claude drafts any file not named on the right</td><td>A video in an AI voice, or anyone's voice but yours</td></tr><tr><td>The crew and the scheduled run are AI, by design</td><td>A check or run output typed by hand; data or systems you do not own</td></tr><tr class="total"><td>Grade effect</td><td>Using AI as allowed costs nothing. A file you must write yourself, written by Claude, scores as missing</td></tr></tbody></table></div>
+</section>
+<section class="slide table" id="s8">
+  <div class="stage">
+    <h2>What the checker reads</h2><table><thead><tr><th style='width:42%'>The checker looks at</th><th style='width:58%'>So what you do is</th></tr></thead><tbody><tr><td>The order of your commits</td><td>Interview, then topic.md, then build. Fail before pass</td></tr><tr><td>Issues, labels, assignees, milestones</td><td>Let your Skill make them, and log them</td></tr><tr><td>Files your tables point at</td><td>Every proof and every Hands off file must exist</td></tr><tr><td>Days you committed on</td><td>Work on at least five different days</td></tr><tr><td>The video against the repository</td><td>Say what is true of your own work</td></tr><tr class="total"><td>What you do</td><td>Work one step at a time, over the whole window</td></tr></tbody></table></div>
+</section>
+<section class="slide section" id="s9">
+  <div class="stage">
+    <h2>Act 1 · Topic</h2><p>The problem: no topic yet, and a topic that is too big sinks the project.</p><p>**What you do:** get interviewed, fill in the scope card, get it approved.</p><div class="flow"><div class="box on"><b>Act 1 · Topic</b><span>3 pts</span></div><i>&rarr;</i><div class="box"><b>Act 2 · Plan</b><span>5 pts</span></div><i>&rarr;</i><div class="box"><b>Act 3 · Build</b><span>13 pts</span></div><i>&rarr;</i><div class="box"><b>Act 4 · Prove</b><span>14 pts</span></div></div></div>
+</section>
+<section class="slide content" id="s10">
+  <div class="stage">
+    <h2>The rules that keep every project the same size</h2><p>**What you do:** pick the topic to fit the box, not the box to fit the topic.</p><ul><li>**One kind of input, one output.** Logs in, a report out.</li><li>**One full run finishes in under 15 minutes.**</li><li>**Data you own, public data, or data you made up.** No system you do not own or run.</li><li>**Nothing illegal.** No real passwords or personal data in the repository.</li><li>**It does not have to be technical.** Card collection, movie library, capstone, logs: it is all data.</li></ul></div>
+</section>
+<section class="slide table" id="s11">
+  <div class="stage">
+    <h2>What a topic can be</h2><table><thead><tr><th style='width:30%'>Kind</th><th style='width:70%'>For example</th></tr></thead><tbody><tr><td>Personal</td><td>Inventory a Magic: The Gathering collection; index your movie or game library</td></tr><tr><td>Personal</td><td>Turn a season of team stats or a year of workouts into a weekly report</td></tr><tr><td>Technical</td><td>Sort a week of logs from your own VM; triage sample phishing emails</td></tr><tr><td>Capstone</td><td>Turn your sources into a tracked reading and test plan</td></tr><tr class="total"><td>What you do</td><td>Find a pile of data you care about and a problem you have with it</td></tr></tbody></table></div>
+</section>
+<section class="slide content" id="s12">
+  <div class="stage">
+    <h2>The interview and the scope card</h2><p>**What you do:** run the interview this weekend and post your card.</p><ul><li>Copy `course/final/topic-interview/` into `.claude/skills/` and type `/topic-interview`.</li><li>It asks at least eight questions, one at a time, and saves them with your answers.</li><li>Then **you** fill in five lines: Topic, Input, Output, Crew, Not doing.</li><li>Reply with them on the issue **Final project: topic needs approval**.</li><li>**Due Sunday 22 November, 9:00 pm.** I reply Monday.</li></ul></div>
+</section>
+<section class="slide section" id="s13">
+  <div class="stage">
+    <h2>Act 2 · Plan</h2><p>The problem: two and a half weeks, a holiday in the middle, nobody tracking the work.</p><p>**What you do:** build one Skill that runs your project management, and let it plan.</p><div class="flow"><div class="box"><b>Act 1 · Topic</b><span>3 pts</span></div><i>&rarr;</i><div class="box on"><b>Act 2 · Plan</b><span>5 pts</span></div><i>&rarr;</i><div class="box"><b>Act 3 · Build</b><span>13 pts</span></div><i>&rarr;</i><div class="box"><b>Act 4 · Prove</b><span>14 pts</span></div></div></div>
+</section>
+<section class="slide content" id="s14">
+  <div class="stage">
+    <h2>The project-management Skill</h2><p>**What you do:** build it first. It is the first of your five Skills.</p><ul><li>It makes **milestones** with due dates, and **issues** with a label, an assignee and a milestone.</li><li>Every issue it makes ends with `Made by the &lt;skill name&gt; skill`.</li><li>It logs what it did in `proving-ground/pm/plan-log.md`, with issue numbers.</li><li>When work is done, you ask it to update or close the issue. No clicking by hand.</li><li>**Minimum plan:** two milestones, eight issues, three labels.</li></ul></div>
+</section>
+<section class="slide content" id="s15">
+  <div class="stage">
+    <h2>The board</h2><p>**What you do:** make the board, link it, write it down.</p><ul><li>A GitHub Projects board on your own account, three or more columns, linked to your repository.</li><li>Turn on the board's **Auto-add** workflow so new issues land on it by themselves.</li><li>Write `proving-ground/pm/board.md`: its name, its columns, how it was made, how issues reach it.</li><li>The board stays private. I do not need to see it.</li></ul></div>
+</section>
+<section class="slide section" id="s16">
+  <div class="stage">
+    <h2>Act 3 · Build</h2><p>The problem: a plan is not a working crew.</p><p>**What you do:** build it one issue at a time, one branch at a time.</p><div class="flow"><div class="box"><b>Act 1 · Topic</b><span>3 pts</span></div><i>&rarr;</i><div class="box"><b>Act 2 · Plan</b><span>5 pts</span></div><i>&rarr;</i><div class="box on"><b>Act 3 · Build</b><span>13 pts</span></div><i>&rarr;</i><div class="box"><b>Act 4 · Prove</b><span>14 pts</span></div></div></div>
+</section>
+<section class="slide content" id="s17">
+  <div class="stage">
+    <h2>How you work in this act</h2><p>One loop, repeated for every piece of work.</p><p>**What you do:** never commit build work straight to `final`.</p><div class="flow"><div class="box"><b>Issue</b><span>made by your Skill</span></div><i>&rarr;</i><div class="box"><b>Branch</b><span>off final</span></div><i>&rarr;</i><div class="box"><b>Pull request</b><span>says Closes #N</span></div><i>&rarr;</i><div class="box"><b>Merge</b><span>into final</span></div></div></div>
+</section>
+<section class="slide table" id="s18">
+  <div class="stage">
+    <h2>The minimums</h2><table><thead><tr><th style='width:26%'>Piece</th><th style='width:74%'>The minimum</th></tr></thead><tbody><tr><td>Skills</td><td>Five or more, each used, each with a proof in proving-ground/skills.md</td></tr><tr><td>Crew</td><td>Four or more roles in proving-ground/crew.md; two are subagents; one does quality control</td></tr><tr><td>Checks</td><td>Two, read-only, PASS or FAIL. Each seen failing before it passes: four commits</td></tr><tr><td>Scheduled task</td><td>One run that does real work and pushes proving-ground/status.md by itself</td></tr><tr><td>Connectors</td><td>Google Drive and GitHub, both doing real work, written up in proving-ground/connectors.md</td></tr><tr class="total"><td>What you do</td><td>Build the smallest thing that meets each row, then make it better</td></tr></tbody></table></div>
+</section>
+<section class="slide section" id="s19">
+  <div class="stage">
+    <h2>Act 4 · Prove</h2><p>The problem: a repository full of files does not show that you understand them.</p><p>**What you do:** write it up, open the pull request, record yourself showing it.</p><div class="flow"><div class="box"><b>Act 1 · Topic</b><span>3 pts</span></div><i>&rarr;</i><div class="box"><b>Act 2 · Plan</b><span>5 pts</span></div><i>&rarr;</i><div class="box"><b>Act 3 · Build</b><span>13 pts</span></div><i>&rarr;</i><div class="box on"><b>Act 4 · Prove</b><span>14 pts</span></div></div></div>
+</section>
+<section class="slide table" id="s20">
+  <div class="stage">
+    <h2>The video: 6 to 10 minutes, your screen, your voice</h2><table><thead><tr><th style='width:10%'>Part</th><th style='width:90%'>What you show, in this order</th></tr></thead><tbody><tr><td>1</td><td>Your topic and who it is for, in under a minute</td></tr><tr><td>2</td><td>The crew running, live, start to finish. Name each role</td></tr><tr><td>3</td><td>One check failing on a broken copy, then passing, live</td></tr><tr><td>4</td><td>Your project-management Skill making or updating an issue, live</td></tr><tr><td>5</td><td>The scheduled run's commit in GitHub</td></tr><tr><td>6</td><td>One thing you would change, and why</td></tr><tr class="total"><td>What you do</td><td>Write the start time of each part in proving-ground/video.md</td></tr></tbody></table></div>
+</section>
+<section class="slide section" id="s21">
+  <div class="stage">
+    <h2>What each act produced</h2><p>Your topic, your crew, and proof that it works.</p><p>**What you do:** check your repository has all four by Tuesday 8 December, 9:00 pm.</p><div class="flow"><div class="box"><b>Act 1 · Topic</b><span>an approved scope card</span></div><i>&rarr;</i><div class="box"><b>Act 2 · Plan</b><span>a PM Skill, milestones, issues</span></div><i>&rarr;</i><div class="box"><b>Act 3 · Build</b><span>5 Skills, 4 roles, 2 checks, a scheduled run</span></div><i>&rarr;</i><div class="box"><b>Act 4 · Prove</b><span>answers.md, a pull request, a video</span></div></div></div>
+</section>
+</main>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+function show(){slides.forEach((s,n)=>s.classList.toggle('on',n===i));
+  document.getElementById('pos').textContent=(i+1)+' of '+slides.length;
+  location.hash='s'+(i+1);window.scrollTo(0,0);}
+function go(d){i=Math.min(slides.length-1,Math.max(0,i+d));show();}
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')go(1);
+  else if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1);
+  else if(e.key==='n')document.body.classList.toggle('hidenotes');
+  else if(e.key==='Home'){i=0;show();} else if(e.key==='End'){i=slides.length-1;show();}});
+const m=location.hash.match(/^#s(\d+)$/);if(m)i=Math.min(slides.length-1,+m[1]-1);
+show();
+</script>

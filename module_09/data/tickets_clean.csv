@@ -1,0 +1,9 @@
+Ticket,Opened,Requester,Category,Summary,Share,Status
+SD-5836,2026-11-10 11:00,Dee Imani,Access denied,"Write fails, read works, deadline Friday",\\fs09\operations\shared,Open
+SD-5952,2026-11-10 12:14,Priya Okafor,Access denied,"Saving a copy also fails, access denied. I even tried the temporary password you gave me, [REMOVED], still denied.",\\fs09\operations\shared,Open
+SD-5475,2026-11-10 16:24,Lena Brandt,Access denied,Save fails with access denied since Wednesday,\\fs09\operations\shared,Open
+SD-5970,2026-11-10 08:12,Cleo Marsh,Access denied,"Cannot save to the shared drive, access denied",\\fs09\operations\shared,Open
+SD-5823,2026-11-10 15:57,Dev Patel,Access denied,"Opens files fine, every save is refused",\\fs09\operations\shared,Open
+SD-5867,2026-11-10 16:12,Rob Quist,Access denied,Access denied when saving the quarterly file,\\fs09\operations\shared,Open
+SD-5422,2026-11-10 12:22,Ben Osei,Access denied,Cannot create new files on the shared drive,\\fs09\operations\shared,Open
+SD-5119,2026-11-10 15:23,Kai Nakamura,Access denied,"Was fixed Monday, broken again: access denied on the marketing projects share",\\fs10\marketing\projects,Reopened

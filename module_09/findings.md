@@ -1,30 +1,23 @@
-# Access-denied tickets: findings for Whitlock
+# Access-denied tickets: Investigator findings
 
-**Status: DRAFT, waiting on a person's approval.** The crew changes no permissions and closes no tickets.
+Receipt sha256: 50077f83581efbe76e87320377d3445702df6c033898435405e01ef2efea77d7 (count_in 8)
 
-Source file: module_09/data/tickets_clean.csv, sha256 50077f83581efbe76e87320377d3445702df6c033898435405e01ef2efea77d7. Tickets in: 8. Tickets reported: 8.
+## Cause 1: write permission denied on fs09 operations shared folder (7 tickets)
 
-## Overall
+All seven tickets are on \\fs09\operations\shared and show the same symptom: reads work but saves, copies, or new-file creation are refused with access denied. Both the share and the symptom match, so they share one likely cause.
 
-The tickets do not all share one cause. There are two causes: one covering the seven tickets on \\fs09\operations\shared, and a separate one for the single ticket on \\fs10\marketing\projects.
+- SD-5836 (\\fs09\operations\shared): writes fail, reads work. Requester has a Friday deadline.
+- SD-5952 (\\fs09\operations\shared): save-a-copy is denied. The requester says a temporary password given to them by someone still gets denied. That password appears in the ticket text and should be reviewed by a person. It is not repeated here.
+- SD-5475 (\\fs09\operations\shared): save fails with access denied since Wednesday.
+- SD-5970 (\\fs09\operations\shared): cannot save, access denied.
+- SD-5823 (\\fs09\operations\shared): files open, but every save is refused.
+- SD-5867 (\\fs09\operations\shared): access denied when saving the quarterly file.
+- SD-5422 (\\fs09\operations\shared): cannot create new files. Creating files is a write operation, so it falls under the same cause.
 
-## Cause 1: Write access denied on \\fs09\operations\shared (7 tickets)
+## Cause 2: recurring access denied on fs10 marketing projects share after earlier fix (1 ticket)
 
-All seven tickets are on the same share and report the same kind of symptom: saving, writing or creating files is refused with access denied. Two of them state that opening or reading files still works. Because both the share and the symptom match, they share a cause.
+- SD-5119 (\\fs10\marketing\projects): the ticket was reopened. A fix on Monday worked briefly, then access denied returned. The share is different and the symptom recurred after a fix, so this is its own cause and is not the fs09 operations cause. Check what the Monday change did and whether it was reverted.
 
-- SD-5836 (\\fs09\operations\shared): Reading works but writes fail. The requester notes a Friday deadline.
-- SD-5952 (\\fs09\operations\shared): Saving a copy fails with access denied. The requester mentioned trying a temporary password and was still denied. The password was removed from the ticket before review and is not reproduced here.
-- SD-5475 (\\fs09\operations\shared): Saving fails with access denied. The requester says this has been happening since Wednesday.
-- SD-5970 (\\fs09\operations\shared): Cannot save to the shared drive, access denied.
-- SD-5823 (\\fs09\operations\shared): Files open fine but every save is refused.
-- SD-5867 (\\fs09\operations\shared): Access denied when saving the quarterly file.
-- SD-5422 (\\fs09\operations\shared): Cannot create new files on the shared drive.
+Status: these are likely causes from ticket text only. They are not confirmed. A person must approve this file before it goes to Whitlock. No permissions were changed and no tickets were closed.
 
-## Cause 2: Access denied on \\fs10\marketing\projects, recurring after an earlier fix (1 ticket)
-
-- SD-5119 (\\fs10\marketing\projects): Access denied on the marketing projects share. The requester says it was fixed Monday and is broken again, and the ticket status is Reopened. It is on a different share from the other seven, so it is treated as its own cause and is not grouped with them. The summary does not say whether the denial affects reading, writing or both.
-
-## Notes
-
-- These findings are based only on each ticket's share, category and summary. The tickets do not say what changed on either share, and no guess is made here.
-- Every ticket in the handoff is reported once, in the handoff's order in findings.json. None were dropped, merged or added.
+Verdict: the tickets share more than one cause. Seven tickets share one cause (fs09 operations shared write denial). SD-5119 has a separate cause.

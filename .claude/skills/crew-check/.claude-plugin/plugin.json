@@ -1,0 +1,5 @@
+{
+  "name": "crew-check",
+  "description": "One command that says whether the latest crew run can be trusted: tickets in equal tickets out, no password in what the crew wrote, and no ticket dropped since the raw export.",
+  "version": "1.0.0"
+}

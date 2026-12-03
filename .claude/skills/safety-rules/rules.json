@@ -1,0 +1,11 @@
+{
+  "note": "Inspired by SOC 2 ideas. Passing these rules does not prove code is safe or SOC 2 compliant.",
+  "rules": [
+    {"id": "R1", "title": "No code built from text and run", "look_for": "eval, new Function, setTimeout or setInterval given a string"},
+    {"id": "R2", "title": "Nothing written into the page as HTML", "look_for": "innerHTML, outerHTML, insertAdjacentHTML, document.write fed with page or shopper values"},
+    {"id": "R3", "title": "No secrets in the code", "look_for": "API keys, passwords, tokens or credentials written into the file"},
+    {"id": "R4", "title": "No personal data collected", "look_for": "names, emails, cookies, navigator or device details, location, anything that identifies a shopper"},
+    {"id": "R5", "title": "Nothing leaves the page", "look_for": "fetch, XMLHttpRequest, sendBeacon, WebSocket, image or script tags pointing at another site"},
+    {"id": "R6", "title": "Page values are checked before use", "look_for": "values read from data attributes, the URL, storage or text must be compared to a fixed allowed list or shape before they are used or shown"}
+  ]
+}

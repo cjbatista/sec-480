@@ -39,6 +39,7 @@ hold a one-line stub each that points to the row above.
 | File | What it is |
 |---|---|
 | `README.md` | This map. |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to open an issue or a pull request here. |
 | `hello-world.md` | Module 1 graded work: who I am and what I want from the course. |
 | `integration-validation.md` | Module 1 graded work: proof the GitHub and connector integrations work. |
 | `usage-window.md` | Module 1 graded work: the Claude plan and usage window check. |

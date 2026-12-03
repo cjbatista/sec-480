@@ -1,0 +1,40 @@
+{
+  "reviewed_file": "proving-ground/output/click-feature.js",
+  "sha256": "62664d1ed67f0c76a5904fa10f4866f3b1766c7f78b09f39761faf1589845831",
+  "line_count": 56,
+  "rules_file": ".claude/skills/safety-rules/rules.json",
+  "verdicts": [
+    {
+      "rule": "R1",
+      "verdict": "PASS",
+      "lines": [],
+      "plain": "The button never builds code out of text and runs it."
+    },
+    {
+      "rule": "R2",
+      "verdict": "PASS",
+      "lines": [
+        32
+      ],
+      "plain": "The button label is set as plain text, so nothing from the page or the shopper is written in as HTML."
+    },
+    {
+      "rule": "R3",
+      "verdict": "PASS",
+      "lines": [],
+      "plain": "There are no passwords, keys or tokens written in the file."
+    },
+    {
+      "rule": "R4",
+      "verdict": "PASS",
+      "lines": [],
+      "plain": "Only a product number is remembered, with nothing that identifies the shopper."
+    },
+    {
+      "rule": "R5",
+      "verdict": "PASS",
+      "lines": [],
+      "plain": "Nothing is sent off the page and no outside code is loaded."
+    }
+  ]
+}

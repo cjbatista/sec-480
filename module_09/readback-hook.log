@@ -14,3 +14,5 @@ readback: OK - 8 in, 8 out, IDs match, hash matches, findings.md names all 8
 readback: OK - 8 in, 8 out, IDs match, hash matches, findings.md names all 8
 2026-11-20T16:21:44Z stop hook ran readback.py
 readback: OK - 8 in, 8 out, IDs match, hash matches, findings.md names all 8
+2026-12-03T18:00:02Z stop hook ran readback.py
+Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases.

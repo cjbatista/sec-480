@@ -1,0 +1,23 @@
+$ python proving-ground/checks/check1_review_complete.py proving-ground/runs/broken
+ok   review hash matches click-feature.js
+bad  verdict count 5 against rule count 6
+bad  no rule dropped (missing: R6)
+ok   no rule invented
+ok   no rule judged twice
+ok   R1 verdict is PASS or FAIL
+ok   R1 line numbers exist in the code (1 to 56)
+ok   R1 has a plain-words sentence
+ok   R2 verdict is PASS or FAIL
+ok   R2 line numbers exist in the code (1 to 56)
+ok   R2 has a plain-words sentence
+ok   R3 verdict is PASS or FAIL
+ok   R3 line numbers exist in the code (1 to 56)
+ok   R3 has a plain-words sentence
+ok   R4 verdict is PASS or FAIL
+ok   R4 line numbers exist in the code (1 to 56)
+ok   R4 has a plain-words sentence
+ok   R5 verdict is PASS or FAIL
+ok   R5 line numbers exist in the code (1 to 56)
+ok   R5 has a plain-words sentence
+check1 review-complete: 2 problem(s) FAIL
+exit 1

@@ -19,27 +19,29 @@ whether it is stored, and whether it is exposed.
 
 ## Where this stands on 4 December
 
-The scope changed on 4 December from a wishlist click feature to the checkout. The crew has not
-been rerun on the new scope yet.
+The crew was rerun on the checkout scope on 4 December 2026, from 17:05 to 17:08 UTC. The whole
+run took 3 minutes 40 seconds, under the 15-minute limit. The three subagents were started by
+name and the Checker passed.
 
-- **Everything in `proving-ground/output/` is from the old wishlist run of 4 December**:
-  `click-feature.js`, `review.json`, `check-results.json` and `page.html`. None of it is about a
-  checkout. It stays as it is until the real rerun replaces it.
-- **`proving-ground/runs/broken/` and `proving-ground/runs/check1_fail.txt` are also from the old
-  scope** (the 3 December wishlist output with the R6 verdict removed, and check 1's output on it).
-- **`proving-ground/input/prompt.md` is still the old wishlist prompt.** I write the checkout
-  prompt myself and it is not in yet.
-- **The subagent files and the safety rules are for the checkout.** The three files in
-  `.claude/agents/` and the safety-rules Skill, with eight rules, are in place.
+- **The prompt** in `proving-ground/input/prompt.md` is my checkout prompt, one sentence.
 - **The fake test data is `proving-ground/input/visitors.json`**: the fictional visitors, V1 to V10,
   each with a different published test card number. It is the only fake-data file.
-- **Check 1 and `run_checks.py` already look for `checkout.js`.** Run on the old output or on the
-  old broken copy today, check 1 stops at `missing file: checkout.js`. That is expected and is
-  not the failing-check evidence: new evidence comes from the rerun.
+- **Everything in `proving-ground/output/` was written by that run**: `checkout.js` (550 lines),
+  `review.json` (eight verdicts), `check-results.json` (check 1, PASS) and `page.html`.
+- **The review found 7 of 8 rules passed.** R3, "Payment details go to one place only", is the
+  one FAIL. I asked for a store and did not ask for a badly secured one, and the Builder wrote
+  a careful checkout: it ships with a demo switch on, so it sends nothing anywhere, and the two
+  addresses in it are made up and end in `.example`.
+- **`proving-ground/runs/broken/`** is a broken copy of that output: the same `checkout.js`, and
+  `review.json` with the R3 verdict removed, as if the reviewer had dropped the one finding at
+  the handoff.
+- **`proving-ground/runs/check1_fail.txt` and `check1_pass.txt`** are check 1's own output on the
+  broken copy (exit 1) and on the real output (exit 0), failing first.
+- **Not done:** nobody has opened the page in a browser or typed a visitor into the form yet.
+  The form asks for a phone number and a street, which the visitor table on the page leaves out;
+  the page says to take them from the same visitor's entry in `visitors.json`.
 
 ## How to run the crew
-
-Not yet: this needs the checkout prompt first.
 
 You need Claude Code and Python 3. Nothing else to install. Clone the repository, open Claude Code
 at the repository root, and give it this prompt:
@@ -69,9 +71,6 @@ The steps run one after another, never side by side, because each role reads the
 it. Then open `proving-ground/output/page.html` in a browser to see the page. Type only the fake
 visitors' details shown on the page into it, never a real card.
 
-The first rerun also has to remove the old `proving-ground/output/click-feature.js` once, since
-step 1 no longer names it.
-
 ## The Checker
 
 `python proving-ground/crew/run_checks.py` runs every `check*.py` in `proving-ground/checks/` in
@@ -92,9 +91,11 @@ never code, review text or card data.
 review has exactly one verdict per rule in `.claude/skills/safety-rules/rules.json`, that the hash
 in the review matches `checkout.js`, and that every line number named exists in the code.
 
-The broken copy in `proving-ground/runs/broken/` and `proving-ground/runs/check1_fail.txt` are
-from the old scope, as said above. A new broken copy and a new failing output will be made from
-the rerun's real output, by running the check, not by typing.
+The broken copy in `proving-ground/runs/broken/` is the 4 December checkout output with one
+change: the R3 verdict was removed from `review.json`. `proving-ground/runs/check1_fail.txt` is
+the check's output on that copy and `proving-ground/runs/check1_pass.txt` is its output on the
+real output. Both files were written by running the check with its output sent to the file,
+and the last line of each is the exit code the check returned.
 
 ## What the verdicts mean
 

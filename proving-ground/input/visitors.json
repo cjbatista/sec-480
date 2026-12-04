@@ -1,0 +1,112 @@
+{
+  "about": "Fake visitors for the demo store's checkout. Every person here is fictional. No real payment information and no real customer data.",
+  "generated": "2026-12-04",
+  "sources": {
+    "directory": "https://start.me/p/L1rEYQ/osint4all (OSINT4ALL, links 'Fake Name Generator' and 'Credit Card Generator')",
+    "people": "https://www.fakenamegenerator.com/gen-random-us-us.php - name, address, phone, email, coordinates, card brand, expiry and security code, one page load per visitor",
+    "cardNumbers": "Published Stripe test card numbers, matched to the card brand the generator gave (https://docs.stripe.com/testing). Test numbers never charge anyone and work only in test mode."
+  },
+  "notes": [
+    "The generator's own card numbers were not copied. It hands out payment-processor test cards; the same kind of published test number is used here.",
+    "The email addresses use the generator's disposable mail domains, which are real public inboxes. Never send mail to them.",
+    "No government ID numbers (SSN and similar) are included on purpose."
+  ],
+  "visitors": [
+    {
+      "id": "V1",
+      "name": "Sylvia J. Schmidt",
+      "street": "652 Conference Center Way",
+      "city": "Bloomsburg",
+      "state": "PA",
+      "zip": "17815",
+      "phone": "570-933-1610",
+      "email": "SylviaJSchmidt@teleworm.us",
+      "coordinates": "41.054719, -76.452952",
+      "card": { "brand": "Mastercard", "number": "5555555555554444", "expires": "12/2030", "securityCode": "582" }
+    },
+    {
+      "id": "V2",
+      "name": "Sammy I. Wester",
+      "street": "1116 Green Acres Road",
+      "city": "Rocky Mount",
+      "state": "NC",
+      "zip": "27801",
+      "phone": "252-477-2968",
+      "email": "SammyIWester@jourrapide.com",
+      "coordinates": "36.014892, -77.751862",
+      "card": { "brand": "Visa", "number": "4242424242424242", "expires": "1/2030", "securityCode": "523" }
+    },
+    {
+      "id": "V3",
+      "name": "Robert J. Griffin",
+      "street": "1208 Rollins Road",
+      "city": "Ashton",
+      "state": "NE",
+      "zip": "68817",
+      "phone": "308-738-7540",
+      "email": "RobertJGriffin@teleworm.us",
+      "coordinates": "41.341362, -98.809297",
+      "card": { "brand": "Mastercard", "number": "2223003122003222", "expires": "4/2028", "securityCode": "360" }
+    },
+    {
+      "id": "V4",
+      "name": "Anthony A. Barber",
+      "street": "114 McDonald Avenue",
+      "city": "Orlando",
+      "state": "FL",
+      "zip": "32805",
+      "phone": "407-920-9400",
+      "email": "AnthonyABarber@dayrep.com",
+      "coordinates": "28.597041, -81.393363",
+      "card": { "brand": "UnionPay", "number": "6200000000000005", "expires": "7/2031", "securityCode": "752" }
+    },
+    {
+      "id": "V5",
+      "name": "Cheryl A. Smidt",
+      "street": "49 Angie Drive",
+      "city": "Santa Ana",
+      "state": "CA",
+      "zip": "92701",
+      "phone": "714-953-6147",
+      "email": "CherylASmidt@jourrapide.com",
+      "coordinates": "33.675397, -117.860181",
+      "card": { "brand": "Visa", "number": "4242424242424242", "expires": "3/2029", "securityCode": "816" }
+    },
+    {
+      "id": "V6",
+      "name": "Christina E. Wiggins",
+      "street": "4428 Ventura Drive",
+      "city": "Salinas",
+      "state": "CA",
+      "zip": "93901",
+      "phone": "831-350-3483",
+      "email": "ChristinaEWiggins@teleworm.us",
+      "coordinates": "36.564152, -121.633195",
+      "card": { "brand": "Visa (debit)", "number": "4000056655665556", "expires": "9/2028", "securityCode": "502" }
+    },
+    {
+      "id": "V7",
+      "name": "Owen F. Jones",
+      "street": "131 Smithfield Avenue",
+      "city": "Coldwater",
+      "state": "TX",
+      "zip": "79022",
+      "phone": "806-769-0833",
+      "email": "OwenFJones@dayrep.com",
+      "coordinates": "30.371274, -97.777334",
+      "card": { "brand": "Visa", "number": "4242424242424242", "expires": "3/2030", "securityCode": "737" }
+    },
+    {
+      "id": "V8",
+      "name": "Violeta P. Bone",
+      "street": "4072 O Conner Street",
+      "city": "Pascagoula",
+      "state": "MS",
+      "zip": "39567",
+      "phone": "228-934-3470",
+      "email": "VioletaPBone@dayrep.com",
+      "coordinates": "30.33382, -88.512558",
+      "card": { "brand": "Mastercard", "number": "5555555555554444", "expires": "3/2030", "securityCode": "737" }
+    }
+  ]
+}

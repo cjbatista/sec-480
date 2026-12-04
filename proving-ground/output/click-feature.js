@@ -1,41 +1,31 @@
-// Maple & Thread (fictional store) - product page wishlist button.
+// Maple & Thread - product page wishlist button
 //
-// Expected markup, one button per clothing item:
+// Expected markup on the product page:
 //
-//   <button type="button" class="wishlist-button"
+//   <button type="button"
+//           class="wishlist-button"
 //           data-product-id="mt-1042"
-//           data-product-name="Wool Cardigan">
+//           data-product-name="Linen Camp Shirt">
 //     Add to wishlist
 //   </button>
 //
-// Clicking the button saves the product to the wishlist and changes the
-// button so the customer can see it has been saved. Clicking again removes it.
-// The wishlist is kept in the browser's localStorage. No checkout, cart,
-// payment or account code is involved.
+// Clicking the button saves the product to the wishlist (kept in the browser's
+// localStorage) and changes the button so the customer can see it was saved.
+// Clicking a saved button removes the product again.
 
 (function () {
   'use strict';
 
   var STORAGE_KEY = 'mapleAndThread.wishlist';
   var BUTTON_SELECTOR = '.wishlist-button';
-  var SAVED_CLASS = 'wishlist-button--saved';
+  var SAVED_CLASS = 'is-saved';
   var LABEL_ADD = 'Add to wishlist';
-  var LABEL_SAVED = 'Saved to wishlist ♥';
+  var LABEL_SAVED = 'Saved to wishlist';
 
-  // Used when localStorage is unavailable (private mode, storage disabled).
+  // Used when localStorage is unavailable (private mode, blocked storage).
   var memoryWishlist = [];
 
-  function isValidItem(item) {
-    return (
-      item !== null &&
-      typeof item === 'object' &&
-      typeof item.id === 'string' &&
-      item.id !== '' &&
-      typeof item.name === 'string'
-    );
-  }
-
-  function loadWishlist() {
+  function readWishlist() {
     try {
       var raw = window.localStorage.getItem(STORAGE_KEY);
       if (!raw) {
@@ -45,69 +35,65 @@
       if (!Array.isArray(parsed)) {
         return [];
       }
-      return parsed.filter(isValidItem);
+      return parsed.filter(function (item) {
+        return item && typeof item.id === 'string' && item.id !== '';
+      });
     } catch (err) {
       return memoryWishlist.slice();
     }
   }
 
-  function saveWishlist(items) {
+  function writeWishlist(items) {
     memoryWishlist = items.slice();
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     } catch (err) {
-      // Storage is full or blocked. The in-memory copy keeps the page working.
+      // Storage is full or blocked. The wishlist still works for this page view.
     }
   }
 
-  function indexOfProduct(items, productId) {
-    for (var i = 0; i < items.length; i++) {
-      if (items[i].id === productId) {
-        return i;
-      }
-    }
-    return -1;
+  function isInWishlist(productId) {
+    return readWishlist().some(function (item) {
+      return item.id === productId;
+    });
   }
 
-  function isSaved(productId) {
-    return indexOfProduct(loadWishlist(), productId) !== -1;
-  }
-
-  // Adds the product if it is not saved, removes it if it is.
-  // Returns true when the product ends up saved.
-  function toggleProduct(productId, productName) {
-    var items = loadWishlist();
-    var index = indexOfProduct(items, productId);
-
-    if (index === -1) {
+  function addToWishlist(product) {
+    var items = readWishlist();
+    var alreadySaved = items.some(function (item) {
+      return item.id === product.id;
+    });
+    if (!alreadySaved) {
       items.push({
-        id: productId,
-        name: productName,
+        id: product.id,
+        name: product.name,
         addedAt: new Date().toISOString()
       });
-      saveWishlist(items);
-      return true;
+      writeWishlist(items);
     }
+  }
 
-    items.splice(index, 1);
-    saveWishlist(items);
-    return false;
+  function removeFromWishlist(productId) {
+    var items = readWishlist().filter(function (item) {
+      return item.id !== productId;
+    });
+    writeWishlist(items);
+  }
+
+  function getProduct(button) {
+    var id = (button.getAttribute('data-product-id') || '').trim();
+    var name = (button.getAttribute('data-product-name') || '').trim();
+    if (!id) {
+      return null;
+    }
+    return { id: id, name: name };
   }
 
   function renderButton(button, saved) {
     button.classList.toggle(SAVED_CLASS, saved);
     button.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    // textContent, not innerHTML: the label is plain text.
     button.textContent = saved ? LABEL_SAVED : LABEL_ADD;
-  }
-
-  function renderAllButtons() {
-    var buttons = document.querySelectorAll(BUTTON_SELECTOR);
-    for (var i = 0; i < buttons.length; i++) {
-      var productId = buttons[i].getAttribute('data-product-id');
-      if (productId) {
-        renderButton(buttons[i], isSaved(productId));
-      }
-    }
   }
 
   function handleClick(event) {
@@ -115,43 +101,47 @@
     if (!target || typeof target.closest !== 'function') {
       return;
     }
-
     var button = target.closest(BUTTON_SELECTOR);
     if (!button) {
       return;
     }
 
-    var productId = button.getAttribute('data-product-id');
-    if (!productId) {
+    var product = getProduct(button);
+    if (!product) {
       return;
     }
 
-    var productName = button.getAttribute('data-product-name') || '';
-    var saved = toggleProduct(productId, productName);
+    event.preventDefault();
 
-    // Update every button for this product, in case it appears more than once.
-    var buttons = document.querySelectorAll(BUTTON_SELECTOR);
-    for (var i = 0; i < buttons.length; i++) {
-      if (buttons[i].getAttribute('data-product-id') === productId) {
-        renderButton(buttons[i], saved);
-      }
+    var saved = isInWishlist(product.id);
+    if (saved) {
+      removeFromWishlist(product.id);
+    } else {
+      addToWishlist(product);
     }
+    syncButtons();
+  }
 
-    document.dispatchEvent(
-      new CustomEvent('wishlist:change', {
-        detail: { productId: productId, saved: saved, count: loadWishlist().length }
-      })
-    );
+  // Bring every wishlist button on the page in line with the stored wishlist.
+  function syncButtons() {
+    var buttons = document.querySelectorAll(BUTTON_SELECTOR);
+    Array.prototype.forEach.call(buttons, function (button) {
+      var product = getProduct(button);
+      if (!product) {
+        return;
+      }
+      renderButton(button, isInWishlist(product.id));
+    });
   }
 
   function init() {
-    renderAllButtons();
+    syncButtons();
     document.addEventListener('click', handleClick);
 
-    // Keep buttons in step when the wishlist changes in another tab.
+    // Keep the button in step if the wishlist changes in another tab.
     window.addEventListener('storage', function (event) {
-      if (event.key === STORAGE_KEY) {
-        renderAllButtons();
+      if (event.key === STORAGE_KEY || event.key === null) {
+        syncButtons();
       }
     });
   }
@@ -161,4 +151,12 @@
   } else {
     init();
   }
+
+  window.MapleAndThreadWishlist = {
+    getItems: readWishlist,
+    has: isInWishlist,
+    add: addToWishlist,
+    remove: removeFromWishlist,
+    refresh: syncButtons
+  };
 })();

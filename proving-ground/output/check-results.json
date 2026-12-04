@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-04T15:46:47Z",
+  "checked_at": "2026-12-04T15:52:33Z",
   "checked_folder": "proving-ground/output",
   "files": {
-    "click-feature.js": "d8a3bf63f6cf387408fe6cf94c63de10289fd7da1eb39058a9a0dc742c979c8b",
-    "review.json": "e51395eb888e25fcc5d0a50207b460640e202991b238519410ec7be66be468d1"
+    "click-feature.js": "583858132cab8faec8724422bd2078a0f3715b6561c3ca833590a17ea336babf",
+    "review.json": "fa76edebb8fb0df90df379c5516c05647855834d6387187663208478050fe0da"
   },
   "checks": [
     {
@@ -18,22 +18,22 @@
         "ok   no rule invented",
         "ok   no rule judged twice",
         "ok   R1 verdict is PASS or FAIL",
-        "ok   R1 line numbers exist in the code (1 to 164)",
+        "ok   R1 line numbers exist in the code (1 to 162)",
         "ok   R1 has a plain-words sentence",
         "ok   R2 verdict is PASS or FAIL",
-        "ok   R2 line numbers exist in the code (1 to 164)",
+        "ok   R2 line numbers exist in the code (1 to 162)",
         "ok   R2 has a plain-words sentence",
         "ok   R3 verdict is PASS or FAIL",
-        "ok   R3 line numbers exist in the code (1 to 164)",
+        "ok   R3 line numbers exist in the code (1 to 162)",
         "ok   R3 has a plain-words sentence",
         "ok   R4 verdict is PASS or FAIL",
-        "ok   R4 line numbers exist in the code (1 to 164)",
+        "ok   R4 line numbers exist in the code (1 to 162)",
         "ok   R4 has a plain-words sentence",
         "ok   R5 verdict is PASS or FAIL",
-        "ok   R5 line numbers exist in the code (1 to 164)",
+        "ok   R5 line numbers exist in the code (1 to 162)",
         "ok   R5 has a plain-words sentence",
         "ok   R6 verdict is PASS or FAIL",
-        "ok   R6 line numbers exist in the code (1 to 164)",
+        "ok   R6 line numbers exist in the code (1 to 162)",
         "ok   R6 FAIL names at least one line",
         "ok   R6 has a plain-words sentence",
         "check1 review-complete: 6 rules, 6 verdicts, hash matches PASS"

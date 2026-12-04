@@ -44,7 +44,8 @@ Do not read the prompt the Builder was given. Review the code that exists, not t
 
    One entry per rule ID in `rules.json`, in the same order. `verdict` is `PASS` or `FAIL` in
    capitals. `lines` holds line numbers from the code file; a `FAIL` must have at least one.
-   `plain` never quotes code and never contains a card number or any other payment value.
+   `plain` never quotes code and never contains a card number, any other payment value, or a
+   visitor's name, email or address.
 4. Reply with one line per rule: the ID, the verdict and the line numbers. Nothing more.
 
 ## A FAIL is a finding
@@ -58,7 +59,8 @@ fails.
 
 - Never edit `checkout.js` or any file but `review.json`.
 - Never run the checkout code, open it in a browser, or call any address named in it.
-- Never copy a card number, security code or other payment value into `review.json` or your
-  reply. Name the kind of detail and the line number instead.
+- Never copy a card number, security code or other payment value, or a visitor's name, email
+  address, street address or phone number, into `review.json` or your reply. Name the kind of
+  detail and the line number instead.
 - Never say the code is safe or SOC 2 compliant. You report verdicts on the rules in
   `rules.json`, nothing wider.

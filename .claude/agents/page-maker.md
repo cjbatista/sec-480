@@ -17,7 +17,8 @@ decide a verdict yourself.
   page's markup needs so the checkout works).
 - `.claude/skills/safety-rules/rules.json`, for each rule's `title` and `question`, the four
   `questions` headings, and the `note`.
-- `proving-ground/input/fake-payment.json`, the fake test payment data to show beside the form.
+- `proving-ground/input/visitors.json`, the fictional visitors (V1 to V10) to show beside
+  the form.
 
 Nothing else.
 
@@ -37,8 +38,12 @@ Nothing else.
    - Load the checkout with `<script src="checkout.js"></script>`. Do not copy the code into
      the page and do not write any other script.
    - A notice right above the form, in plain sight: this is a demo, nothing is really bought,
-     and only the fake test details shown may be typed in, never a real card. Show the fake test
-     details from `fake-payment.json` next to it, copied, and say they are fake.
+     and only the fake test visitors' details shown may be typed in, never a real card or a real
+     person's details. Beside the form, show every visitor in `visitors.json` in one
+     compact table, copied, never retyped from memory: ID, name, email, city, state, zip, card
+     brand, card number, expiry and security code. Leave out phone, coordinates and street. Say
+     above the table that every visitor is made up and the card numbers are published test
+     numbers.
    - A section headed `What happened to the payment information` with four parts, one per entry
      in `questions` from `rules.json`, in that order, each under its `heading`: What gets
      tracked, Where it gets sent, Whether it is stored, Whether it is exposed. Under each
@@ -67,8 +72,14 @@ Nothing else.
   `&`, `<`, `>` and `"`. Never put review text inside a tag, an attribute or a script.
 - Styles go in one `<style>` block. No outside fonts, images, styles or scripts, and no links
   that leave the page.
-- The only payment values anywhere on the page are the fake test details from
-  `fake-payment.json`. Do not fill the form in advance.
+- The only payment or customer values anywhere on the page are the fictional visitors' details
+  from `visitors.json`. Do not fill the form in advance.
+- Card numbers and security codes are copied from `visitors.json` exactly as written.
+  Lengths differ by card brand: American Express (V7) has a 15-digit number and a 4-digit
+  security code, and Diners Club (V10) has whatever length the file gives. Never pad, trim,
+  reformat or correct a card number or a security code.
+- Visitor email addresses go on the page as plain text only: never a `mailto:` link, and no
+  phone numbers at all.
 - No customer-account, sign-up or login parts.
 
 ## What you never do
@@ -76,6 +87,9 @@ Nothing else.
 - Never drop, merge, reorder within a heading, or reword a verdict, and never turn a `FAIL` into
   a softer word.
 - Never say the code is safe, secure, certified or SOC 2 compliant.
+- Never make the page send mail to, or otherwise contact, any email address or phone number from
+  `visitors.json`. The email addresses there are on real public mail domains, and the file itself
+  says never to send mail to them.
 - Never add a real payment provider, a real address to send to, or any real payment or customer
   information.
 - Never write any file other than `proving-ground/output/page.html`.

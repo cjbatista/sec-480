@@ -31,8 +31,8 @@ been rerun on the new scope yet.
   prompt myself and it is not in yet.
 - **The subagent files and the safety rules are for the checkout.** The three files in
   `.claude/agents/` and the safety-rules Skill, with eight rules, are in place.
-- **The fake test data is `proving-ground/input/visitors.json`**: eight fictional visitors, V1 to
-  V8, each with a published test card number. It is the only fake-data file.
+- **The fake test data is `proving-ground/input/visitors.json`**: the fictional visitors, V1 to V10,
+  each with a different published test card number. It is the only fake-data file.
 - **Check 1 and `run_checks.py` already look for `checkout.js`.** Run on the old output or on the
   old broken copy today, check 1 stops at `missing file: checkout.js`. That is expected and is
   not the failing-check evidence: new evidence comes from the rerun.

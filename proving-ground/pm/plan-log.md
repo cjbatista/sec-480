@@ -27,3 +27,11 @@ Issue #82 (define the four-role crew, including at least two subagents) is still
 The scope changed. I discussed it with Joe in person on 4 December and he approved it in person: the project now follows what happens to fake payment information entered at the checkout of a poorly secured fictional online store, instead of the wishlist click feature. The revised scope card is a comment on #77: https://github.com/cjbatista/sec-480/issues/77#issuecomment-7417958184. The approval was given in person and is not recorded on GitHub by Joe.
 
 No issues, milestones or labels were created, changed or closed for this entry. #83 (two checks) and #81 (five Skills) are related to the rework but are not finished by it.
+
+## 2026-12-04 — Crew rerun on the checkout scope, new check 1 evidence
+
+The crew was rerun on the checkout scope with my prompt and the ten fake visitors in `proving-ground/input/visitors.json`. The `builder`, `security-reviewer` and `page-maker` subagents were started by name and the Checker passed. The run took 3 minutes 40 seconds. Its four hand-offs are in `proving-ground/output/` (commit `c08c936`). The review gave 7 PASS and 1 FAIL (R3).
+
+Check 1 was seen failing first, then passing: `proving-ground/runs/check1_fail.txt` is its output on the broken copy in `proving-ground/runs/broken/` (the R3 verdict removed), and `proving-ground/runs/check1_pass.txt` is its output on the real output. The old wishlist output, broken copy and failing output were replaced.
+
+No issues, milestones or labels were created, changed or closed. #82 (crew), #83 (two checks) and #81 (five Skills) stay open: check 2, three more Skills, the scheduled run and Google Drive are not done.

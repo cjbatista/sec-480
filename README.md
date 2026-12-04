@@ -42,7 +42,7 @@ as the assignment asks.
 | Journal, module 9 | [`journal/module-09.md`](journal/module-09.md) | on `main`; heading 1 is still mine to write |
 | Survey, module 3 | [`surveys/module-03.md`](surveys/module-03.md) | on `main` |
 | Survey S02 (with Project 2) | [`surveys/S02.md`](surveys/S02.md) | on `main` |
-| Survey S03 (with Project 3) | `surveys/S03.md` | **missing** |
+| Survey S03 (with Project 3) | [`surveys/S03.md`](surveys/S03.md) | on `main` |
 
 ## What the files at the root are
 

@@ -4,15 +4,15 @@ Four roles, the four on the revised scope card. Each one reads the hand-off of t
 prompt, then `checkout.js`, then `review.json`, then `check-results.json`, then `page.html`.
 
 The project follows what happens to fake payment information typed into the checkout of a poorly
-secured fictional online store. Only fake test payment data is used, and nothing is sent to a real
-payment provider.
+secured fictional online store. Only the fake visitors in `proving-ground/input/visitors.json` are
+used, and nothing is sent to a real payment provider.
 
 | Role | Its one job | Built as | Reads | Hands off |
 |---|---|---|---|---|
-| Builder | Writes the store's checkout from the owner's prompt, using only fake test payment data | Subagent `builder`, in `.claude/agents/builder.md` | `proving-ground/input/prompt.md` and `proving-ground/input/fake-payment.json` | `proving-ground/output/checkout.js` |
+| Builder | Writes the store's checkout from the owner's prompt, using only the fake test visitors | Subagent `builder`, in `.claude/agents/builder.md` | `proving-ground/input/prompt.md` and `proving-ground/input/visitors.json` | `proving-ground/output/checkout.js` |
 | Security Reviewer | Reads that code for what it does with the payment information and gives one PASS or FAIL verdict per safety rule | Subagent `security-reviewer`, in `.claude/agents/security-reviewer.md`, using the safety-rules Skill's `rules.json` | `proving-ground/output/checkout.js` | `proving-ground/output/review.json` |
 | Checker (quality control) | Runs every check in `proving-ground/checks/` and stops the run on a FAIL | Script `proving-ground/crew/run_checks.py` | `proving-ground/output/review.json`, with the code file it names, through the checks | `proving-ground/output/check-results.json` |
-| Page Maker | Builds the demo store page with its checkout, showing the results in plain words under the four questions | Subagent `page-maker`, in `.claude/agents/page-maker.md` | `proving-ground/output/check-results.json`, with the review and code file it names, the rules and the fake test data | `proving-ground/output/page.html` |
+| Page Maker | Builds the demo store page with its checkout, showing the results in plain words under the four questions | Subagent `page-maker`, in `.claude/agents/page-maker.md` | `proving-ground/output/check-results.json`, with the review and code file it names, the rules and the fake test visitors | `proving-ground/output/page.html` |
 
 The four questions the rules and the page are grouped by: what gets tracked, where it gets sent,
 whether it is stored, and whether it is exposed.
@@ -29,17 +29,17 @@ been rerun on the new scope yet.
   scope** (the 3 December wishlist output with the R6 verdict removed, and check 1's output on it).
 - **`proving-ground/input/prompt.md` is still the old wishlist prompt.** I write the checkout
   prompt myself and it is not in yet.
-- **The new subagent files and safety rules are staged, not in place.** They sit in
-  `proving-ground/staging/dot-claude/` and mirror `.claude/`. Until they are moved, the files in
-  `.claude/agents/` and `.claude/skills/safety-rules/` are still the old wishlist ones, with six
-  rules. The table above describes the crew once they are moved.
+- **The subagent files and the safety rules are for the checkout.** The three files in
+  `.claude/agents/` and the safety-rules Skill, with eight rules, are in place.
+- **The fake test data is `proving-ground/input/visitors.json`**: eight fictional visitors, V1 to
+  V8, each with a published test card number. It is the only fake-data file.
 - **Check 1 and `run_checks.py` already look for `checkout.js`.** Run on the old output or on the
   old broken copy today, check 1 stops at `missing file: checkout.js`. That is expected and is
   not the failing-check evidence: new evidence comes from the rerun.
 
 ## How to run the crew
 
-Not yet: this needs the checkout prompt and the staged files moved into place first.
+Not yet: this needs the checkout prompt first.
 
 You need Claude Code and Python 3. Nothing else to install. Clone the repository, open Claude Code
 at the repository root, and give it this prompt:
@@ -47,7 +47,8 @@ at the repository root, and give it this prompt:
 ```
 Run the Proving Ground crew once, in this order. Stop at the first step that fails and report it.
 Do not write any file in proving-ground/output/ yourself and do not fix anything a role hands off.
-Use only the fake test payment data in proving-ground/input/fake-payment.json. Do not open the
+Use only the fake visitors in proving-ground/input/visitors.json, and never send mail to or
+contact any address or phone number in that file. Do not open the
 page, run the checkout code, or call any address named in it.
 
 1. Delete the old hand-offs so every file is written by this run:
@@ -66,7 +67,7 @@ page, run the checkout code, or call any address named in it.
 
 The steps run one after another, never side by side, because each role reads the hand-off before
 it. Then open `proving-ground/output/page.html` in a browser to see the page. Type only the fake
-test details shown on the page into it, never a real card.
+visitors' details shown on the page into it, never a real card.
 
 The first rerun also has to remove the old `proving-ground/output/click-feature.js` once, since
 step 1 no longer names it.

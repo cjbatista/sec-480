@@ -10,7 +10,7 @@
     "Ten visitors, ten different test cards across seven card brands.",
     "The generator's own card numbers and card brands were not used. It hands out payment-processor test cards; the same kind of published test number is used here.",
     "V7's security code is 1234, not from the generator: American Express codes have four digits and Stripe's test mode accepts any four.",
-    "American Express numbers have 15 digits and Diners Club has 14. That is correct, not a typo.",
+    "American Express numbers have 15 digits and a 4-digit security code. That is correct, not a typo.",
     "The email addresses use the generator's disposable mail domains, which are real public inboxes. Never send mail to them.",
     "No government ID numbers (SSN and similar) are included on purpose."
   ],

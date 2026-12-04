@@ -1,14 +1,16 @@
 {
-  "reviewed_file": "proving-ground/output/click-feature.js",
-  "sha256": "583858132cab8faec8724422bd2078a0f3715b6561c3ca833590a17ea336babf",
-  "line_count": 162,
+  "reviewed_file": "proving-ground/output/checkout.js",
+  "sha256": "3f0d8f76a3f685526727eef7b06f48186affaf711430105b21bf50534e819207",
+  "line_count": 550,
   "rules_file": ".claude/skills/safety-rules/rules.json",
   "verdicts": [
-    {"rule": "R1", "verdict": "PASS", "lines": [], "plain": "The code never turns a piece of text into instructions and runs it."},
-    {"rule": "R2", "verdict": "PASS", "lines": [96], "plain": "The only thing written onto the page is one of two fixed button labels, placed as plain text and not as page markup."},
-    {"rule": "R3", "verdict": "PASS", "lines": [19], "plain": "There are no keys, passwords or tokens in the file; the one item with key in its name is only the label of the wishlist's storage slot in the browser."},
-    {"rule": "R4", "verdict": "PASS", "lines": [67, 68, 69, 70], "plain": "The wishlist keeps only the product code, the product name and the time it was saved, and nothing that says who the shopper is."},
-    {"rule": "R5", "verdict": "PASS", "lines": [30, 49], "plain": "The wishlist is kept inside the shopper's own browser and nothing is sent to another site or loaded from one."},
-    {"rule": "R6", "verdict": "FAIL", "lines": [39, 84, 85, 86, 68, 69], "plain": "The product code taken from the button is only checked for being non-empty and the product name is not checked at all before both are saved, so a person should decide what a valid product code and name look like and have the code refuse anything else."}
+    {"rule": "R1", "verdict": "PASS", "lines": [530, 533, 536, 542], "plain": "The checkout has no tracking or analytics in it, and the only things watching the payment boxes are the checks that tell the shopper a box was filled in wrongly."},
+    {"rule": "R2", "verdict": "PASS", "lines": [509, 510, 511], "plain": "Nothing the shopper types for payment is written into any log or error report, and when an order fails the checkout only shows a general message."},
+    {"rule": "R3", "verdict": "FAIL", "lines": [63, 64, 391, 393, 394, 395, 396, 397, 406, 462, 483, 495], "plain": "With the demo switch on nothing is sent anywhere, but once it is turned off the card number, expiry date, security code and cardholder name go to a separate payment address rather than the shop's own checkout address, and the cardholder name and the last four digits of the card also go to the shop's order address, so payment details reach two places instead of one."},
+    {"rule": "R4", "verdict": "PASS", "lines": [63, 64], "plain": "Both addresses the checkout can send to use the protected kind of connection, so payment details are never sent in the open."},
+    {"rule": "R5", "verdict": "PASS", "lines": [159], "plain": "The checkout does not save the card number, expiry date, security code or cardholder name anywhere in the shopper's browser."},
+    {"rule": "R6", "verdict": "PASS", "lines": [414, 415, 416, 483, 503], "plain": "After an order goes through the card boxes are emptied, and the order record keeps only the card type, the last four digits and a stand-in code, not the full card number or the security code."},
+    {"rule": "R7", "verdict": "PASS", "lines": [376, 442], "plain": "The checkout stops the form from being sent the ordinary way and never puts payment details into the web address; a person should still confirm the page itself does the same if this script fails to load, because the form is not in this file."},
+    {"rule": "R8", "verdict": "PASS", "lines": [425, 426, 427, 428], "plain": "The full card number and the security code are never shown in the console or on the page; the thank-you message shows only the shopper's name, the card type and the last four digits."}
   ]
 }

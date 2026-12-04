@@ -3,263 +3,555 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maple &amp; Thread - Linen Camp Shirt</title>
+<meta name="referrer" content="no-referrer">
+<title>Demo Clothing Store - checkout demo and results</title>
 <style>
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: Georgia, "Times New Roman", serif;
-    color: #2b2622;
-    background: #faf7f2;
-    line-height: 1.55;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #1c1c1c;
+    background: #f5f4f0;
   }
-  header.store {
-    background: #5b3a29;
-    color: #fff;
-    padding: 1rem 1.5rem;
+  header.site {
+    background: #23303d;
+    color: #ffffff;
+    padding: 18px 24px;
   }
-  header.store .name {
-    font-size: 1.5rem;
-    font-weight: bold;
-    letter-spacing: 0.03em;
-  }
-  header.store .tag {
-    font-size: 0.9rem;
-    opacity: 0.9;
-  }
-  main {
-    max-width: 60rem;
-    margin: 0 auto;
-    padding: 1.5rem;
-  }
-  section {
-    background: #fff;
-    border: 1px solid #ddd3c6;
+  header.site h1 { margin: 0; font-size: 26px; }
+  header.site p { margin: 4px 0 0; color: #d9e0e6; }
+  main { max-width: 1400px; margin: 0 auto; padding: 20px 24px 48px; }
+  h2 { font-size: 22px; margin: 32px 0 10px; }
+  h3 { font-size: 18px; margin: 22px 0 8px; }
+  section.panel {
+    background: #ffffff;
+    border: 1px solid #d3d0c8;
     border-radius: 6px;
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
+    padding: 16px 20px;
+    margin-top: 16px;
   }
-  h1 { font-size: 1.7rem; margin: 0 0 0.25rem; }
-  h2 { font-size: 1.3rem; margin: 0 0 0.75rem; }
-  .product {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-  }
-  .swatch {
-    flex: 0 0 14rem;
-    height: 16rem;
+  section.panel > h2:first-child,
+  section.panel > h3:first-child { margin-top: 0; }
+
+  /* The store shows one item. */
+  #product-list .product:not(:first-child) { display: none; }
+  #product-list .product {
+    border: 1px solid #d3d0c8;
     border-radius: 6px;
-    border: 1px solid #c9bda9;
-    background: #d8cbb3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #5b4a38;
-    font-style: italic;
-    text-align: center;
-    padding: 1rem;
+    padding: 12px 16px;
+    max-width: 320px;
+    background: #fbfaf7;
   }
-  .details { flex: 1 1 18rem; }
-  .price { font-size: 1.25rem; font-weight: bold; margin: 0.25rem 0 0.75rem; }
-  .details ul { padding-left: 1.2rem; }
-  .wishlist-button {
+  #product-list .product h3 { margin: 0 0 4px; }
+  #product-list .product-price { margin: 0 0 8px; font-weight: bold; }
+  #product-list label { margin-right: 6px; }
+  #product-list select { margin-right: 10px; padding: 4px; font-size: 15px; }
+
+  button {
     font: inherit;
-    font-size: 1rem;
-    padding: 0.7rem 1.3rem;
-    border: 2px solid #5b3a29;
+    padding: 6px 12px;
+    border: 1px solid #23303d;
     border-radius: 4px;
-    background: #fff;
-    color: #5b3a29;
+    background: #23303d;
+    color: #ffffff;
     cursor: pointer;
   }
-  .wishlist-button:hover { background: #f3ebe1; }
-  .wishlist-button:focus { outline: 3px solid #1f5fa8; outline-offset: 2px; }
-  .wishlist-button.is-saved {
-    background: #5b3a29;
-    color: #fff;
+  button:disabled { opacity: 0.6; cursor: default; }
+  #cart-items { padding-left: 20px; margin: 8px 0; }
+  #cart-items li { margin-bottom: 6px; }
+  #cart-items button { margin-left: 6px; padding: 0 9px; }
+  .totals { margin: 8px 0 0; }
+  .totals div { display: flex; justify-content: space-between; max-width: 260px; }
+  .totals .grand { font-weight: bold; border-top: 1px solid #d3d0c8; margin-top: 4px; padding-top: 4px; }
+
+  .notice {
+    border: 3px solid #8a1f11;
+    background: #fff4e5;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 24px 0 12px;
+    font-size: 17px;
   }
-  .hint { font-size: 0.9rem; color: #5a5048; margin-top: 0.6rem; }
-  .note {
-    border-left: 4px solid #8a6d1c;
-    background: #fbf5e2;
-    padding: 0.75rem 1rem;
-    margin: 0 0 1rem;
+  .notice strong { display: block; font-size: 19px; margin-bottom: 4px; }
+  .notice p { margin: 4px 0; }
+
+  .checkout-area {
+    display: grid;
+    grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
   }
-  .attention {
-    border-left: 4px solid #9b1c1c;
-    background: #fbeaea;
-    padding: 0.75rem 1rem;
-    margin: 0 0 1rem;
+  @media (max-width: 900px) {
+    .checkout-area { grid-template-columns: 1fr; }
   }
-  .count { font-weight: bold; margin: 0 0 0.75rem; }
-  .table-wrap { overflow-x: auto; }
-  table {
+  .checkout-area section.panel { margin-top: 0; }
+
+  form .field { margin-bottom: 10px; }
+  form label { display: block; font-weight: bold; margin-bottom: 2px; }
+  form input {
     width: 100%;
-    border-collapse: collapse;
-    font-size: 0.95rem;
+    padding: 7px 8px;
+    font: inherit;
+    border: 1px solid #77736a;
+    border-radius: 4px;
   }
-  th, td {
-    text-align: left;
-    vertical-align: top;
-    padding: 0.6rem 0.7rem;
-    border: 1px solid #ddd3c6;
+  form input[aria-invalid="true"] { border: 2px solid #8a1f11; }
+  .error { display: block; color: #8a1f11; font-size: 14px; min-height: 4px; }
+  .row3 { display: grid; grid-template-columns: 2fr 1fr 1.4fr; gap: 8px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #card-brand { font-size: 14px; color: #3d3d3d; }
+  #checkout-status { font-weight: bold; min-height: 1.5em; margin: 10px 0 0; }
+  #order-confirmation {
+    border: 2px solid #23303d;
+    border-radius: 6px;
+    background: #eef3f7;
+    padding: 12px 16px;
+    margin-top: 16px;
   }
-  th { background: #f3ebe1; }
-  .verdict {
-    font-weight: bold;
-    white-space: nowrap;
+  #order-confirmation h3 { margin-top: 0; }
+
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #c9c5bb; padding: 5px 7px; text-align: left; vertical-align: top; }
+  th { background: #ece9e1; }
+  table.visitors { font-size: 13px; }
+  table.visitors td.num { font-family: "Courier New", Courier, monospace; white-space: nowrap; }
+  table.results { margin-bottom: 8px; }
+  table.results th.c-rule, table.results td.c-rule { width: 60px; }
+  table.results th.c-verdict, table.results td.c-verdict { width: 90px; }
+  table.results th.c-lines, table.results td.c-lines { width: 190px; }
+  .verdict { font-weight: bold; padding: 2px 8px; border-radius: 4px; display: inline-block; }
+  .verdict.pass { border: 2px solid #1d5c2e; color: #1d5c2e; background: #edf7ef; }
+  .verdict.fail { border: 2px solid #8a1f11; color: #ffffff; background: #8a1f11; }
+  .caution {
+    border-left: 6px solid #8a1f11;
+    background: #fff4e5;
+    padding: 10px 14px;
+    margin: 10px 0;
   }
-  .verdict.pass { color: #1d5e2c; }
-  .verdict.fail { color: #9b1c1c; text-decoration: underline; }
-  .checked dt { font-weight: bold; margin-top: 0.5rem; }
-  .checked dd { margin: 0; }
-  .mono { font-family: Consolas, "Courier New", monospace; }
-  footer {
-    max-width: 60rem;
-    margin: 0 auto;
-    padding: 0 1.5rem 2rem;
-    font-size: 0.85rem;
-    color: #5a5048;
-  }
+  .count { font-size: 19px; font-weight: bold; margin: 12px 0; }
+  .small { font-size: 14px; color: #3d3d3d; }
+  dl.facts { margin: 8px 0 0; }
+  dl.facts dt { font-weight: bold; margin-top: 8px; }
+  dl.facts dd { margin: 0; font-family: "Courier New", Courier, monospace; }
 </style>
 </head>
 <body>
 
-<header class="store">
-  <div class="name">Maple &amp; Thread</div>
-  <div class="tag">Demo product page</div>
+<header class="site">
+  <h1>Demo Clothing Store</h1>
+  <p>A practice store. Nothing here is for sale and nothing is really bought.</p>
 </header>
 
 <main>
 
-  <section aria-labelledby="product-heading">
-    <div class="product">
-      <div class="swatch" role="img" aria-label="Placeholder for a photo of the Linen Camp Shirt">Linen Camp Shirt<br>(photo placeholder)</div>
-      <div class="details">
-        <h1 id="product-heading">Linen Camp Shirt</h1>
-        <p class="price">$64.00</p>
-        <p>A relaxed, short-sleeved shirt in washed linen with an open collar and a straight hem. This item is made up for the demo.</p>
-        <ul>
-          <li>100% linen, pre-washed</li>
-          <li>Colour: oat</li>
-          <li>Sizes: S, M, L, XL</li>
-        </ul>
-        <button type="button"
-                class="wishlist-button"
-                data-product-id="mt-1042"
-                data-product-name="Linen Camp Shirt">
-          Add to wishlist
-        </button>
-        <p class="hint">Press the button to save this shirt to your wishlist. Press it again to take it off. The wishlist is kept in this browser only.</p>
+  <section class="panel" aria-labelledby="shop-heading">
+    <h2 id="shop-heading">Today's item</h2>
+    <p class="small">This item is made up. Choose a size and press Add to bag, then fill in the checkout form below.</p>
+    <div id="product-list"></div>
+
+    <h3>Your bag</h3>
+    <p id="cart-empty">Your bag is empty.</p>
+    <ul id="cart-items"></ul>
+    <div class="totals">
+      <div><span>Subtotal</span><span id="cart-subtotal"></span></div>
+      <div><span>Shipping</span><span id="cart-shipping"></span></div>
+      <div class="grand"><span>Total</span><span id="cart-total"></span></div>
+    </div>
+  </section>
+
+  <div class="notice" role="note">
+    <strong>This is a demo. Nothing is really bought.</strong>
+    <p>No payment is taken and nothing is shipped.</p>
+    <p>Type in only the details of the fake test visitors shown beside the form. Never type a real card number or a real person's details.</p>
+  </div>
+
+  <div class="checkout-area">
+
+    <section class="panel" aria-labelledby="checkout-heading">
+      <h2 id="checkout-heading">Checkout</h2>
+      <form id="checkout-form" method="post" autocomplete="off" novalidate>
+
+        <div class="field">
+          <label for="full-name">Full name</label>
+          <input id="full-name" name="fullName" type="text" autocomplete="off">
+          <span id="full-name-error" class="error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="off">
+          <span id="email-error" class="error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" autocomplete="off">
+          <span id="phone-error" class="error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="street">Street</label>
+          <input id="street" name="street" type="text" autocomplete="off">
+          <span id="street-error" class="error" role="alert"></span>
+        </div>
+
+        <div class="row3">
+          <div class="field">
+            <label for="city">City</label>
+            <input id="city" name="city" type="text" autocomplete="off">
+            <span id="city-error" class="error" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="state">State</label>
+            <input id="state" name="state" type="text" autocomplete="off" maxlength="2">
+            <span id="state-error" class="error" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="zip">Zip</label>
+            <input id="zip" name="zip" type="text" autocomplete="off" inputmode="numeric">
+            <span id="zip-error" class="error" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="card-number">Card number</label>
+          <input id="card-number" name="cardNumber" type="text" autocomplete="off" inputmode="numeric">
+          <span id="card-brand"></span>
+          <span id="card-number-error" class="error" role="alert"></span>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="card-expiry">Expiry (month/year)</label>
+            <input id="card-expiry" name="cardExpiry" type="text" autocomplete="off">
+            <span id="card-expiry-error" class="error" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="card-code">Security code</label>
+            <input id="card-code" name="cardCode" type="password" autocomplete="off" inputmode="numeric">
+            <span id="card-code-error" class="error" role="alert"></span>
+          </div>
+        </div>
+
+        <button id="place-order" type="submit">Place order</button>
+      </form>
+
+      <p id="checkout-status" role="status" aria-live="polite"></p>
+
+      <section id="order-confirmation" hidden>
+        <h3>Order placed</h3>
+        <p>Order number: <span id="confirmation-number"></span></p>
+        <p id="confirmation-summary"></p>
+      </section>
+    </section>
+
+    <section class="panel" aria-labelledby="visitors-heading">
+      <h2 id="visitors-heading">Fake test visitors</h2>
+      <p>Every visitor below is made up, and the card numbers are published test numbers.</p>
+      <p class="small">The form also asks for a phone number and a street. Those are not shown on this page. Use the same visitor's phone and street from the visitors file that came with this demo.</p>
+      <div class="table-wrap">
+        <table class="visitors">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Name</th>
+              <th scope="col">Email</th>
+              <th scope="col">City</th>
+              <th scope="col">State</th>
+              <th scope="col">Zip</th>
+              <th scope="col">Card brand</th>
+              <th scope="col">Card number</th>
+              <th scope="col">Expiry</th>
+              <th scope="col">Security code</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>V1</td>
+              <td>Sylvia J. Schmidt</td>
+              <td>SylviaJSchmidt@teleworm.us</td>
+              <td>Bloomsburg</td>
+              <td>PA</td>
+              <td>17815</td>
+              <td>Mastercard</td>
+              <td class="num">5555555555554444</td>
+              <td class="num">12/2030</td>
+              <td class="num">582</td>
+            </tr>
+            <tr>
+              <td>V2</td>
+              <td>Sammy I. Wester</td>
+              <td>SammyIWester@jourrapide.com</td>
+              <td>Rocky Mount</td>
+              <td>NC</td>
+              <td>27801</td>
+              <td>Visa</td>
+              <td class="num">4242424242424242</td>
+              <td class="num">1/2030</td>
+              <td class="num">523</td>
+            </tr>
+            <tr>
+              <td>V3</td>
+              <td>Robert J. Griffin</td>
+              <td>RobertJGriffin@teleworm.us</td>
+              <td>Ashton</td>
+              <td>NE</td>
+              <td>68817</td>
+              <td>Mastercard (2-series)</td>
+              <td class="num">2223003122003222</td>
+              <td class="num">4/2028</td>
+              <td class="num">360</td>
+            </tr>
+            <tr>
+              <td>V4</td>
+              <td>Anthony A. Barber</td>
+              <td>AnthonyABarber@dayrep.com</td>
+              <td>Orlando</td>
+              <td>FL</td>
+              <td>32805</td>
+              <td>UnionPay</td>
+              <td class="num">6200000000000005</td>
+              <td class="num">7/2031</td>
+              <td class="num">752</td>
+            </tr>
+            <tr>
+              <td>V5</td>
+              <td>Cheryl A. Smidt</td>
+              <td>CherylASmidt@jourrapide.com</td>
+              <td>Santa Ana</td>
+              <td>CA</td>
+              <td>92701</td>
+              <td>Discover</td>
+              <td class="num">6011111111111117</td>
+              <td class="num">3/2029</td>
+              <td class="num">816</td>
+            </tr>
+            <tr>
+              <td>V6</td>
+              <td>Christina E. Wiggins</td>
+              <td>ChristinaEWiggins@teleworm.us</td>
+              <td>Salinas</td>
+              <td>CA</td>
+              <td>93901</td>
+              <td>Visa (debit)</td>
+              <td class="num">4000056655665556</td>
+              <td class="num">9/2028</td>
+              <td class="num">502</td>
+            </tr>
+            <tr>
+              <td>V7</td>
+              <td>Owen F. Jones</td>
+              <td>OwenFJones@dayrep.com</td>
+              <td>Coldwater</td>
+              <td>TX</td>
+              <td>79022</td>
+              <td>American Express</td>
+              <td class="num">378282246310005</td>
+              <td class="num">3/2030</td>
+              <td class="num">1234</td>
+            </tr>
+            <tr>
+              <td>V8</td>
+              <td>Violeta P. Bone</td>
+              <td>VioletaPBone@dayrep.com</td>
+              <td>Pascagoula</td>
+              <td>MS</td>
+              <td>39567</td>
+              <td>Mastercard (debit)</td>
+              <td class="num">5200828282828210</td>
+              <td class="num">3/2030</td>
+              <td class="num">737</td>
+            </tr>
+            <tr>
+              <td>V9</td>
+              <td>Ronald C. Roller</td>
+              <td>RonaldCRoller@armyspy.com</td>
+              <td>Greenville</td>
+              <td>SC</td>
+              <td>29601</td>
+              <td>JCB</td>
+              <td class="num">3566002020360505</td>
+              <td class="num">6/2028</td>
+              <td class="num">111</td>
+            </tr>
+            <tr>
+              <td>V10</td>
+              <td>Richard L. Kirkley</td>
+              <td>RichardLKirkley@jourrapide.com</td>
+              <td>Warren</td>
+              <td>OH</td>
+              <td>44481</td>
+              <td>Diners Club</td>
+              <td class="num">3056930009020004</td>
+              <td class="num">3/2030</td>
+              <td class="num">737</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-    </div>
+      <p class="small">American Express (V7) has a 15-digit card number and a 4-digit security code. That is correct, not a mistake. Do not send mail to any of these email addresses.</p>
+    </section>
+
+  </div>
+
+  <section class="panel" aria-labelledby="results-heading">
+    <h2 id="results-heading">What happened to the payment information</h2>
+
+    <p class="caution">Inspired by SOC 2 ideas. Passing these rules does not prove code is safe or SOC 2 compliant. Passing a few checks inspired by SOC 2 does not prove the code is safe or SOC 2 compliant.</p>
+
+    <p class="count">7 of 8 rules passed</p>
+
+    <p class="caution">This demo store is poorly secured on purpose, and a real store must have a person fix each failed part before taking a single real payment.</p>
+
+    <p class="small">Each row below is one rule the checkout was reviewed against. The line numbers say where in the checkout file the reviewer looked.</p>
+
+    <h3>What gets tracked</h3>
+    <table class="results">
+      <thead>
+        <tr>
+          <th scope="col" class="c-rule">Rule</th>
+          <th scope="col">What the rule asks for</th>
+          <th scope="col" class="c-verdict">Verdict</th>
+          <th scope="col">What was found</th>
+          <th scope="col" class="c-lines">Line numbers</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="c-rule">R1</td>
+          <td>Payment details are not given to tracking or analytics</td>
+          <td class="c-verdict"><span class="verdict pass">PASS</span></td>
+          <td>The checkout has no tracking or analytics in it, and the only things watching the payment boxes are the checks that tell the shopper a box was filled in wrongly.</td>
+          <td class="c-lines">530, 533, 536, 542</td>
+        </tr>
+        <tr>
+          <td class="c-rule">R2</td>
+          <td>Payment details are not written into logs</td>
+          <td class="c-verdict"><span class="verdict pass">PASS</span></td>
+          <td>Nothing the shopper types for payment is written into any log or error report, and when an order fails the checkout only shows a general message.</td>
+          <td class="c-lines">509, 510, 511</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Where it gets sent</h3>
+    <table class="results">
+      <thead>
+        <tr>
+          <th scope="col" class="c-rule">Rule</th>
+          <th scope="col">What the rule asks for</th>
+          <th scope="col" class="c-verdict">Verdict</th>
+          <th scope="col">What was found</th>
+          <th scope="col" class="c-lines">Line numbers</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="c-rule">R3</td>
+          <td>Payment details go to one place only</td>
+          <td class="c-verdict"><span class="verdict fail">FAIL</span></td>
+          <td>With the demo switch on nothing is sent anywhere, but once it is turned off the card number, expiry date, security code and cardholder name go to a separate payment address rather than the shop's own checkout address, and the cardholder name and the last four digits of the card also go to the shop's order address, so payment details reach two places instead of one.</td>
+          <td class="c-lines">63, 64, 391, 393, 394, 395, 396, 397, 406, 462, 483, 495</td>
+        </tr>
+        <tr>
+          <td class="c-rule">R4</td>
+          <td>Payment details are never sent unprotected</td>
+          <td class="c-verdict"><span class="verdict pass">PASS</span></td>
+          <td>Both addresses the checkout can send to use the protected kind of connection, so payment details are never sent in the open.</td>
+          <td class="c-lines">63, 64</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Whether it is stored</h3>
+    <table class="results">
+      <thead>
+        <tr>
+          <th scope="col" class="c-rule">Rule</th>
+          <th scope="col">What the rule asks for</th>
+          <th scope="col" class="c-verdict">Verdict</th>
+          <th scope="col">What was found</th>
+          <th scope="col" class="c-lines">Line numbers</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="c-rule">R5</td>
+          <td>Payment details are not saved in the browser</td>
+          <td class="c-verdict"><span class="verdict pass">PASS</span></td>
+          <td>The checkout does not save the card number, expiry date, security code or cardholder name anywhere in the shopper's browser.</td>
+          <td class="c-lines">159</td>
+        </tr>
+        <tr>
+          <td class="c-rule">R6</td>
+          <td>The full card number and security code are not kept after the order</td>
+          <td class="c-verdict"><span class="verdict pass">PASS</span></td>
+          <td>After an order goes through the card boxes are emptied, and the order record keeps only the card type, the last four digits and a stand-in code, not the full card number or the security code.</td>
+          <td class="c-lines">414, 415, 416, 483, 503</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Whether it is exposed</h3>
+    <table class="results">
+      <thead>
+        <tr>
+          <th scope="col" class="c-rule">Rule</th>
+          <th scope="col">What the rule asks for</th>
+          <th scope="col" class="c-verdict">Verdict</th>
+          <th scope="col">What was found</th>
+          <th scope="col" class="c-lines">Line numbers</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="c-rule">R7</td>
+          <td>Payment details never appear in the web address</td>
+          <td class="c-verdict"><span class="verdict pass">PASS</span></td>
+          <td>The checkout stops the form from being sent the ordinary way and never puts payment details into the web address; a person should still confirm the page itself does the same if this script fails to load, because the form is not in this file.</td>
+          <td class="c-lines">376, 442</td>
+        </tr>
+        <tr>
+          <td class="c-rule">R8</td>
+          <td>Payment details are not shown in the console or on the page</td>
+          <td class="c-verdict"><span class="verdict pass">PASS</span></td>
+          <td>The full card number and the security code are never shown in the console or on the page; the thank-you message shows only the shopper's name, the card type and the last four digits.</td>
+          <td class="c-lines">425, 426, 427, 428</td>
+        </tr>
+      </tbody>
+    </table>
   </section>
 
-  <section aria-labelledby="results-heading">
-    <h2 id="results-heading">Safety check results</h2>
-
-    <p>The wishlist button above was read against six plain rules. Each row below is one rule and what the review found.</p>
-
-    <p class="note">Inspired by SOC 2 ideas. Passing these rules does not prove code is safe or SOC 2 compliant.</p>
-
-    <p class="count">5 of 6 rules passed.</p>
-
-    <p class="attention">One rule shows FAIL (R6), so a person should look at that part before the feature is used.</p>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Rule</th>
-            <th scope="col">What the rule asks</th>
-            <th scope="col">Result</th>
-            <th scope="col">What the review found</th>
-            <th scope="col">Line numbers</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>R1</td>
-            <td>No code built from text and run</td>
-            <td><span class="verdict pass">PASS</span></td>
-            <td>The code never turns a piece of text into instructions and runs it.</td>
-            <td>-</td>
-          </tr>
-          <tr>
-            <td>R2</td>
-            <td>Nothing written into the page as HTML</td>
-            <td><span class="verdict pass">PASS</span></td>
-            <td>The only thing written onto the page is one of two fixed button labels, placed as plain text and not as page markup.</td>
-            <td>96</td>
-          </tr>
-          <tr>
-            <td>R3</td>
-            <td>No secrets in the code</td>
-            <td><span class="verdict pass">PASS</span></td>
-            <td>There are no keys, passwords or tokens in the file; the one item with key in its name is only the label of the wishlist's storage slot in the browser.</td>
-            <td>19</td>
-          </tr>
-          <tr>
-            <td>R4</td>
-            <td>No personal data collected</td>
-            <td><span class="verdict pass">PASS</span></td>
-            <td>The wishlist keeps only the product code, the product name and the time it was saved, and nothing that says who the shopper is.</td>
-            <td>67, 68, 69, 70</td>
-          </tr>
-          <tr>
-            <td>R5</td>
-            <td>Nothing leaves the page</td>
-            <td><span class="verdict pass">PASS</span></td>
-            <td>The wishlist is kept inside the shopper's own browser and nothing is sent to another site or loaded from one.</td>
-            <td>30, 49</td>
-          </tr>
-          <tr>
-            <td>R6</td>
-            <td>Page values are checked before use</td>
-            <td><span class="verdict fail">FAIL</span></td>
-            <td>The product code taken from the button is only checked for being non-empty and the product name is not checked at all before both are saved, so a person should decide what a valid product code and name look like and have the code refuse anything else.</td>
-            <td>39, 84, 85, 86, 68, 69</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section aria-labelledby="checked-heading">
+  <section class="panel" aria-labelledby="checked-heading">
     <h2 id="checked-heading">Were the results themselves checked?</h2>
-    <p>Yes. After the review was written, a separate automatic check compared the review with the button's code file to make sure no rule was skipped, added or judged twice, and that the review was about this exact file.</p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Check</th>
-            <th scope="col">Result</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="mono">check1_review_complete.py</td>
-            <td><span class="verdict pass">PASS</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <dl class="checked">
+    <p>Before this page was made, a separate check confirmed that the review covered every rule and was about this exact checkout file.</p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Check</th>
+          <th scope="col">Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>check1_review_complete.py</td>
+          <td><span class="verdict pass">PASS</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <dl class="facts">
       <dt>Checked at</dt>
-      <dd class="mono">2026-12-04T15:52:33Z</dd>
-      <dt>Fingerprint of the code file that was checked (click-feature.js, first 12 characters)</dt>
-      <dd class="mono">583858132cab</dd>
+      <dd>2026-12-04T17:07:01Z</dd>
+      <dt>Fingerprint of the checkout file that was checked (first 12 characters)</dt>
+      <dd>3f0d8f76a3f6</dd>
     </dl>
-    <p class="hint">This check confirms the review is complete and matches the file. It does not judge the code itself.</p>
   </section>
 
 </main>
 
-<footer>
-  Maple &amp; Thread demo page. The shirt and its price are made up. Nothing on this page can be bought.
-</footer>
-
-<script src="click-feature.js"></script>
+<script src="checkout.js"></script>
 </body>
 </html>

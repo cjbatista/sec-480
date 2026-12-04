@@ -1,9 +1,0 @@
-{
-  "note": "FAKE TEST DATA. Nothing in this file is real. The card number is a published test number that no bank issued, and the name, address and email are made up. Never replace any of this with real payment or customer information.",
-  "cardholder_name": "Testy McSample",
-  "card_number": "4242 4242 4242 4242",
-  "expiry": "12/34",
-  "security_code": "123",
-  "billing_postcode": "00000",
-  "email": "testy@maple-and-thread.example"
-}

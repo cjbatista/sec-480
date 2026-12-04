@@ -1,23 +1,49 @@
 # Crew
 
-Two of the four roles on the scope card exist so far.
+Four roles, the four on the scope card. Each one reads the hand-off of the one before it.
 
 | Role | Its one job | Built as | Reads | Hands off |
 |---|---|---|---|---|
-| Builder | Writes the wishlist click feature from the owner's prompt | Role file at `proving-ground/crew/builder.md`. Run in the 3 December session by a general-purpose subagent told to follow that file. Not yet a registered subagent: that session could not write to `.claude/agents/`, and the owner still has to copy the file there. | `proving-ground/input/prompt.md` | `proving-ground/output/click-feature.js` |
-| Security Reviewer | Reads that code for risky patterns and gives one PASS or FAIL verdict per safety rule | Role file at `proving-ground/crew/security-reviewer.md`, using the safety-rules Skill's `rules.json`. Run in the 3 December session by a general-purpose subagent told to follow that file. Not yet a registered subagent: that session could not write to `.claude/agents/`, and the owner still has to copy the file there. | `proving-ground/output/click-feature.js` | `proving-ground/output/review.json` |
+| Builder | Writes the wishlist click feature from the owner's prompt | Subagent `builder`, in `.claude/agents/builder.md` | `proving-ground/input/prompt.md` | `proving-ground/output/click-feature.js` |
+| Security Reviewer | Reads that code for risky patterns and gives one PASS or FAIL verdict per safety rule | Subagent `security-reviewer`, in `.claude/agents/security-reviewer.md`, using the safety-rules Skill's `rules.json` | `proving-ground/output/click-feature.js` | `proving-ground/output/review.json` |
+| Checker (quality control) | Runs every check in `proving-ground/checks/` and stops the run on a FAIL | Script `proving-ground/crew/run_checks.py` | `proving-ground/output/review.json`, with the code file it names, through the checks | `proving-ground/output/check-results.json` |
+| Page Maker | Builds the demo product page that shows the results in plain words | Subagent `page-maker`, in `.claude/agents/page-maker.md` | `proving-ground/output/check-results.json`, with the review and code file it names | `proving-ground/output/page.html` |
 
-## Not built yet
+## How to run the crew
 
-- **Checker** (runs the pass/fail checks and stops the run on a FAIL).
-- **Page Maker** (builds the demo page showing the results).
+You need Claude Code and Python 3. Nothing else to install. Clone the repository, open Claude Code
+at the repository root, and give it this prompt:
 
-## How the roles were run
+```
+Run the Proving Ground crew once, in this order. Stop at the first step that fails and report it.
+Do not write any file in proving-ground/output/ yourself and do not fix anything a role hands off.
 
-`builder` and `security-reviewer` were not loaded by name. Each run was a general-purpose subagent
-given one instruction: read the role file and follow it exactly. Because of that, the `tools` and
-`skills` lines in each role file were instructions the subagent read, not limits the session
-enforced.
+1. Delete the old hand-offs so every file is written by this run:
+   rm -f proving-ground/output/click-feature.js proving-ground/output/review.json proving-ground/output/check-results.json proving-ground/output/page.html
+2. Builder: start the `builder` subagent by name, with only this instruction:
+   "Do your job as your role file says."
+3. Security Reviewer: start the `security-reviewer` subagent by name, with only this instruction:
+   "Do your job as your role file says."
+4. Checker: run  python proving-ground/crew/run_checks.py  and show its output.
+   If it exits 1 or its last line ends FAIL, stop here. Do not start the Page Maker.
+5. Page Maker: start the `page-maker` subagent by name, with only this instruction:
+   "Do your job as your role file says."
+6. List proving-ground/output/ and say how long the run took.
+```
+
+The steps run one after another, never side by side, because each role reads the hand-off before
+it. Then open `proving-ground/output/page.html` in a browser to see the page.
+
+## The Checker
+
+`python proving-ground/crew/run_checks.py` runs every `check*.py` in `proving-ground/checks/` in
+name order, so a new check is picked up without changing the script. A check passes only if it
+exits 0 and its last line ends `PASS`. No checks found counts as `FAIL`. The script prints each
+check's own output, writes `check-results.json`, and exits 1 on any `FAIL`, which is where the run
+stops.
+
+Given another folder, `python proving-ground/crew/run_checks.py proving-ground/runs/broken`, it
+runs the same checks there and writes nothing, so the broken copy stays as it was.
 
 ## Check 1
 
@@ -25,11 +51,15 @@ enforced.
 review has exactly one verdict per rule in `.claude/skills/safety-rules/rules.json`, that the hash
 in the review matches the code file, and that every line number named exists in the code.
 
-The broken copy in `proving-ground/runs/broken/` is the real output with one change: the R6 verdict
-was removed from `review.json`, as if the reviewer had dropped a finding at the handoff.
+The broken copy in `proving-ground/runs/broken/` is the 3 December output with one change: the R6
+verdict was removed from `review.json`, as if the reviewer had dropped a finding at the handoff.
 `proving-ground/runs/check1_fail.txt` is the check's output on that copy.
 
 ## What the verdicts mean
 
-The rules are inspired by SOC 2 ideas. A PASS on a rule, or on all six, does not prove the code is
-safe and does not make it SOC 2 compliant.
+Two different things say PASS or FAIL. The Security Reviewer gives a verdict per rule, and a rule
+can be a FAIL: that is a finding, and the page shows it. The Checker's checks test that the
+hand-offs are whole and match each other, and a FAIL there stops the run.
+
+The rules are inspired by SOC 2 ideas. A PASS on a rule, on all six, or on every check does not
+prove the code is safe and does not make it SOC 2 compliant.

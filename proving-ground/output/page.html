@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wool Cardigan - Maple &amp; Thread (demo page)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #2b2622;
+    background: #faf7f2;
+    line-height: 1.55;
+  }
+  header.store {
+    background: #5b3a29;
+    color: #fdf8f0;
+    padding: 18px 24px;
+  }
+  header.store .name { font-size: 1.6rem; font-weight: bold; margin: 0; }
+  header.store .tag { margin: 2px 0 0; font-size: 0.95rem; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 1.9rem; margin: 0 0 6px; }
+  h2 { font-size: 1.4rem; margin: 0 0 10px; }
+  section { margin-bottom: 36px; }
+  .demo-notice {
+    background: #fff4d6;
+    border: 1px solid #c9a227;
+    padding: 10px 14px;
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+  }
+  .product { display: flex; flex-wrap: wrap; gap: 28px; }
+  .product-picture {
+    flex: 1 1 260px;
+    min-height: 260px;
+    background: #d9c7b0;
+    border: 1px solid #b9a488;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #5b3a29;
+    font-style: italic;
+    text-align: center;
+    padding: 16px;
+  }
+  .product-details { flex: 1 1 300px; }
+  .price { font-size: 1.3rem; margin: 0 0 12px; }
+  .product-details ul { padding-left: 20px; }
+  .wishlist-button {
+    font: inherit;
+    font-size: 1.05rem;
+    padding: 12px 22px;
+    border: 2px solid #5b3a29;
+    background: #ffffff;
+    color: #5b3a29;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .wishlist-button:hover { background: #f1e7da; }
+  .wishlist-button:focus { outline: 3px solid #1d5fa8; outline-offset: 2px; }
+  .wishlist-button--saved { background: #5b3a29; color: #fdf8f0; }
+  .wishlist-button--saved:hover { background: #47291b; }
+  .hint { font-size: 0.92rem; color: #5a524a; margin-top: 10px; }
+  .results, .checked {
+    background: #ffffff;
+    border: 1px solid #d8cfc2;
+    padding: 20px;
+  }
+  .note {
+    border-left: 5px solid #5b3a29;
+    background: #f4ede3;
+    padding: 10px 14px;
+    margin: 0 0 14px;
+  }
+  .count { font-size: 1.15rem; font-weight: bold; margin: 0 0 8px; }
+  .attention {
+    border: 2px solid #9c1c1c;
+    background: #fdecec;
+    padding: 10px 14px;
+    margin: 0 0 14px;
+  }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.97rem; }
+  th, td {
+    border: 1px solid #cfc5b6;
+    padding: 9px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #efe6d9; }
+  .verdict { font-weight: bold; white-space: nowrap; }
+  .verdict-pass { color: #1c5e2e; }
+  .verdict-fail { color: #9c1c1c; text-decoration: underline; }
+  tr.row-fail td { background: #fdf3f3; }
+  .checked dl { margin: 0 0 12px; }
+  .checked dt { font-weight: bold; margin-top: 8px; }
+  .checked dd { margin: 0; }
+  .mono { font-family: Consolas, "Courier New", monospace; }
+  footer { max-width: 960px; margin: 0 auto; padding: 0 24px 32px; font-size: 0.9rem; color: #5a524a; }
+</style>
+</head>
+<body>
+
+<header class="store">
+  <p class="name">Maple &amp; Thread</p>
+  <p class="tag">Everyday clothing, made to last</p>
+</header>
+
+<main>
+
+  <p class="demo-notice">This is a demo page for a made-up store. Nothing here can be bought, and the page does not ask for anything about you.</p>
+
+  <section class="product" aria-label="Product">
+    <div class="product-picture">Picture of the Wool Cardigan would go here</div>
+    <div class="product-details">
+      <h1>Wool Cardigan</h1>
+      <p class="price">$68.00</p>
+      <p>A soft, mid-weight cardigan with five buttons and two front pockets. Warm enough for autumn, light enough to wear indoors.</p>
+      <ul>
+        <li>Colour: oatmeal</li>
+        <li>Sizes: S, M, L, XL</li>
+        <li>Product code: mt-1042</li>
+      </ul>
+      <button type="button" class="wishlist-button"
+              data-product-id="mt-1042"
+              data-product-name="Wool Cardigan">
+        Add to wishlist
+      </button>
+      <p class="hint">Press the button to save this item to your wishlist. Press it again to take it off. The wishlist is remembered in this browser only.</p>
+    </div>
+  </section>
+
+  <section class="results">
+    <h2>Safety check results</h2>
+    <p>The wishlist button above was looked at against six safety rules. Each row below is one rule and what was found.</p>
+    <p class="note">Inspired by SOC 2 ideas. Passing these rules does not prove code is safe or SOC 2 compliant.</p>
+    <p class="count">5 of 6 rules passed, 1 failed.</p>
+    <p class="attention">One rule shows FAIL (R6, Page values are checked before use): a person should look at that part before the feature is used.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Rule</th>
+            <th scope="col">What the rule asks</th>
+            <th scope="col">Result</th>
+            <th scope="col">What was found</th>
+            <th scope="col">Line numbers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>R1</td>
+            <td>No code built from text and run</td>
+            <td class="verdict verdict-pass">PASS</td>
+            <td>The code never builds new instructions out of text and runs them.</td>
+            <td>-</td>
+          </tr>
+          <tr>
+            <td>R2</td>
+            <td>Nothing written into the page as HTML</td>
+            <td class="verdict verdict-pass">PASS</td>
+            <td>The only thing written onto the page is one of two fixed button labels, placed as plain text and not as page markup.</td>
+            <td>100</td>
+          </tr>
+          <tr>
+            <td>R3</td>
+            <td>No secrets in the code</td>
+            <td class="verdict verdict-pass">PASS</td>
+            <td>There are no keys, passwords or tokens written into the file; the only fixed values are a storage label, a button name and two button captions.</td>
+            <td>-</td>
+          </tr>
+          <tr>
+            <td>R4</td>
+            <td>No personal data collected</td>
+            <td class="verdict verdict-pass">PASS</td>
+            <td>The wishlist keeps only the product code, the product name and the time it was saved, and nothing that says who the shopper is.</td>
+            <td>83, 84, 85, 86</td>
+          </tr>
+          <tr>
+            <td>R5</td>
+            <td>Nothing leaves the page</td>
+            <td class="verdict verdict-pass">PASS</td>
+            <td>The wishlist is kept in the shopper's own browser and the only announcement the code makes stays on the same page, with nothing sent to another site and no outside code loaded.</td>
+            <td>57, 140, 141, 142, 143, 144</td>
+          </tr>
+          <tr class="row-fail">
+            <td>R6</td>
+            <td>Page values are checked before use</td>
+            <td class="verdict verdict-fail">FAIL</td>
+            <td>The product code taken from the button is only checked for being present, and the product name is not checked at all before it is saved, so a person should add a check that both match an expected pattern and length.</td>
+            <td>106, 124, 125, 129, 130</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="checked">
+    <h2>Were the results themselves checked?</h2>
+    <p>Yes. After the review was written, a separate automatic check went over it to make sure no rule was left out and that the review was about the same file this page uses.</p>
+    <dl>
+      <dt>Check</dt>
+      <dd><span class="mono">check1_review_complete.py</span> - result: <strong>PASS</strong></dd>
+      <dt>Checked at</dt>
+      <dd><span class="mono">2026-12-04T15:46:47Z</span></dd>
+      <dt>Fingerprint of the button's file (click-feature.js), first 12 characters</dt>
+      <dd><span class="mono">d8a3bf63f6cf</span></dd>
+    </dl>
+    <p>This check only confirms the review is complete and matches the file. It does not change any result in the table above.</p>
+  </section>
+
+</main>
+
+<footer>
+  <p>Maple &amp; Thread is a made-up store used for this demo.</p>
+</footer>
+
+<script src="click-feature.js"></script>
+</body>
+</html>

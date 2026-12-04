@@ -1,14 +1,14 @@
 {
   "reviewed_file": "proving-ground/output/click-feature.js",
-  "sha256": "62664d1ed67f0c76a5904fa10f4866f3b1766c7f78b09f39761faf1589845831",
-  "line_count": 56,
+  "sha256": "d8a3bf63f6cf387408fe6cf94c63de10289fd7da1eb39058a9a0dc742c979c8b",
+  "line_count": 164,
   "rules_file": ".claude/skills/safety-rules/rules.json",
   "verdicts": [
-    {"rule": "R1", "verdict": "PASS", "lines": [], "plain": "The button never builds code out of text and runs it."},
-    {"rule": "R2", "verdict": "PASS", "lines": [32], "plain": "The button label is set as plain text, so nothing from the page or the shopper is written in as HTML."},
-    {"rule": "R3", "verdict": "PASS", "lines": [], "plain": "There are no passwords, keys or tokens written in the file."},
-    {"rule": "R4", "verdict": "PASS", "lines": [], "plain": "Only a product number is remembered, with nothing that identifies the shopper."},
-    {"rule": "R5", "verdict": "PASS", "lines": [], "plain": "Nothing is sent off the page and no outside code is loaded."},
-    {"rule": "R6", "verdict": "FAIL", "lines": [9, 41, 42], "plain": "The product number from the page and the saved list from the browser are used without checking them against an allowed list or shape, so a person should look at that."}
+    {"rule": "R1", "verdict": "PASS", "lines": [], "plain": "The code never builds new instructions out of text and runs them."},
+    {"rule": "R2", "verdict": "PASS", "lines": [100], "plain": "The only thing written onto the page is one of two fixed button labels, placed as plain text and not as page markup."},
+    {"rule": "R3", "verdict": "PASS", "lines": [], "plain": "There are no keys, passwords or tokens written into the file; the only fixed values are a storage label, a button name and two button captions."},
+    {"rule": "R4", "verdict": "PASS", "lines": [83, 84, 85, 86], "plain": "The wishlist keeps only the product code, the product name and the time it was saved, and nothing that says who the shopper is."},
+    {"rule": "R5", "verdict": "PASS", "lines": [57, 140, 141, 142, 143, 144], "plain": "The wishlist is kept in the shopper's own browser and the only announcement the code makes stays on the same page, with nothing sent to another site and no outside code loaded."},
+    {"rule": "R6", "verdict": "FAIL", "lines": [106, 124, 125, 129, 130], "plain": "The product code taken from the button is only checked for being present, and the product name is not checked at all before it is saved, so a person should add a check that both match an expected pattern and length."}
   ]
 }

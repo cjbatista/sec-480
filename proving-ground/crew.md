@@ -4,27 +4,10 @@ Four roles, the four on the scope card. Each one reads the hand-off of the one b
 
 | Role | Its one job | Built as | Reads | Hands off |
 |---|---|---|---|---|
-| Builder | Writes the wishlist click feature from the owner's prompt | Subagent role file `proving-ground/crew/builder.md`, with `name` and `description`. Not yet registered in `.claude/agents/` (see below). | `proving-ground/input/prompt.md` | `proving-ground/output/click-feature.js` |
-| Security Reviewer | Reads that code for risky patterns and gives one PASS or FAIL verdict per safety rule | Subagent role file `proving-ground/crew/security-reviewer.md`, with `name` and `description`, using the safety-rules Skill's `rules.json`. Not yet registered in `.claude/agents/` (see below). | `proving-ground/output/click-feature.js` | `proving-ground/output/review.json` |
+| Builder | Writes the wishlist click feature from the owner's prompt | Subagent `builder`, in `.claude/agents/builder.md` | `proving-ground/input/prompt.md` | `proving-ground/output/click-feature.js` |
+| Security Reviewer | Reads that code for risky patterns and gives one PASS or FAIL verdict per safety rule | Subagent `security-reviewer`, in `.claude/agents/security-reviewer.md`, using the safety-rules Skill's `rules.json` | `proving-ground/output/click-feature.js` | `proving-ground/output/review.json` |
 | Checker (quality control) | Runs every check in `proving-ground/checks/` and stops the run on a FAIL | Script `proving-ground/crew/run_checks.py` | `proving-ground/output/review.json`, with the code file it names, through the checks | `proving-ground/output/check-results.json` |
-| Page Maker | Builds the demo product page that shows the results in plain words | Subagent role file `proving-ground/crew/page-maker.md`, with `name` and `description`. Not yet registered in `.claude/agents/` (see below). | `proving-ground/output/check-results.json`, with the review and code file it names | `proving-ground/output/page.html` |
-
-## The three subagents are not registered yet
-
-The three role files are written as subagent files, with `name`, `description` and `tools` at the
-top, but they sit in `proving-ground/crew/`. The Claude sessions that built them were not allowed to
-write anything under `.claude/`, so the owner has to move them, from the repository root:
-
-```
-git mv proving-ground/crew/builder.md .claude/agents/builder.md
-git mv proving-ground/crew/security-reviewer.md .claude/agents/security-reviewer.md
-git mv proving-ground/crew/page-maker.md .claude/agents/page-maker.md
-```
-
-Until then each one is run by a general-purpose subagent told to read the role file and follow
-it exactly. That means the `tools` and `skills` lines are instructions the subagent reads, not
-limits the session enforces. After the move, the "Built as" cells above and step 2 below need the
-new paths.
+| Page Maker | Builds the demo product page that shows the results in plain words | Subagent `page-maker`, in `.claude/agents/page-maker.md` | `proving-ground/output/check-results.json`, with the review and code file it names | `proving-ground/output/page.html` |
 
 ## How to run the crew
 
@@ -37,14 +20,14 @@ Do not write any file in proving-ground/output/ yourself and do not fix anything
 
 1. Delete the old hand-offs so every file is written by this run:
    rm -f proving-ground/output/click-feature.js proving-ground/output/review.json proving-ground/output/check-results.json proving-ground/output/page.html
-2. Builder: start a subagent with only this instruction:
-   "Read proving-ground/crew/builder.md and follow it exactly."
-3. Security Reviewer: start a new subagent with only this instruction:
-   "Read proving-ground/crew/security-reviewer.md and follow it exactly."
+2. Builder: start the `builder` subagent by name, with only this instruction:
+   "Do your job as your role file says."
+3. Security Reviewer: start the `security-reviewer` subagent by name, with only this instruction:
+   "Do your job as your role file says."
 4. Checker: run  python proving-ground/crew/run_checks.py  and show its output.
    If it exits 1 or its last line ends FAIL, stop here. Do not start the Page Maker.
-5. Page Maker: start a new subagent with only this instruction:
-   "Read proving-ground/crew/page-maker.md and follow it exactly."
+5. Page Maker: start the `page-maker` subagent by name, with only this instruction:
+   "Do your job as your role file says."
 6. List proving-ground/output/ and say how long the run took.
 ```
 

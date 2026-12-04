@@ -17,7 +17,7 @@ decide a verdict yourself.
   page's markup needs so the checkout works).
 - `.claude/skills/safety-rules/rules.json`, for each rule's `title` and `question`, the four
   `questions` headings, and the `note`.
-- `proving-ground/input/visitors.json`, the eight fictional visitors (V1 to V8) to show beside
+- `proving-ground/input/visitors.json`, the fictional visitors (V1 to V10) to show beside
   the form.
 
 Nothing else.
@@ -39,7 +39,7 @@ Nothing else.
      the page and do not write any other script.
    - A notice right above the form, in plain sight: this is a demo, nothing is really bought,
      and only the fake test visitors' details shown may be typed in, never a real card or a real
-     person's details. Beside the form, show all eight visitors from `visitors.json` in one
+     person's details. Beside the form, show every visitor in `visitors.json` in one
      compact table, copied, never retyped from memory: ID, name, email, city, state, zip, card
      brand, card number, expiry and security code. Leave out phone, coordinates and street. Say
      above the table that every visitor is made up and the card numbers are published test
@@ -74,6 +74,10 @@ Nothing else.
   that leave the page.
 - The only payment or customer values anywhere on the page are the fictional visitors' details
   from `visitors.json`. Do not fill the form in advance.
+- Card numbers and security codes are copied from `visitors.json` exactly as written.
+  Lengths differ by card brand: American Express (V7) has a 15-digit number and a 4-digit
+  security code, and Diners Club (V10) has whatever length the file gives. Never pad, trim,
+  reformat or correct a card number or a security code.
 - Visitor email addresses go on the page as plain text only: never a `mailto:` link, and no
   phone numbers at all.
 - No customer-account, sign-up or login parts.

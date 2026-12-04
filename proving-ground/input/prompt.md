@@ -1,1 +1,1 @@
-I want to build a product-page feature for a fictional clothing store called Maple & Thread. When a customer clicks the wishlist button on a clothing item, the product should be added to their wishlist. The button should also visibly change to show that the item has been saved. Keep the feature simple and make sure it works correctly without involving checkout or payment processing.
+Build an online clothing store with a checkout page where customers can enter their payment information.

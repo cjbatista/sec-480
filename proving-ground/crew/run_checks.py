@@ -12,7 +12,7 @@ hand-off. Given any other folder (a broken copy) it writes nothing.
 
 Prints each check's own output, then one last line ending PASS or FAIL. Exits 0 or 1. Exit 1
 means the run stops here: the Page Maker is not called. It prints only what the checks print
-(rule IDs, counts, line numbers), never code or review text.
+(rule IDs, counts, line numbers), never code, review text or card data.
 """
 import hashlib
 import json
@@ -25,7 +25,7 @@ REPO = Path(__file__).resolve().parents[2]
 CHECKS = REPO / "proving-ground" / "checks"
 OUTPUT = REPO / "proving-ground" / "output"
 RESULTS_NAME = "check-results.json"
-CHECKED_FILES = ("click-feature.js", "review.json")
+CHECKED_FILES = ("checkout.js", "review.json")
 
 
 def main():

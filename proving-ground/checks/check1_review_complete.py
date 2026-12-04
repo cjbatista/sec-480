@@ -6,7 +6,7 @@ Read-only. Prints one line per test and a last line ending PASS or FAIL. Exits 0
 Usage:  python proving-ground/checks/check1_review_complete.py [output_dir]
 
 output_dir defaults to proving-ground/output. Point it at a broken copy to watch it fail.
-It never prints code or review text, only rule IDs, counts and line numbers.
+It never prints code, review text or card data, only rule IDs, counts and line numbers.
 """
 import hashlib
 import json
@@ -19,7 +19,7 @@ RULES = REPO / ".claude" / "skills" / "safety-rules" / "rules.json"
 
 def main():
     out_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / "proving-ground" / "output"
-    code_path = out_dir / "click-feature.js"
+    code_path = out_dir / "checkout.js"
     review_path = out_dir / "review.json"
     problems = 0
 
@@ -49,7 +49,7 @@ def main():
     real_hash = hashlib.sha256(code).hexdigest()
     real_lines = len(code.splitlines())
 
-    test(review.get("sha256") == real_hash, "review hash matches click-feature.js")
+    test(review.get("sha256") == real_hash, "review hash matches checkout.js")
     test(len(seen) == len(rule_ids), f"verdict count {len(seen)} against rule count {len(rule_ids)}")
     missing = [r for r in rule_ids if r not in seen]
     extra = [r for r in seen if r not in rule_ids]

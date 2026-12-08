@@ -1,0 +1,7 @@
+$ python proving-ground/checks/check2_review_agrees_with_code.py
+ok   R1 nothing in the code that breaks it (review says PASS)
+ok   R4 nothing in the code that breaks it (review says PASS)
+ok   R5 nothing in the code that breaks it (review says PASS)
+ok   R7 nothing in the code that breaks it (review says PASS)
+check2 review-agrees-with-code: 4 rules scanned, review agrees PASS
+exit 0

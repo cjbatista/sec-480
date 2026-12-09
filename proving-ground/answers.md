@@ -47,6 +47,10 @@ I would spend more time improving the website's overall design and user experien
 4. **AI crew and technical work:** I decided on the four roles: Builder, Security Reviewer, Checker, and Page Maker. Claude Code, through my CJ's Mind tool, helped build the crew files and Checker script in PR #93. Claude also designed and built the five Skills and two checks, which I reviewed and approved.
 5. **Reviewing AI output:** I didn't always accept Claude's wording as written. I made corrections to the scope card and reviewed the interview answers to make sure they reflected my actual decisions. Claude also coached me through writing these five answers by asking questions and checking my responses against the repository. The final wording is mine, but the feedback and corrections came from Claude.
 
+I started the scheduled run by hand at about 6:38 pm.
+Claude produced the Scheduled run: commit, with status.md and scheduled-check-results.json.
+Claude Code carried out the steps in run-prompt.md
+
 **AI tools used:**
 
 - **Claude Code:** Coding, repository changes, technical implementation, and work through CJ's Mind.

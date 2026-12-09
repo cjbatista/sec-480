@@ -14,3 +14,9 @@ It is my own screen and my own voice. The file was cut down from a longer record
 | 4 | The plan-keeper Skill making an issue, and the issue in GitHub | 3:54 |
 | 5 | The scheduled run's commit in GitHub | 6:48 |
 | 6 | One thing I would change, and why | 7:28 |
+
+## Corrections to what I said
+
+- **Part 4:** the issue the plan-keeper Skill made in the video is issue **#97**, for pull request **#95**. The other numbers I said there ("45" and "this issue 95") were slips.
+- **Part 6:** the results page does have a "What was found" column for every rule. What it does not have is a recommendation for the shop owner when a rule fails. That is the one thing I would add.
+- **Part 5:** I started the by-hand run at about 6:38 pm and the status file records it finishing at 6:41 pm. The first session was opened in the wrong folder, so the named subagents and Skills were not loaded for that run. This is explained in `skills.md`.

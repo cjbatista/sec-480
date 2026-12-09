@@ -35,3 +35,9 @@ The crew was rerun on the checkout scope with my prompt and the ten fake visitor
 Check 1 was seen failing first, then passing: `proving-ground/runs/check1_fail.txt` is its output on the broken copy in `proving-ground/runs/broken/` (the R3 verdict removed), and `proving-ground/runs/check1_pass.txt` is its output on the real output. The old wishlist output, broken copy and failing output were replaced.
 
 No issues, milestones or labels were created, changed or closed. #82 (crew), #83 (two checks) and #81 (five Skills) stay open: check 2, three more Skills, the scheduled run and Google Drive are not done.
+
+## 2026-12-08 — Issue #97 created for pull request #95
+
+Created issue #97, "Keep the final-to-main pull request #95 open with the topic, roles and both check results" (https://github.com/cjbatista/sec-480/issues/97). It tracks the pull request from `final` into `main` that the brief asks for (CP14). Read back after creating: open, labels `Final_Project` and `final-submit`, assigned to `cjbatista`, milestone Final Project Completion, body ends with the plan-keeper line.
+
+No labels or milestones were created and no other issue was changed or closed. Pull request #95 itself was not edited.

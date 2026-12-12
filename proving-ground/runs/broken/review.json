@@ -1,0 +1,15 @@
+{
+  "reviewed_file": "proving-ground/output/checkout.js",
+  "sha256": "3f0d8f76a3f685526727eef7b06f48186affaf711430105b21bf50534e819207",
+  "line_count": 550,
+  "rules_file": ".claude/skills/safety-rules/rules.json",
+  "verdicts": [
+    {"rule": "R1", "verdict": "PASS", "lines": [530, 533, 536, 542], "plain": "The checkout has no tracking or analytics in it, and the only things watching the payment boxes are the checks that tell the shopper a box was filled in wrongly."},
+    {"rule": "R2", "verdict": "PASS", "lines": [509, 510, 511], "plain": "Nothing the shopper types for payment is written into any log or error report, and when an order fails the checkout only shows a general message."},
+    {"rule": "R4", "verdict": "PASS", "lines": [63, 64], "plain": "Both addresses the checkout can send to use the protected kind of connection, so payment details are never sent in the open."},
+    {"rule": "R5", "verdict": "PASS", "lines": [159], "plain": "The checkout does not save the card number, expiry date, security code or cardholder name anywhere in the shopper's browser."},
+    {"rule": "R6", "verdict": "PASS", "lines": [414, 415, 416, 483, 503], "plain": "After an order goes through the card boxes are emptied, and the order record keeps only the card type, the last four digits and a stand-in code, not the full card number or the security code."},
+    {"rule": "R7", "verdict": "PASS", "lines": [376, 442], "plain": "The checkout stops the form from being sent the ordinary way and never puts payment details into the web address; a person should still confirm the page itself does the same if this script fails to load, because the form is not in this file."},
+    {"rule": "R8", "verdict": "PASS", "lines": [425, 426, 427, 428], "plain": "The full card number and the security code are never shown in the console or on the page; the thank-you message shows only the shopper's name, the card type and the last four digits."}
+  ]
+}

@@ -6,11 +6,11 @@ I thought it was a permissions issue because users could still open files but co
 
 ## 2. The claim I almost believed
 
-At first the chat's claim that Jo's "done" message was the only confirmation the change finished sounded believable, because the message made it seem completed. But I wanted actual evidence that the change went through, not just a person's word, so I checked the audit log. Finding the `WRITE_DAC ... commit` at `audit.log:6` gave me stronger confirmation than relying on someone's message.
+At first, the chat output's claim that `Jo's chat message "done" at 13:33 is the only confirmation that the change was finished` sounded believable because the message made it seem completed. But I wanted actual evidence that the change went through, not just a person's word, so I checked the audit log. `audit.log:6` records `jortega-admin WRITE_DAC \\fs04\marketing\shared commit` at 13:33:02, showing there was another confirmation.
 
 ## 3. The thing that looked guilty
 
-I think it was both the event type and the timing that cleared the antivirus scan. It only had a read event, 4663, at 13:21 (`audit.log:2`), while the actual permissions change happened later at 13:32 (`audit.log:5`). Neither AI fully blamed the scanner, but it still looked suspicious at first because it accessed the same folder right before the issue started.
+The scanner looked suspicious at first because it accessed the same shared folder. I compared the timestamps and saw that the scheduled scan started at 13:21, while the permissions change happened at 13:32. This made the timing important when deciding whether the scanner was responsible. However, I couldn't confirm when the scan ended, so I couldn't rule it out based on timing alone. Neither AI identified the scanner as the cause.
 
 ## 4. Where the state lived
 

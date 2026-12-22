@@ -1,10 +1,10 @@
-AI use: Claude (Cowork desktop app). Headings 2 to 5 were drafted by Claude from the run records and commits, at my request: "Draft headings 2-5 of journal/module-09.md using the actual run records and commits. Put the AI-use line at the top and keep it accurate about what I did versus what you did. Do not write headings 1, 6, or 7 for me." Heading 1 is mine. Headings 6 and 7 were drafted later by Claude Code (20 Nov) from my perspective, when I asked it to complete the remaining journal entries in my voice. What I did in this module: I found the password's ticket and column myself in GitHub. Claude did the rest (the rule, the code, the checks, the crew run, and typing my one line into GitHub's web editor). The incident note is from my draft; Claude checked it, added the check outputs and committed it through the web editor.
+AI use: Claude (Cowork desktop app). Headings 2 to 5 were drafted by Claude from the run records and commits, at my request: "Draft headings 2-5 of journal/module-09.md using the actual run records and commits. Put the AI-use line at the top and keep it accurate about what I did versus what you did. Do not write headings 1, 6, or 7 for me." Heading 1 is mine. Headings 6 and 7 are also my answers, written on 30 November. Claude Code helped me review the evidence, provided the ticket and commit times, asked me questions, and gave feedback. For heading 6, it offered four possible approaches, and I chose one. Claude Code had drafted earlier versions of headings 6 and 7 on 20 November, but I replaced those with my own answers. GitHub Copilot inserted my exact wording into the file. What I did in this module: I found the password's ticket and column myself in GitHub. Claude did the rest (the rule, the code, the checks, and the crew run). The incident note is from my draft; Claude checked it, added the check outputs and committed it through the web editor.
 
 # Module 9 journal
 
 ## 1. Finding it by hand
 
-TODO (CJ): mine to write. How long it took me to find the password in the export, and what in the row gave it away.
+It took me a few minutes to find the password in the export. I was looking through the rows and noticed a field that appeared to contain a password in plain text. The field name and the value itself made it stand out.
 
 ## 2. Words, not symbols
 
@@ -31,8 +31,8 @@ A file name and a line number, no password. On the scrubbed copy the same check 
 
 ## 6. Where the pattern stops
 
-A pattern can't find a password somebody made up themselves, so I wouldn't try to find it. I'd flip it around and only let through what I know is safe. Ticket, Category, Share and Status are short fixed values, so those can go to the crew as they are. The Summary is the only column where a user can type anything, so that's the one that needs the work. Code could cut whatever comes right after words like "password", "pw" or "passcode", and hold back any ticket that mentions a password at all until a person has read it. The ticket still counts, so `nothing_dropped_test.sh` would still see it. That won't catch everything. The better fix is earlier: the ticket form should tell people not to type passwords, and the desk should reset any password that shows up in a ticket, the same as Whitlock did here.
+Since users can choose passwords that look like anything, trying to identify them using a specific pattern could miss passwords that don't match it. A better approach would be to remove the entire Summary field before the file is shared with the AI, so the password cannot accidentally be exposed. Testing the script against the raw and scrubbed exports helps confirm that the sensitive information is being removed.
 
 ## 7. Beyond passwords
 
-Customer contact records. At work I deal with a CRM full of names, emails, phone numbers and deal amounts, and none of that needs to go to an AI just because I want help cleaning up duplicates or sorting records. Code could keep it out the same way the scrub did. Export only the columns the job needs, replace emails and phone numbers with a stand-in before anything reads the file, and run a check that fails if anything shaped like an email or a phone number is left. Emails and phone numbers have a pattern, like the temporary passwords did. Names don't, so I'd drop that column and use the record ID instead of trying to match names.
+One type of sensitive information that should never reach an AI tool is login credentials or API keys. Code could scan files for these types of credentials and remove or replace them before sending any information to an AI. It could also stop the process if sensitive information is detected, preventing accidental exposure.

@@ -1,0 +1,7 @@
+$ python proving-ground/checks/check2_review_agrees_with_code.py proving-ground/runs/broken2
+ok   R1 nothing in the code that breaks it (review says PASS)
+ok   R4 nothing in the code that breaks it (review says PASS)
+bad  R5 code breaks it at line(s) 552, review says PASS
+ok   R7 nothing in the code that breaks it (review says PASS)
+check2 review-agrees-with-code: 1 problem(s) FAIL
+exit 1
